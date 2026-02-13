@@ -1,9 +1,0 @@
-// No custom content flags yet
-{
-	
-}
-
-// Custom surface flags
-{
-	glass 80000 // SURF_GLASS
-}
