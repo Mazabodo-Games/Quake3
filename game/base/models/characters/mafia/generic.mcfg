@@ -1,0 +1,105 @@
+// idle: 60 frames at 30fps - done (1 to 60)
+AnimationDef idle
+{
+	firstFrame 0
+	numFrames 59
+	frameLerp 32	
+}
+
+// idle_gun: 60 frames at 60fps - done  (60 to 120)
+AnimationDef idle_gun
+{
+	firstFrame 60
+	numFrames 59
+	frameLerp 16.6666667	
+}
+
+
+// death_front: 120 frames at 60fps - done (120 to 240)
+AnimationDef death_front
+{
+	firstFrame 120
+	numFrames 119
+	frameLerp 16.6666667	
+}
+
+
+// death_back: 120 frames at 60fps - done (240 to 360)
+AnimationDef death_back
+{
+	firstFrame 240
+	numFrames 119
+	frameLerp 16.6666667	
+}
+
+
+// walk_fr: 60 frames at 60fps - done (360 to 420)
+AnimationDef walk_fr
+{
+	firstFrame 360
+	numFrames 59
+	frameLerp 16.6666667	
+}
+
+
+// walk_bk: 60 frames at 60fps - done (420 to 480)
+AnimationDef walk_bk
+{
+	firstFrame 420
+	numFrames 59
+	frameLerp 16.6666667	
+}
+
+
+// walk_frgun: 60 frames at 60fps - done (480 to 540)
+AnimationDef walk_frgun
+{
+	firstFrame 480
+	numFrames 59
+	frameLerp 16.6666667	
+}
+
+
+// walk_bkgun: 60 frames at 60fps - done (540 to 600)
+AnimationDef walk_bkgun
+{
+	firstFrame 540
+	numFrames 59
+	frameLerp 16.6666667	
+}
+
+
+// run_fr: 45 frames at 60fps - done (600 to 645)
+AnimationDef run_fr
+{
+	firstFrame 600
+	numFrames 44
+	frameLerp 16.6666667	
+}
+
+
+// run_bk: 45 frames at 60fps - done (645 to 690)
+AnimationDef run_bk
+{
+	firstFrame 645
+	numFrames 44
+	frameLerp 16.6666667	
+}
+
+
+// run_frgun: 45 frames at 60fps - done (690 to 735)
+AnimationDef run_frgun
+{
+	firstFrame 690
+	numFrames 44
+	frameLerp 16.6666667	
+}
+
+
+// run_bkgun: 45 frames at 60fps - done (735 to 780)
+AnimationDef run_bkgun
+{
+	firstFrame 735
+	numFrames 44
+	frameLerp 16.6666667	
+}

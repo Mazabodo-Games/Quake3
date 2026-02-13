@@ -105,7 +105,7 @@ static cvarTable_t gameCvarTable[] = {
 	{ &g_rankings, "g_rankings", "0", 0, 0, qfalse},
 	{ &g_localTeamPref, "g_localTeamPref", "", 0, 0, qfalse },
 
-	{ &g_violence, "g_violence", "0", 0, 0, qfalse }
+	{ &g_violence, "g_violence", "1", 0, 0, qfalse }
 };
 
 static int gameCvarTableSize = ARRAY_LEN( gameCvarTable );

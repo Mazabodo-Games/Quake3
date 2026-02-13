@@ -1,0 +1,3 @@
+// Game metadata file
+// Put all your extra stuff in here
+title "Cirkuz 33 SDK Demo"

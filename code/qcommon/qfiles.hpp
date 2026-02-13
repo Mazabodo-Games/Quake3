@@ -314,6 +314,7 @@ typedef struct {
 		// little-endian "IBSP"
 
 #define BSP_VERSION			46
+#define BSP_VERSION_HYLBSP	47
 
 
 // there shouldn't be any problem with increasing these values at the
@@ -381,7 +382,14 @@ typedef struct {
 #define	LUMP_LIGHTMAPS		14
 #define	LUMP_LIGHTGRID		15
 #define	LUMP_VISIBILITY		16
-#define	HEADER_LUMPS		17
+#define LUMP_HYL_TERRAIN	17
+#define LUMP_HYL_FOLIAGE	18
+#define LUMP_HYL_SCRIPTS	19
+#define LUMP_HYL_NAVMESH	20
+#define	HEADER_LUMPS		21
+
+// BSPv47
+
 
 typedef struct {
 	int			ident;

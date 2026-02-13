@@ -535,6 +535,7 @@ void BasePlayer::AddEvent( int event, int eventParameter )
 
 void BasePlayer::FireWeapon()
 {
+
 	SendWeaponEvent( WE_DoPrimaryAttack );
 }
 

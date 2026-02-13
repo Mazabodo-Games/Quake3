@@ -35,6 +35,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 // q_shared.h -- included first by ALL program modules.
 // A user mod should never modify this file
 
+// always defined as the solution was generated with a script that set standalone to 1 
 #ifdef STANDALONE
   #define PRODUCT_NAME				"BurekTech"
   #define BASEGAME					"base"

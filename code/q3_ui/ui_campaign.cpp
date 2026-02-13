@@ -3,7 +3,7 @@
 #define ID_BACK 125
 #define ID_PLAY_TUTORIAL 126
 #define ID_PLAY_CAMPAIGN 127
-#define ID_VIOLENCE 128
+//#define ID_VIOLENCE 128
 
 #define ART_CONFIRM_FRAME	"menu/art/cut_frame"
 
@@ -45,10 +45,10 @@ void UI_CampaignEvent( void* ptr, int eventId )
 		trap_Cmd_ExecuteText( EXEC_APPEND, "spmap tutorial;" );
 		break;
 
-	case ID_VIOLENCE:
-		menuradiobutton_s* v = (menuradiobutton_s*)ptr;
-		trap_Cvar_Set( "g_violence", v->curvalue ? "1" : "0" );
-		break;
+	//case ID_VIOLENCE:
+	//	menuradiobutton_s* v = (menuradiobutton_s*)ptr;
+	//	trap_Cvar_Set( "g_violence", v->curvalue ? "1" : "0" );
+	//	break;
 	}
 }
 
@@ -107,7 +107,7 @@ void UI_CampaignMenuInit()
 	s.back.color = color_white;
 
 	// Violence option
-	s.violence.generic.type = MTYPE_RADIOBUTTON;
+	/*s.violence.generic.type = MTYPE_RADIOBUTTON;
 	s.violence.generic.id = ID_VIOLENCE;
 	s.violence.generic.flags = QMF_CENTER_JUSTIFY;
 	s.violence.generic.x = labelX + 8;
@@ -115,12 +115,12 @@ void UI_CampaignMenuInit()
 	s.violence.generic.name = "Violence";
 	s.violence.generic.callback = UI_CampaignEvent;
 	s.violence.curvalue = qfalse;
-
+	*/
 	Menu_AddItem( &s.menu, &s.frame );
 	Menu_AddItem( &s.menu, &s.campaign );
 	Menu_AddItem( &s.menu, &s.tutorial );
 	Menu_AddItem( &s.menu, &s.back );
-	Menu_AddItem( &s.menu, &s.violence );
+	//Menu_AddItem( &s.menu, &s.violence );
 
 	// What an unfriendly move, MTYPE_TEXT gets
 	// the QMF_INACTIVE flag, time to reset it

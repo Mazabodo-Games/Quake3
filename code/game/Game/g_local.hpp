@@ -313,6 +313,9 @@ struct gclient_s {
 	qboolean	fireHeld;			// used for hook
 	gentity_t	*hook;				// grapple hook if out
 
+	// Our Ammo Variable, ps.ammo, now refers to Bag Ammo
+	int		clipammo[MAX_WEAPONS];
+
 	int			switchTeamTime;		// time the player switched teams
 
 	// timeResidual is used to handle events that happen every second
@@ -321,6 +324,9 @@ struct gclient_s {
 
 	char		*areabits;
 };
+
+	void Cmd_Reload(gentity_t* ent);
+	int ClipAmountForWeapon(int w);
 
 
 //

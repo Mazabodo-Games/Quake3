@@ -691,6 +691,7 @@ typedef enum {
 // How many players on the overlay
 #define TEAM_MAXOVERLAY		32
 
+
 //team task
 typedef enum {
 	TEAMTASK_NONE,

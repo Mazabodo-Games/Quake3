@@ -1,0 +1,8 @@
+// Format: label "path/to/song" [duration in seconds]
+action1        "music/Sewers_Action1.ogg"       6.856
+action2        "music/Sewers_Action2.ogg"       6.856
+action3        "music/Sewers_Action3.ogg"       6.856
+action_prepare "music/Sewers_ActionPrepare.ogg" 6.856
+action_start   "music/Sewers_ActionStart.ogg"   3.428
+action_end     "music/Sewers_ActionEnd.ogg"     8.000
+ambient        "music/Sewers_Ambient.ogg"       69.80

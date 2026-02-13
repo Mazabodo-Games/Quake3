@@ -977,10 +977,10 @@ int SV_WriteDownloadToClient(client_t *cl, msg_t *msg)
 
 						// now that we know the file is referenced,
 						// check whether it's legal to download it.
-#ifndef STANDALONE
+					#ifndef STANDALONE
 						missionPack = FS_idPak(pakbuf, BASETA, NUM_TA_PAKS);
 						idPack = missionPack;
-#endif
+					#endif
 						idPack = (qboolean)(idPack || FS_idPak(pakbuf, BASEGAME, NUM_ID_PAKS));
 
 						break;
