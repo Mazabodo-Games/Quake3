@@ -1,5 +1,9 @@
 #pragma once
 
+/*
+Admer456 - Hyperliteral
+*/
+
 class KeyValueElement;
 class KeyValueLibrary;
 
@@ -229,6 +233,6 @@ namespace Entities
 	protected:
 		uint32_t		entityIndex{ EntityIndexNotSet };
 
-		sharedEntity_t	shared;
+		sharedEntity_t	shared; // GPL, Non Admer
 	};
 }

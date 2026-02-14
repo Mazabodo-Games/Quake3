@@ -201,7 +201,13 @@ void Weapon_Pistol::Shoot()
 #endif
 
 	// Damage the entity if applicable
-	ent->TakeDamage( player, player, DamageFlags::Bullet, bulletDamage );
+	DamageInfo di;
+	di.direction = forward;
+	di.location = tr.endpos;
+	di.damageType = DamageFlags::Bullet;
+	di.DamageAmount = bulletDamage;
+	//ent->TakeDamage( this, this, DamageFlags::Bullet, bulletDamage );
+	ent->TakeDamage(player, this, di);
 
 	// Add a bullet hole if it's a brush or worldspawn
 	if ( (ent->GetState()->solid == SOLID_BMODEL) || (ent->GetEntityIndex() == ENTITYNUM_WORLD) )

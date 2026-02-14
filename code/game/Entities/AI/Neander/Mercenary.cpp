@@ -1267,7 +1267,6 @@ void Mercenary::AttackPistol( Vector direction )
 
 	float bulletDamage = 20.0f;
 
-	// Damage the entity if applicable
 	ent->TakeDamage( this, this, DamageFlags::Bullet, bulletDamage );
 
 	// Add a bullet hole if it's a brush or worldspawn
