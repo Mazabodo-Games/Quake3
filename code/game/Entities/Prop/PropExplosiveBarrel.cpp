@@ -50,12 +50,12 @@ void PropExplosiveBarrel::TakeDamage(IEntity* attacker, IEntity* inflictor, cons
 {
 	DamageInfo di;
 
-	if ( di.damageFlags & DamageFlags::Punch )
+	if ( info.damageFlags & DamageFlags::Punch )
 	{
 		return;
 	}
 
-	health -= di.damage;
+	health -= info.damage;
 
 	if ( health <= 0 )
 	{

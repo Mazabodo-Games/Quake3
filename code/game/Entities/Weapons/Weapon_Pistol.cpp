@@ -1,4 +1,4 @@
-#include "Game/g_local.hpp"
+﻿#include "Game/g_local.hpp"
 #include "Game/GameWorld.hpp"
 #include "../qcommon/IEngineExports.h"
 #include "Game/IGameImports.h"
@@ -205,6 +205,8 @@ void Weapon_Pistol::Shoot()
 	DamageInfo di;
 	di.direction = forward;
 	di.location = tr.endpos;
+	di.damageFlags = DamageFlags::Bullet;  // Patch 0.0.1 -- The first patch for the game, wow, and it
+	di.damage = bulletDamage;			   //only adds a damage flag to fix a bug, how exciting
 	//ent->TakeDamage( this, this, DamageFlags::Bullet, bulletDamage );
 	ent->TakeDamage(player, this, di);
 
@@ -291,6 +293,10 @@ void Weapon_Pistol::TestThroughWall( trace_t* tr, Vector direction, float damage
 	}
 
 	DamageInfo di; 
+	di.direction = direction;
+	di.location = Vector(tr->endpos);
+	di.damageFlags = DamageFlags::Bullet;
+	di.damage = damage;          
 	ent->TakeDamage(player, this, di);
 	TestThroughWall( tr, direction, damage );
 }

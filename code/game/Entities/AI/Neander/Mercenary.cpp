@@ -295,6 +295,8 @@ void Mercenary::Precache()
 
 void Mercenary::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
 {
+	Com_Printf("Mercenary::TakeDamage - health=%d damage=%f\n", health, info.damage);
+
 	if ( health <= 0 )
 		return;
 
@@ -1273,6 +1275,7 @@ void Mercenary::AttackPistol( Vector direction )
 	di.damageFlags = DamageFlags::Bullet;
 	di.damage = bulletDamage;
 	ent->TakeDamage(this, this, di);
+
 
 	// Add a bullet hole if it's a brush or worldspawn
 	if ( (ent->GetState()->solid == SOLID_BMODEL) || (ent->GetEntityIndex() == ENTITYNUM_WORLD) )
