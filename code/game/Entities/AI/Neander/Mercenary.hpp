@@ -120,6 +120,8 @@ namespace Entities
 		AI::Relationship Relationship( uint8_t spec, uint8_t fac ) const;
 
 	protected:
+
+		float CalculateLocationDamage(const Vector& hitPoint, float baseDamage);
 		// Animation stuff
 		void			SetupAnimations();
 		void			EvaluateAnimation();
@@ -220,6 +222,7 @@ namespace Entities
 		float			nextAttack{ 0.0f };
 
 	protected:
+		int lasthurt_location{ LOCATION_NONE }; 
 		// timers
 		float			nextSightQuery{ 0.0f };
 		float			nextDecision{ 0.0f };

@@ -43,6 +43,98 @@ EntityMemory::EntityMemory()
 	relationship = Relationship::None;
 }
 
+float Mercenary::CalculateLocationDamage(const Vector& hitPoint, float baseDamage)
+{
+	if (baseDamage <= 0.0f)
+		return 0.0f;
+
+	// Get bounding box info  
+	Vector targetOrigin = GetCurrentOrigin();
+	float clientFeetZ = targetOrigin[2] + GetShared()->mins[2];
+	float clientHeight = GetShared()->maxs[2] - GetShared()->mins[2];
+	float bulletHeight = hitPoint[2] - clientFeetZ;
+
+	// Calculate hit direction (front/back/left/right)  
+	Vector bulletPath = targetOrigin - hitPoint;
+	bulletPath.Normalize();
+
+	float bulletYaw = atan2(bulletPath[1], bulletPath[0]) * (180.0f / M_PI);
+	float clientYaw = viewAngles[YAW];
+	float impactRotation = fabs(clientYaw - bulletYaw);
+
+	impactRotation = fmod(impactRotation + 45.0f, 360.0f);
+
+	// Determine direction  
+	int location = LOCATION_NONE;
+	if (impactRotation < 90.0f)
+		location = LOCATION_BACK;
+	else if (impactRotation < 180.0f)
+		location = LOCATION_RIGHT;
+	else if (impactRotation < 270.0f)
+		location = LOCATION_FRONT;
+	else
+		location = LOCATION_LEFT;
+
+	// Determine height layer  
+	if (bulletHeight > clientHeight - 2)
+		location |= LOCATION_HEAD;
+	else if (bulletHeight > clientHeight - 8)
+		location |= LOCATION_FACE;
+	else if (bulletHeight > clientHeight - 10)
+		location |= LOCATION_SHOULDER;
+	else if (bulletHeight > clientHeight - 16)
+		location |= LOCATION_CHEST;
+	else if (bulletHeight > clientHeight - 26)
+		location |= LOCATION_STOMACH;
+	else if (bulletHeight > clientHeight - 29)
+		location |= LOCATION_GROIN;
+	else if (bulletHeight < 4)
+		location |= LOCATION_FOOT;
+	else
+		location |= LOCATION_LEG;
+
+	lasthurt_location = location;
+
+	// Apply damage multipliers  
+	float multiplier = 1.0f;
+	int bodyPart = location & ~(LOCATION_BACK | LOCATION_LEFT | LOCATION_RIGHT | LOCATION_FRONT);
+
+	switch (bodyPart) {
+	case LOCATION_HEAD:
+		multiplier = 10.0f; // hitting the head at any area is an instant kill, so it gives a very good reward.
+		break;
+	case LOCATION_FACE:
+		multiplier = (location & LOCATION_FRONT) ? 5.0f : 2.5f; // ouch.. the face is very vulnerable, so its gonna give a good reward
+		// however you cant hit it from the back, so you can only hit from the side (nose?) or from the front.
+		break;
+	case LOCATION_SHOULDER:
+		multiplier = (location & (LOCATION_FRONT | LOCATION_BACK)) ? 1.5f : 1.0f; // the shoulder is a very vulnerable part of the body,
+		// so it gives a good reward.
+		break;
+	case LOCATION_CHEST:
+		multiplier = (location & (LOCATION_FRONT | LOCATION_BACK)) ? 2.5f : 1.2f; // the chest has vital organs, so it gives a good reward
+		// however if its hit from the side, it wont give much of a reward, nor a penalty, due to the fact that
+		// organs are in the center, and due to the body being rather slim than wide, it is more likely to hit the organs from
+		// the front or back than from the sides.
+		break;
+	case LOCATION_STOMACH:
+		multiplier = 1.5f; // the stomach can cause internal bleeding, so it does give a good penalty to the target.
+		break;
+	case LOCATION_GROIN:
+		multiplier = (location & LOCATION_FRONT) ? 1.3f : 1.0f; // balls.. ouch! 
+		break;
+	case LOCATION_LEG:
+		multiplier = 1.1f; // the leg does not give much of a reward, but it also doesn't have any vital organs, so it doesn't give much of a penalty either.
+		break;
+	case LOCATION_FOOT:
+		multiplier = 0.5f; // the foot is a very small target, however it has no vital organs, leading to it having negative damage.
+		// 1 x 0.5 = 0.5 meaning it actually removes half of the default damage.
+		break;
+	}
+
+	return baseDamage * multiplier;
+}
+
 EntityMemory::EntityMemory( BaseEntity* ent, AI::Relationship relationship )
 {
 	if ( nullptr == ent )
@@ -300,24 +392,12 @@ void Mercenary::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageIn
 	if ( health <= 0 )
 		return;
 
-	health -= info.damage;
+	float finalDamage = CalculateLocationDamage(info.location, info.damage);
+
+	health -= finalDamage;
 
 	RegisterVisibleEntity( static_cast<BaseEntity*>( attacker ) );
 
-	if ( painSoundTimer < level.time * 0.001f )
-	{
-		// Kids huh
-		if ( g_violence.integer )
-		{
-			// Play pain sound
-			gameWorld
-				->CreateTempEntity( GetCurrentOrigin(), EV_GENERAL_SOUND )
-				->GetState()->eventParm = PainSounds[PainSoundCounter++ % 4];
-
-		}
-		
-		painSoundTimer = level.time * 0.001f + 0.5f;
-	}
 
 	if ( health <= 0 )
 	{
