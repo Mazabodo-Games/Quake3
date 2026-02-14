@@ -569,7 +569,7 @@ static void FS_CheckFilenameIsMutable( const char *filename,
 {
 	// Check if the filename ends with the library, QVM, or pk3 extension
 	if( Sys_DllExtension( filename )
-		|| COM_CompareExtension( filename, ".qvm" )
+		//|| COM_CompareExtension( filename, ".qvm" ) // depr
 		|| COM_CompareExtension( filename, ".pk3" ) )
 	{
 		Com_Error( ERR_FATAL, "%s: Not allowed to manipulate '%s' due "
@@ -1267,17 +1267,13 @@ long FS_FOpenFileReadDir(const char *filename, searchpath_t *search, fileHandle_
 						   !FS_IsExt(filename, ".bot", len) &&
 						   !FS_IsExt(filename, ".arena", len) &&
 						   !FS_IsExt(filename, ".menu", len) &&
-						   Q_stricmp(filename, "vm/qagame.qvm") != 0 &&
+						   //Q_stricmp(filename, "vm/qagame.qvm") != 0 && // depr
 						   !strstr(filename, "levelshots"))
 						{
 							pak->referenced |= FS_GENERAL_REF;
 						}
 					}
 
-					if(strstr(filename, "cgame.qvm"))
-						pak->referenced |= FS_CGAME_REF;
-					if(strstr(filename, "ui.qvm"))
-						pak->referenced |= FS_UI_REF;
 
 					if(uniqueFILE)
 					{
@@ -1434,7 +1430,7 @@ Find a suitable VM file in search path order.
 
 In each searchpath try:
  - open DLL file if DLL loading enabled
- - open QVM file
+ - (Open QVM file) NOTE: QVM file loading will be deprecated
 
 Enable search for DLL by setting enableDll to FSVM_ENABLEDLL
 
@@ -1448,7 +1444,7 @@ int FS_FindVM(void **startSearch, char *found, int foundlen, const char *name, i
 	searchpath_t *search, *lastSearch;
 	directory_t *dir;
 	pack_t *pack;
-	char dllName[MAX_OSPATH], qvmName[MAX_OSPATH];
+	char dllName[MAX_OSPATH]; //qvmName[MAX_OSPATH];
 	char *netpath;
 
 	if(!fs_searchpaths)
@@ -1457,7 +1453,7 @@ int FS_FindVM(void **startSearch, char *found, int foundlen, const char *name, i
 	if(enableDll)
 		Com_sprintf(dllName, sizeof(dllName), "%s" ARCH_STRING DLL_EXT, name);
 
-	Com_sprintf(qvmName, sizeof(qvmName), "vm/%s.qvm", name);
+	//Com_sprintf(qvmName, sizeof(qvmName), "vm/%s.qvm", name);
 
 	lastSearch = (searchpath_t*)*startSearch;
 	if(*startSearch == NULL)
@@ -1484,11 +1480,11 @@ int FS_FindVM(void **startSearch, char *found, int foundlen, const char *name, i
 				}
 			}
 
-			if(FS_FOpenFileReadDir(qvmName, search, NULL, qfalse, qfalse) > 0)
-			{
-				*startSearch = search;
-				return VMI_COMPILED;
-			}
+			//if(FS_FOpenFileReadDir(qvmName, search, NULL, qfalse, qfalse) > 0)
+			//{
+			//	*startSearch = search;
+			//	return VMI_COMPILED;
+			//}
 		}
 		else if(search->pack)
 		{
@@ -1506,12 +1502,12 @@ int FS_FindVM(void **startSearch, char *found, int foundlen, const char *name, i
 				}
 			}
 
-			if(FS_FOpenFileReadDir(qvmName, search, NULL, qfalse, qfalse) > 0)
-			{
-				*startSearch = search;
-
-				return VMI_COMPILED;
-			}
+			//if(FS_FOpenFileReadDir(qvmName, search, NULL, qfalse, qfalse) > 0)
+			//{
+			//	*startSearch = search;
+			//
+			//	return VMI_COMPILED;
+			//}
 		}
 
 		search = search->next;

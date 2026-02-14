@@ -22,9 +22,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 //
 // cg_syscalls.c -- this file is only included when building a dll
 // cg_syscalls.asm is included instead when building a qvm
-#ifdef Q3_VM
-#error "Do not use in VM build"
-#endif
+//#ifdef Q3_VM
+//#error "Do not use in VM build"
+//#endif
+
+// This is rewritten, you cannot build this in VM anyway.
 
 #include "cg_local.hpp"
 

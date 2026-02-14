@@ -25,9 +25,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 // Some of the vector functions are static inline in q_shared.h. q3asm
 // doesn't understand static functions though, so we only want them in
 // one file. That's what this is about.
-#ifdef Q3_VM
-#define __Q3_VM_MATH
-#endif
+//#ifdef Q3_VM
+//#define __Q3_VM_MATH
+//#endif
 
 #include "q_shared.hpp"
 

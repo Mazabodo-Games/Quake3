@@ -164,11 +164,12 @@ static cvarTable_t gameCvarTable[] = {
 static int gameCvarTableSize = ARRAY_LEN( gameCvarTable );
 
 /*
+/*
 ================
 vmMain
 
-This is the only way control passes into the module.
-This must be the very first function compiled into the .q3vm file
+This is the DLL entry point called by the engine.
+The engine uses this to communicate with the game Module
 ================
 */
 extern "C"

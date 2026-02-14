@@ -245,7 +245,6 @@ static void PM_Friction( void ) {
 	vel[2] = vel[2] * newspeed;
 }
 
-
 /*
 ==============
 PM_Accelerate
@@ -253,45 +252,28 @@ PM_Accelerate
 Handles user intended acceleration
 ==============
 */
-static void PM_Accelerate( vec3_t wishdir, float wishspeed, float accel ) {
-#if 1
+static void PM_Accelerate(vec3_t wishdir, float wishspeed, float accel) {
 	// q2 style
 	int			i;
 	float		addspeed, accelspeed, currentspeed;
 
-	currentspeed = DotProduct (pm->ps->velocity, wishdir);
+	// See if we are changing direction a bit
+	currentspeed = DotProduct(pm->ps->velocity, wishdir);
+
+	// Reduce wishspeed by the amount of veer.
 	addspeed = wishspeed - currentspeed;
+
+	// If not going to add any speed, done.
 	if (addspeed <= 0) {
 		return;
 	}
-	accelspeed = accel*pml.frametime*wishspeed;
-	//if (accelspeed > addspeed) {
-	//	accelspeed = addspeed;
-	//}
-	
-	for (i=0 ; i<3 ; i++) {
-		pm->ps->velocity[i] += accelspeed*wishdir[i];	
+	// Determine amount of acceleration.
+	accelspeed = accel * pml.frametime * wishspeed * pm_friction;
+
+	for (i = 0; i < 3; i++) {
+		pm->ps->velocity[i] += accelspeed * wishdir[i];
 	}
-#else
-	// proper way (avoids strafe jump maxspeed bug), but feels bad
-	vec3_t		wishVelocity;
-	vec3_t		pushDir;
-	float		pushLen;
-	float		canPush;
-
-	VectorScale( wishdir, wishspeed, wishVelocity );
-	VectorSubtract( wishVelocity, pm->ps->velocity, pushDir );
-	pushLen = VectorNormalize( pushDir );
-
-	canPush = accel*pml.frametime*wishspeed;
-	if (canPush > pushLen) {
-		canPush = pushLen;
-	}
-
-	VectorMA( pm->ps->velocity, canPush, pushDir, pm->ps->velocity );
-#endif
 }
-
 static float PM_CmdScale(usercmd_t* cmd);
 
 /*

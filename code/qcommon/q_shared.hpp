@@ -161,13 +161,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
  **********************************************************************/
 
-#ifdef Q3_VM
+//#ifdef Q3_VM
 
-#include "../game/bg_lib.h"
+//#include "../game/bg_lib.h"
 
-typedef int intptr_t;
-
-#else
+//typedef int intptr_t;
+//
+//#else
 
 #include <assert.h>
 #include <math.h>
@@ -218,7 +218,7 @@ int Q_vsnprintf(char *str, size_t size, const char *format, va_list ap);
   #define Q_vsnprintf vsnprintf
 #endif
 
-#endif
+//#endif
 
 
 #include "q_platform.hpp"
@@ -633,7 +633,9 @@ void ByteToDir( int b, vec3_t dir );
 
 #endif
 
-#ifdef Q3_VM
+// No Q3_VM
+
+/*#ifdef Q3_VM
 #ifdef VectorCopy
 #undef VectorCopy
 // this is a little hack to get more efficient copies in our interpreter
@@ -643,6 +645,7 @@ typedef struct {
 #define VectorCopy(a,b)	(*(vec3struct_t *)b=*(vec3struct_t *)a)
 #endif
 #endif
+*/
 
 #define VectorClear(a)			((a)[0]=(a)[1]=(a)[2]=0)
 #define VectorNegate(a,b)		((b)[0]=-(a)[0],(b)[1]=-(a)[1],(b)[2]=-(a)[2])

@@ -36,8 +36,8 @@ USER INTERFACE MAIN
 ================
 vmMain
 
-This is the only way control passes into the module.
-This must be the very first function compiled into the .qvm file
+This is the DLL entry point called by the engine.
+The engine uses this to communicate with the UI Module
 ================
 */
 Q_EXPORT intptr_t vmMain_implementation( int command, int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6, int arg7, int arg8, int arg9, int arg10, int arg11  ) {

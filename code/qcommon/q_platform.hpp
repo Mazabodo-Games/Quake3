@@ -26,14 +26,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 // this is for determining if we have an asm version of a C function
 #define idx64 0
 
-#ifdef Q3_VM
+//#ifdef Q3_VM
 
-#define id386 0
-#define idppc 0
-#define idppc_altivec 0
-#define idsparc 0
+//#define id386 0
+//#define idppc 0
+//#define idppc_altivec 0
+//#define idsparc 0
 
-#else
+//#else
 
 #if (defined _M_IX86 || defined __i386__) && !defined(C_ONLY)
 #define id386 1
@@ -286,17 +286,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 //================================================================== Q3VM ===
 
-#ifdef Q3_VM
+//#ifdef Q3_VM
 
-#define OS_STRING "q3vm"
-#define ID_INLINE
-#define PATH_SEP '/'
+//#define OS_STRING "q3vm"
+//#define ID_INLINE
+//#define PATH_SEP '/'
 
-#define ARCH_STRING "bytecode"
+//#define ARCH_STRING "bytecode"
 
-#define DLL_EXT ".qvm"
+//#define DLL_EXT ".qvm"
 
-#endif
+//#endif
 
 //===========================================================================
 
@@ -376,4 +376,4 @@ float FloatSwap (const float *f);
 
 #endif
 
-#endif
+//#endif

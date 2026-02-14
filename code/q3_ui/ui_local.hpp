@@ -29,7 +29,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include "../ui/ui_public.h"
 //redefine to old API version
 #undef UI_API_VERSION
-#define UI_API_VERSION	4
+#define UI_API_VERSION	5
 #include "../client/keycodes.hpp"
 #include "../Shared/bg_public.hpp"
 

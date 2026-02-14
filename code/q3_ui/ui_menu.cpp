@@ -1,26 +1,4 @@
 /*
-===========================================================================
-Copyright (C) 1999-2005 Id Software, Inc.
-
-This file is part of Quake III Arena source code.
-
-Quake III Arena source code is free software; you can redistribute it
-and/or modify it under the terms of the GNU General Public License as
-published by the Free Software Foundation; either version 2 of the License,
-or (at your option) any later version.
-
-Quake III Arena source code is distributed in the hope that it will be
-useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with Quake III Arena source code; if not, write to the Free Software
-Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
-===========================================================================
-*/
-//
-/*
 =======================================================================
 
 MAIN MENU
@@ -42,7 +20,6 @@ MAIN MENU
 #define ID_EXIT					17
 #define ID_HELP					18
 
-#define MAIN_BANNER_MODEL				"models/mapobjects/banner/banner5.md3"
 #define MAIN_MENU_VERTICAL_SPACING		34
 
 // from ui_help.cpp
@@ -143,7 +120,7 @@ void Main_MenuEvent (void* ptr, int event) {
 		break;
 
 	case ID_EXIT:
-		UI_ConfirmMenu( "Are you sure?", 0, MainMenu_ExitAction );
+		UI_ConfirmMenu( "Imagine leaving the game, what a loser.", 0, MainMenu_ExitAction );
 		break;
 	}
 }
@@ -155,7 +132,7 @@ MainMenu_Cache
 ===============
 */
 void MainMenu_Cache( void ) {
-	s_main.bannerModel = trap_R_RegisterModel( MAIN_BANNER_MODEL );
+	//s_main.bannerModel = trap_R_RegisterModel( MAIN_BANNER_MODEL );
 	trap_R_RegisterShaderNoMip( ART_HELP_ENG );
 	trap_R_RegisterShaderNoMip( ART_HELP_BOS );
 }
@@ -331,7 +308,7 @@ void UI_MainMenu( void ) {
 	s_main.singleplayer.generic.y			= y;
 	s_main.singleplayer.generic.id			= ID_SINGLEPLAYER;
 	s_main.singleplayer.generic.callback	= Main_MenuEvent; 
-	s_main.singleplayer.string				= "Singleplayer";
+	s_main.singleplayer.string				= "Story";
 	s_main.singleplayer.color				= color_menutext;
 	s_main.singleplayer.style				= style;
 
@@ -342,7 +319,7 @@ void UI_MainMenu( void ) {
 	s_main.multiplayer.generic.y			= y;
 	s_main.multiplayer.generic.id			= ID_MULTIPLAYER;
 	s_main.multiplayer.generic.callback		= Main_MenuEvent; 
-	s_main.multiplayer.string				= "Multiplayer";
+	s_main.multiplayer.string				= "Servers";
 	s_main.multiplayer.color				= color_menutext;
 	s_main.multiplayer.style				= style;
 
@@ -357,27 +334,27 @@ void UI_MainMenu( void ) {
 	s_main.setup.color						= color_menutext;
 	s_main.setup.style						= style;
 
-	//y += MAIN_MENU_VERTICAL_SPACING;
-	//s_main.demos.generic.type				= MTYPE_PTEXT;
-	//s_main.demos.generic.flags				= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
-	//s_main.demos.generic.x					= 320;
-	//s_main.demos.generic.y					= y;
-	//s_main.demos.generic.id					= ID_DEMOS;
-	//s_main.demos.generic.callback			= Main_MenuEvent; 
-	//s_main.demos.string						= "DEMOS";
-	//s_main.demos.color						= color_red;
-	//s_main.demos.style						= style;
+	y += MAIN_MENU_VERTICAL_SPACING;
+	s_main.demos.generic.type				= MTYPE_PTEXT;
+	s_main.demos.generic.flags				= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
+	s_main.demos.generic.x					= 320;
+	s_main.demos.generic.y					= y;
+	s_main.demos.generic.id					= ID_DEMOS;
+	s_main.demos.generic.callback			= Main_MenuEvent; 
+	s_main.demos.string						= "DEMOS";
+	s_main.demos.color						= color_red;
+	s_main.demos.style						= style;
 
-	//y += MAIN_MENU_VERTICAL_SPACING;
-	//s_main.cinematics.generic.type			= MTYPE_PTEXT;
-	//s_main.cinematics.generic.flags			= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
-	//s_main.cinematics.generic.x				= 320;
-	//s_main.cinematics.generic.y				= y;
-	//s_main.cinematics.generic.id			= ID_CINEMATICS;
-	//s_main.cinematics.generic.callback		= Main_MenuEvent; 
-	//s_main.cinematics.string				= "CINEMATICS";
-	//s_main.cinematics.color					= color_red;
-	//s_main.cinematics.style					= style;
+	y += MAIN_MENU_VERTICAL_SPACING;
+	s_main.cinematics.generic.type			= MTYPE_PTEXT;
+	s_main.cinematics.generic.flags			= QMF_CENTER_JUSTIFY|QMF_PULSEIFFOCUS;
+	s_main.cinematics.generic.x				= 320;
+	s_main.cinematics.generic.y				= y;
+	s_main.cinematics.generic.id			= ID_CINEMATICS;
+	s_main.cinematics.generic.callback		= Main_MenuEvent; 
+	s_main.cinematics.string				= "CINEMATICS";
+	s_main.cinematics.color					= color_red;
+	s_main.cinematics.style					= style;
 
 	if ( !uis.demoversion ) {
 		y += MAIN_MENU_VERTICAL_SPACING;
@@ -399,7 +376,7 @@ void UI_MainMenu( void ) {
 	s_main.exit.generic.y					= y;
 	s_main.exit.generic.id					= ID_EXIT;
 	s_main.exit.generic.callback			= Main_MenuEvent; 
-	s_main.exit.string						= "Exit";
+	s_main.exit.string						= "Quit";
 	s_main.exit.color						= color_menutext;
 	s_main.exit.style						= style;
 
