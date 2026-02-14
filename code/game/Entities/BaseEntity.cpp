@@ -165,6 +165,12 @@ std::vector<IEntity*> BaseEntity::GetTargetEntities() const
 	return entities;
 }
 
+void BaseEntity::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
+{
+	// Default implementation does nothing  
+	return;
+}
+
 IEntity* BaseEntity::GetTargetOf() const
 {
 	for ( size_t i = MAX_CLIENTS; i < level.num_entities; i++ )

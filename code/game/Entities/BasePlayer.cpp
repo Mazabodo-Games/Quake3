@@ -105,6 +105,7 @@ float CalculateLocationDamage(const Vector& point, BasePlayer* target, float bas
 
 void BasePlayer::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
 {
+	
 	int			take;
 	//int			asave;
 	int			knockback;
