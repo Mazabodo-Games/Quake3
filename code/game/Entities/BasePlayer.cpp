@@ -6,6 +6,8 @@
 #include "Game/IGameImports.h"
 #include "Maths/Vector.hpp"
 
+#include "BaseEntity.hpp"
+
 #include "Weapons/BaseWeapon.hpp"
 
 #include "BasePlayer.hpp"
@@ -24,7 +26,7 @@ void BasePlayer::Precache()
 	gameWorld->PrecacheModel( "models/characters/ragib/ragib.iqm" );
 }
 
-void BasePlayer::TakeDamage( IEntity* inflictor, IEntity* attacker, int damageFlags, float damageDealt )
+void BasePlayer::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
 {
 	int			take;
 	//int			asave;
@@ -698,6 +700,7 @@ void Entities::BasePlayer::WorldEffects()
 			}
 			else 
 			{
+				// TODO on takedamage: worldspawn is the attacker
 				if ( waterType & CONTENTS_LAVA ) 
 				{
 					TakeDamage( nullptr, nullptr, 0, 30 * waterLevel );

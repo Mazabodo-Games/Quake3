@@ -5,6 +5,13 @@ class KeyValueLibrary;
 
 #include <string>
 
+struct DamageInfo
+{
+	Vector direction; // dmg direction
+	int damageFlags;
+	float damage;
+};
+
 namespace Entities
 {
 	class IEntity;
@@ -31,7 +38,7 @@ namespace Entities
 		virtual void	Use( IEntity* activator, IEntity* caller, float value ) override;
 		virtual void	Touch( IEntity* other, trace_t* trace ) override;
 		virtual void	Blocked( IEntity* other ) override { return; }
-		virtual void	TakeDamage( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage ) override { return; }
+		virtual void	TakeDamage( IEntity* attacker, IEntity* inflictor, const DamageInfo& info ) override { return; }
 		virtual void	Die( IEntity* killer ) override { return; }
 
 		virtual void	Remove() override;

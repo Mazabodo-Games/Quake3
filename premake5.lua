@@ -87,7 +87,10 @@ if _ACTION == nil then
 end
 
 local BUILD_PATH = path.join("build", _ACTION)
-local IOQ3_PATH = path.join(path.getabsolute(".."), "ioq3")
+-- local IOQ3_PATH = path.join(path.getabsolute(".."), "ioq3")
+local IOQ3_PATH = path.getabsolute(".")
+local IOQ3_CODE_PATH = path.join(IOQ3_PATH, "code")
+
 
 if not os.isdir(IOQ3_PATH) then
 	print("ioquake3 not found at " .. IOQ3_PATH)
@@ -108,7 +111,7 @@ if not _OPTIONS["disable-renderer-bgfx"] and os.isdir(IOQ3_RENDERER_BGFX) then
 end	
 
 solution "ioquake3"
-	language "C"
+	language "C++"
 	location(BUILD_PATH)
 	startproject "ioquake3"
 	platforms { "x86", "x64" }
@@ -369,7 +372,7 @@ project "renderer_opengl1"
 	{
 		path.join(IOQ3_CODE_PATH, "jpeg-8c/*.c"),
 		path.join(IOQ3_CODE_PATH, "jpeg-8c/*.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/qcommon.h"),
@@ -457,7 +460,7 @@ project "renderer_opengl2"
 		path.join(BUILD_PATH, "dynamic/renderergl2/tonemap_vp.c"),
 		path.join(IOQ3_CODE_PATH, "jpeg-8c/*.c"),
 		path.join(IOQ3_CODE_PATH, "jpeg-8c/*.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/qcommon.h"),
@@ -542,7 +545,7 @@ setupGameDllProject(_OPTIONS["rename-baseq3"] or "baseq3", "cgame")
 		path.join(IOQ3_CODE_PATH, "cgame/*.h"),
 		path.join(IOQ3_CODE_PATH, "game/bg_*.c"),
 		path.join(IOQ3_CODE_PATH, "game/bg_*.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h")
@@ -558,7 +561,7 @@ setupGameDllProject(_OPTIONS["rename-baseq3"] or "baseq3", "qagame")
 	{
 		path.join(IOQ3_CODE_PATH, "game/*.c"),
 		path.join(IOQ3_CODE_PATH, "game/*.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h")
@@ -575,7 +578,7 @@ setupGameDllProject(_OPTIONS["rename-baseq3"] or "baseq3", "ui")
 		path.join(IOQ3_CODE_PATH, "game/bg_misc.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/*.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/*.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "ui/ui_syscalls.c")
@@ -602,7 +605,7 @@ setupGameDllProject(_OPTIONS["rename-missionpack"] or "missionpack", "cgame")
 		path.join(IOQ3_CODE_PATH, "cgame/*.h"),
 		path.join(IOQ3_CODE_PATH, "game/bg_*.c"),
 		path.join(IOQ3_CODE_PATH, "game/bg_*.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h"),
@@ -619,7 +622,7 @@ setupGameDllProject(_OPTIONS["rename-missionpack"] or "missionpack", "qagame")
 	{
 		path.join(IOQ3_CODE_PATH, "game/*.c"),
 		path.join(IOQ3_CODE_PATH, "game/*.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h")
@@ -636,7 +639,7 @@ setupGameDllProject(_OPTIONS["rename-missionpack"] or "missionpack", "ui")
 	{
 		path.join(IOQ3_CODE_PATH, "game/bg_misc.c"),
 		path.join(IOQ3_CODE_PATH, "game/bg_public.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "ui/*.c"),
@@ -648,28 +651,28 @@ end
 group "game_qvm"
 
 function gameQvmProject(_mod, _qvm, _defines, _files, _asmFile)
-	project(_mod .. "_" .. _qvm .. "_qvm")
-	kind "StaticLib"
-	files(_files)
-	links { "lcc", "q3asm", "q3cpp", "q3rcc" } -- build dependencies
-	configuration "**.c"
-		buildmessage "lcc %{file.name}"
-		buildcommands("\"%{cfg.targetdir}\\lcc.exe\" " .. _defines .. " -Wo-lccdir=\"%{cfg.targetdir}\" -o \"%{cfg.objdir}\\%{file.basename}.asm\" \"%{file.relpath}\"")
-		buildoutputs "%{cfg.objdir}\\%{file.basename}.asm"
-	configuration {}
-	local asmFiles = ""
-	for _,v in pairs(_files) do
-		local ext = path.getextension(v)
-		if ext == ".c" then
-			asmFiles = asmFiles .. path.getbasename(v) .. ".asm "
-		end
-	end
-	asmFiles = asmFiles .. _asmFile
-	postbuildcommands
-	{
-		"cd %{cfg.objdir}",
-		"\"$(TargetDir)/q3asm.exe\" -o \"$(TargetDir)/" .. _mod .. "/vm/" .. _qvm .. "\" " .. asmFiles
-	}
+--	project(_mod .. "_" .. _qvm .. "_qvm")
+--	kind "StaticLib"
+--	files(_files)
+--	links { "lcc", "q3asm", "q3cpp", "q3rcc" } -- build dependencies
+--	configuration "**.c"
+--		buildmessage "lcc %{file.name}"
+--		buildcommands("\"%{cfg.targetdir}\\lcc.exe\" " .. _defines .. " -Wo-lccdir=\"%{cfg.targetdir}\" -o \"%{cfg.objdir}\\%{file.basename}.asm\" \"%{file.relpath}\"")
+--		buildoutputs "%{cfg.objdir}\\%{file.basename}.asm"
+--	configuration {}
+--	local asmFiles = ""
+--	for _,v in pairs(_files) do
+--		local ext = path.getextension(v)
+--		if ext == ".c" then
+--			asmFiles = asmFiles .. path.getbasename(v) .. ".asm "
+--		end
+--	end
+--	asmFiles = asmFiles .. _asmFile
+--	postbuildcommands
+--	{
+--		"cd %{cfg.objdir}",
+--		"\"$(TargetDir)/q3asm.exe\" -o \"$(TargetDir)/" .. _mod .. "/vm/" .. _qvm .. "\" " .. asmFiles
+--	}
 end
 
 if not (_OPTIONS["disable-baseq3"] or _OPTIONS["disable-game-qvm"]) then
@@ -703,7 +706,7 @@ if not (_OPTIONS["disable-baseq3"] or _OPTIONS["disable-game-qvm"]) then
 		path.join(IOQ3_CODE_PATH, "game/bg_pmove.c"),
 		path.join(IOQ3_CODE_PATH, "game/bg_public.h"),
 		path.join(IOQ3_CODE_PATH, "game/bg_slidemove.c"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h")
@@ -758,7 +761,7 @@ if not (_OPTIONS["disable-baseq3"] or _OPTIONS["disable-game-qvm"]) then
 		path.join(IOQ3_CODE_PATH, "game/inv.h"),
 		path.join(IOQ3_CODE_PATH, "game/match.h"),
 		path.join(IOQ3_CODE_PATH, "game/syn.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h")
@@ -799,7 +802,7 @@ if not (_OPTIONS["disable-baseq3"] or _OPTIONS["disable-game-qvm"]) then
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_servers2.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_setup.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_sound.c"),
-		path.join(IOQ3_CODE_PATH, "q3_ui/ui_sparena.c"),
+--		path.join(IOQ3_CODE_PATH, "q3_ui/ui_sparena.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_specifyserver.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_splevel.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_sppostgame.c"),
@@ -808,7 +811,7 @@ if not (_OPTIONS["disable-baseq3"] or _OPTIONS["disable-game-qvm"]) then
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_team.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_teamorders.c"),
 		path.join(IOQ3_CODE_PATH, "q3_ui/ui_video.c"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h")
 	}
@@ -849,7 +852,7 @@ if not (_OPTIONS["disable-missionpack"] or _OPTIONS["disable-game-qvm"]) then
 		path.join(IOQ3_CODE_PATH, "game/bg_pmove.c"),
 		path.join(IOQ3_CODE_PATH, "game/bg_public.h"),
 		path.join(IOQ3_CODE_PATH, "game/bg_slidemove.c"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h"),
@@ -906,7 +909,7 @@ if not (_OPTIONS["disable-missionpack"] or _OPTIONS["disable-game-qvm"]) then
 		path.join(IOQ3_CODE_PATH, "game/inv.h"),
 		path.join(IOQ3_CODE_PATH, "game/match.h"),
 		path.join(IOQ3_CODE_PATH, "game/syn.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "qcommon/surfaceflags.h")
@@ -918,7 +921,7 @@ if not (_OPTIONS["disable-missionpack"] or _OPTIONS["disable-game-qvm"]) then
 		path.join(IOQ3_CODE_PATH, "game/bg_lib.h"),
 		path.join(IOQ3_CODE_PATH, "game/bg_misc.c"),
 		path.join(IOQ3_CODE_PATH, "game/bg_public.h"),
-		path.join(IOQ3_CODE_PATH, "qcommon/q_math.c"),
+		path.join(IOQ3_CODE_PATH, "qcommon/q_math.cpp"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.c"),
 		path.join(IOQ3_CODE_PATH, "qcommon/q_shared.h"),
 		path.join(IOQ3_CODE_PATH, "ui/ui_atoms.c"),
@@ -1055,7 +1058,10 @@ project "SDL2"
 		"imm32",
 		"setupapi",
 		"version",
-		"winmm"
+		"winmm",
+		"legacy_stdio_definitons",
+		"vcruntime"
+
 	}
 	-- msvcrt linker errors - VS bug?
 	configuration "Debug"
@@ -1076,73 +1082,73 @@ project "zlib"
 end
 
 -- Don't build tools used to build QVMs if they aren't used.
-if not ((_OPTIONS["disable-baseq3"] and _OPTIONS["disable-missionpack"]) or _OPTIONS["disable-game-qvm"]) then
-group "tool"
+--if not ((_OPTIONS["disable-baseq3"] and _OPTIONS["disable-missionpack"]) or _OPTIONS["disable-game-qvm"]) then
+--group "tool"
 
-project "lburg"
-	kind "ConsoleApp"
-	characterset "MBCS"
-	defines { "WIN32" }
-	files { path.join(IOQ3_CODE_PATH, "tools/lcc/lburg/*.c"), path.join(IOQ3_CODE_PATH, "tools/lcc/lburg/*.h") }
+--project "lburg"
+--	kind "ConsoleApp"
+--	characterset "MBCS"
+--	defines { "WIN32" }
+--	files { path.join(IOQ3_CODE_PATH, "tools/lcc/lburg/*.c"), path.join(IOQ3_CODE_PATH, "tools/lcc/lburg/*.h") }
 
-project "lcc"
-	kind "ConsoleApp"
-	characterset "MBCS"
-	defines { "WIN32" }
-	files
-	{
-		path.join(IOQ3_CODE_PATH, "tools/lcc/etc/bytecode.c"),
-		path.join(path.getabsolute("."), "lcc/lcc.c")
-	}
-	buildoptions
-	{
-		"/wd\"4273\"", -- "inconsistent dll linkage" getpid
-		"/wd\"4996\"" -- "The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name"
-	}
+--project "lcc"
+--	kind "ConsoleApp"
+--	characterset "MBCS"
+--	defines { "WIN32" }
+--	files
+--	{
+--		path.join(IOQ3_CODE_PATH, "tools/lcc/etc/bytecode.c"),
+---		path.join(path.getabsolute("."), "lcc/lcc.c")
+--	}
+--	buildoptions
+--	{
+--		"/wd\"4273\"", -- "inconsistent dll linkage" getpid
+--		"/wd\"4996\"" -- "The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name"
+--	}
 
-project "q3asm"
-	kind "ConsoleApp"
-	characterset "MBCS"
-	defines { "WIN32" }
-	files { path.join(IOQ3_CODE_PATH, "tools/asm/*.c"), path.join(IOQ3_CODE_PATH, "tools/asm/*.h") }
-	buildoptions { "/wd\"4273\""} -- "inconsistent dll linkage" strupr
+--project "q3asm"
+--	kind "ConsoleApp"
+--	characterset "MBCS"
+--	defines { "WIN32" }
+--	files { path.join(IOQ3_CODE_PATH, "tools/asm/*.c"), path.join(IOQ3_CODE_PATH, "tools/asm/*.h") }
+--	buildoptions { "/wd\"4273\""} -- "inconsistent dll linkage" strupr
 	
-project "q3cpp"
-	kind "ConsoleApp"
-	characterset "MBCS"
-	defines { "WIN32" }
-	files { path.join(IOQ3_CODE_PATH, "tools/lcc/cpp/*.c"), path.join(IOQ3_CODE_PATH, "tools/lcc/cpp/*.h") }
-	buildoptions
-	{
-		"/wd\"4018\"", -- "signed/unsigned mismatch"
-		"/wd\"4996\"" -- "The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name"
-	}
-
-project "q3rcc"
-	kind "ConsoleApp"
-	characterset "MBCS"
-	defines { "WIN32" }
-	files
-	{
-		path.join(IOQ3_CODE_PATH, "tools/lcc/src/*.c"),
-		path.join(IOQ3_CODE_PATH, "tools/lcc/src/*.h"),
-		path.join(IOQ3_CODE_PATH, "tools/lcc/src/dagcheck.md"),
-		path.join(BUILD_PATH, "dynamic/dagcheck.c")
-	}
-	vpaths
-	{
-		["dynamic"] = path.join(BUILD_PATH, "dynamic/*.c"),
-		["*"] = path.join(IOQ3_CODE_PATH, "tools/lcc/src")
-	}
-	includedirs { path.join(IOQ3_CODE_PATH, "tools/lcc/src") } -- for dagcheck.c
-	links { "lburg" } -- build dependency
-	buildoptions
-	{
-		"/wd\"4018\"", -- "signed/unsigned mismatch"
-		"/wd\"4244\"" -- "conversion from 'x' to 'y', possible loss of data"
-	}
-	configuration "**.md"
-		buildmessage "lburg %{file.basename}"
-		buildcommands("\"" .. path.join("%{cfg.targetdir}", "lburg.exe") .. "\" \"%{file.relpath}\" > \"dynamic\\%{file.basename}.c\"")
-		buildoutputs(path.join(BUILD_PATH, "dynamic\\%{file.basename}.c"))
-end
+--project "q3cpp"
+--	kind "ConsoleApp"
+--	characterset "MBCS"
+--	defines { "WIN32" }
+--	files { path.join(IOQ3_CODE_PATH, "tools/lcc/cpp/*.c"), path.join(IOQ3_CODE_PATH, "tools/lcc/cpp/*.h") }
+--	buildoptions
+--	{
+--		"/wd\"4018\"", -- "signed/unsigned mismatch"
+--		"/wd\"4996\"" -- "The POSIX name for this item is deprecated. Instead, use the ISO C++ conformant name"
+--	}
+--
+--project "q3rcc"
+--	kind "ConsoleApp"
+--	characterset "MBCS"
+--	defines { "WIN32" }
+-- 	files
+--	{
+--		path.join(IOQ3_CODE_PATH, "tools/lcc/src/*.c"),
+--		path.join(IOQ3_CODE_PATH, "tools/lcc/src/*.h"),
+--		path.join(IOQ3_CODE_PATH, "tools/lcc/src/dagcheck.md"),
+--		path.join(BUILD_PATH, "dynamic/dagcheck.c")
+--	}
+--	vpaths
+--	{
+--		["dynamic"] = path.join(BUILD_PATH, "dynamic/*.c"),
+--		["*"] = path.join(IOQ3_CODE_PATH, "tools/lcc/src")
+--	}
+--	includedirs { path.join(IOQ3_CODE_PATH, "tools/lcc/src") } -- for dagcheck.c
+--	links { "lburg" } -- build dependency
+--	buildoptions
+--	{
+--		"/wd\"4018\"", -- "signed/unsigned mismatch"
+---		"/wd\"4244\"" -- "conversion from 'x' to 'y', possible loss of data"
+--	}
+--	configuration "**.md"
+--		buildmessage "lburg %{file.basename}"
+--		buildcommands("\"" .. path.join("%{cfg.targetdir}", "lburg.exe") .. "\" \"%{file.relpath}\" > \"dynamic\\%{file.basename}.c\"")
+--		buildoutputs(path.join(BUILD_PATH, "dynamic\\%{file.basename}.c"))
+--end

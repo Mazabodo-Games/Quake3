@@ -100,6 +100,10 @@ Vector Vector::FromAngles( float pitch, float yaw, float radius )
 	);
 }
 
+/*
+GPL Function
+Alternative code: MIT, Admer
+*/
 void Vector::AngleVectors( const Vector& angles, Vector* forward, Vector* right, Vector* up )
 {
 	float		angle;

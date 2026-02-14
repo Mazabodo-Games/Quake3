@@ -1,3 +1,7 @@
+/*
+Admer456 - Hyperliteral
+*/
+
 #include "Maths/Vector.hpp"
 
 #include "Game/g_local.hpp"
