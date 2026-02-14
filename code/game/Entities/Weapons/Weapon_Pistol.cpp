@@ -11,6 +11,7 @@
 
 #include "Weapon_Pistol.hpp"
 
+
 using namespace Entities;
 
 extern vmCvar_t g_violence;
@@ -204,8 +205,6 @@ void Weapon_Pistol::Shoot()
 	DamageInfo di;
 	di.direction = forward;
 	di.location = tr.endpos;
-	di.damageType = DamageFlags::Bullet;
-	di.DamageAmount = bulletDamage;
 	//ent->TakeDamage( this, this, DamageFlags::Bullet, bulletDamage );
 	ent->TakeDamage(player, this, di);
 
@@ -291,7 +290,8 @@ void Weapon_Pistol::TestThroughWall( trace_t* tr, Vector direction, float damage
 		}
 	}
 
-	ent->TakeDamage( player, player, DamageFlags::Bullet, damage );
+	DamageInfo di; 
+	ent->TakeDamage(player, this, di);
 	TestThroughWall( tr, direction, damage );
 }
 

@@ -118,7 +118,9 @@ void BasePlayer::Command_Kill()
 	flags &= ~FL_GODMODE;
 	client->ps.stats[STAT_HEALTH] = health = -999;
 
-	TakeDamage( this, this, 0, 1000 );
+	DamageInfo di;
+
+	TakeDamage( this, this, di );
 }
 
 void BasePlayer::Command_Team()

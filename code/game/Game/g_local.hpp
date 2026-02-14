@@ -26,11 +26,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include "../shared/bg_public.hpp"
 #include "g_public.hpp"
 #include "Maths/Vector.hpp"
+// Define DamageInfo before IEntity.hpp needs it  
+struct DamageInfo
+{
+	Vector direction;   // dmg direction  
+	Vector location;    // impact point (tr.endpos)  
+	int damageFlags;
+	float damage;
+};
+
 #include "Entities/IEntity.hpp"
 #include "Entities/EntityClassInfo.hpp"
 #include "Collections/KeyValueLibrary.hpp"
 
 //==================================================================
+
 
 // the "gameversion" client command will print this plus compile date
 #define	GAMEVERSION	BASEGAME
@@ -297,8 +307,9 @@ struct gclient_s {
 
 	//
 	int			lastkilled_client;	// last client that this client killed
-	int			lasthurt_client;	// last client that damaged this client
-	int			lasthurt_mod;		// type of damage the client did
+	int			lasthurt_client;    // last client that damaged this client  
+	int			lasthurt_mod;       // type of damage the client did  
+	int			lasthurt_location;  // Where the client was hit
 
 	// timers
 	int			respawnTime;		// can respawn when time > this, force after g_forcerespwan

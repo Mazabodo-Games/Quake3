@@ -109,6 +109,7 @@ void EnvExplosion::RadiusDamage( float damageAmount, float radius )
 		}
 
 		// Bang
-		ent->TakeDamage( activator, this, 0, damage );
+		DamageInfo di;
+		ent->TakeDamage( activator, this, di );
 	}
 }

@@ -14,7 +14,7 @@ namespace Entities
 		void Precache() override;
 
 		void Use( IEntity* activator, IEntity* caller, float value ) override;
-		void TakeDamage( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage ) override;
+		void TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info) override;
 	
 	protected:
 		void Explode();

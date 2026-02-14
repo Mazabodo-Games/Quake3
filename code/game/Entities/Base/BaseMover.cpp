@@ -302,7 +302,8 @@ bool BaseMover::MoverPush( Vector move, Vector amove, BaseEntity** obstacle )
 		// bobbing entities are instant-kill and never get blocked
 		if ( GetState()->pos.trType == TR_SINE || GetState()->apos.trType == TR_SINE )
 		{
-			check->TakeDamage( this, this, DAMAGE_NO_PROTECTION, 99999 );
+			DamageInfo di;
+			check->TakeDamage( this, this, di );
 			continue;
 		}
 

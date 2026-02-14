@@ -382,7 +382,10 @@ void BaseEntity::KillBox( bool onlyPlayers )
 		}
 
 		// nail it
-		hit->TakeDamage( this, this, DAMAGE_NO_PROTECTION, 100000 );
+		DamageInfo di;
+		di.damageFlags = DAMAGE_NO_PROTECTION;
+		di.damage = 100000;
+		hit->TakeDamage(this, this, di);
 	}
 }
 
@@ -419,7 +422,8 @@ void BaseEntity::KillBox( const Vector& size, bool onlyPlayers )
 		}
 
 		// nail it
-		hit->TakeDamage( this, this, DAMAGE_NO_PROTECTION, 100000 );
+		DamageInfo di;
+		hit->TakeDamage( this, this, di );
 	}
 }
 

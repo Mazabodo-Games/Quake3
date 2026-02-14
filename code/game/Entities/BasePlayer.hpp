@@ -14,7 +14,7 @@ namespace Entities
 		void			Spawn() override;
 		void			Precache() override;
 
-		void			TakeDamage( IEntity* inflictor, IEntity* attacker, int damageFlags, float damageDealt ) override;
+		void TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info) override;
 
 	public: // "Properties"
 		gclient_t*		GetClient();

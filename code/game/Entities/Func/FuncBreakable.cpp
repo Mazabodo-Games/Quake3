@@ -46,12 +46,14 @@ void FuncBreakable::Use( IEntity* activator, IEntity* caller, float value )
 	health = 0;
 }
 
-void FuncBreakable::TakeDamage( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage )
+void FuncBreakable::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
 {
 	if ( spawnFlags & SF_TriggerOnly )
 		return;
 
-	health -= damage;
+	DamageInfo di;
+
+	health -= di.damage;
 
 	gibDirection = (GetAverageOrigin() + GetCurrentOrigin()) - inflictor->GetCurrentOrigin();
 

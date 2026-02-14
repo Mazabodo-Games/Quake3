@@ -73,7 +73,10 @@ void FuncDoor::Spawn()
 
 void FuncDoor::Blocked( IEntity* other )
 {
-	other->TakeDamage( this, this, 0, 99999 );
+	DamageInfo di;
+	di.damageFlags;
+	di.damage = 99999;
+	other->TakeDamage(this, this, di);
 }
 
 void FuncDoor::DoorThink()

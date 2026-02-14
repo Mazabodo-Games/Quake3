@@ -78,7 +78,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define BASETA				"missionpack"
 
 #ifndef PRODUCT_VERSION
-  #define PRODUCT_VERSION "1.36"
+  #define PRODUCT_VERSION "1.00"
 #endif
 
 #ifndef PRODUCT_DATE
@@ -1395,6 +1395,25 @@ enum trType_t
 	TR_SINE,					// value = base + sin( time / duration ) * delta
 	TR_GRAVITY
 };
+
+// Locational damage flags  
+#define LOCATION_NONE       0x00000000  
+
+// Height layers  
+#define LOCATION_HEAD       0x00000001  
+#define LOCATION_FACE       0x00000002  
+#define LOCATION_SHOULDER   0x00000004  
+#define LOCATION_CHEST      0x00000008  
+#define LOCATION_STOMACH    0x00000010  
+#define LOCATION_GROIN      0x00000020  
+#define LOCATION_LEG        0x00000040  
+#define LOCATION_FOOT       0x00000080  
+
+// Direction flags  
+#define LOCATION_LEFT       0x00000100  
+#define LOCATION_RIGHT      0x00000200  
+#define LOCATION_FRONT      0x00000400  
+#define LOCATION_BACK       0x00000800
 
 // Tightly packed and optimised axial orientation
 // You can extract forward, up and right vectors from this,

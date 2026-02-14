@@ -41,17 +41,21 @@ void PropExplosiveBarrel::Use( IEntity* activator, IEntity* caller, float value 
 	if ( !GetState()->modelindex )
 		return;
 
-	TakeDamage( activator, caller, DamageFlags::Bullet, 100 );
+	DamageInfo di;
+
+	TakeDamage( activator, caller, di );
 }
 
-void PropExplosiveBarrel::TakeDamage( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage )
+void PropExplosiveBarrel::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
 {
-	if ( damageFlags & DamageFlags::Punch )
+	DamageInfo di;
+
+	if ( di.damageFlags & DamageFlags::Punch )
 	{
 		return;
 	}
 
-	health -= damage;
+	health -= di.damage;
 
 	if ( health <= 0 )
 	{
@@ -155,6 +159,7 @@ void PropExplosiveBarrel::RadiusDamage( float damageAmount, float radius )
 		}
 
 		// Bang
-		ent->TakeDamage( activator, this, 0, damage );
+		DamageInfo di;
+		ent->TakeDamage( activator, this, di );
 	}
 }

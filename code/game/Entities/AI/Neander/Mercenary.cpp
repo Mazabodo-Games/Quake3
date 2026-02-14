@@ -293,12 +293,12 @@ void Mercenary::Precache()
 	IdleSounds[6] = gameWorld->PrecacheSound( "sound/humans/idle7.wav" );
 }
 
-void Mercenary::TakeDamage( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage )
+void Mercenary::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
 {
 	if ( health <= 0 )
 		return;
 
-	health -= damage;
+	health -= info.damage;
 
 	RegisterVisibleEntity( static_cast<BaseEntity*>( attacker ) );
 
@@ -1267,7 +1267,12 @@ void Mercenary::AttackPistol( Vector direction )
 
 	float bulletDamage = 20.0f;
 
-	ent->TakeDamage( this, this, DamageFlags::Bullet, bulletDamage );
+	DamageInfo di;
+	di.direction = forward;
+	di.location = tr.endpos;
+	di.damageFlags = DamageFlags::Bullet;
+	di.damage = bulletDamage;
+	ent->TakeDamage(this, this, di);
 
 	// Add a bullet hole if it's a brush or worldspawn
 	if ( (ent->GetState()->solid == SOLID_BMODEL) || (ent->GetEntityIndex() == ENTITYNUM_WORLD) )

@@ -26,6 +26,83 @@ void BasePlayer::Precache()
 	gameWorld->PrecacheModel( "models/characters/ragib/ragib.iqm" );
 }
 
+float CalculateLocationDamage(const Vector& point, BasePlayer* target, float baseDamage)
+{
+	if (baseDamage <= 0 || !target->GetClient())
+		return baseDamage;
+
+	gclient_t* client = target->GetClient();
+	entityShared_t* shared = target->GetShared();
+
+	// Calculate relative height  
+	float clientFeetZ = shared->currentOrigin[2] + shared->mins[2];
+	float clientHeight = shared->maxs[2] - shared->mins[2];
+	float bulletHeight = point[2] - clientFeetZ;
+
+	// Calculate direction  
+	Vector bulletPath = Vector(shared->currentOrigin) - point;
+	Vector bulletAngle;
+	vectoangles(bulletPath, bulletAngle);
+
+	int clientRotation = (int)client->ps.viewangles[YAW];
+	int bulletRotation = (int)bulletAngle[YAW];
+	int impactRotation = abs(clientRotation - bulletRotation);
+
+	impactRotation = (impactRotation + 45) % 360;
+
+	// Determine direction  
+	if (impactRotation < 90)
+		client->lasthurt_location = LOCATION_BACK;
+	else if (impactRotation < 180)
+		client->lasthurt_location = LOCATION_RIGHT;
+	else if (impactRotation < 270)
+		client->lasthurt_location = LOCATION_FRONT;
+	else
+		client->lasthurt_location = LOCATION_LEFT;
+
+	// Determine body part  
+	if (bulletHeight > clientHeight - 2)
+		client->lasthurt_location |= LOCATION_HEAD;
+	else if (bulletHeight > clientHeight - 8)
+		client->lasthurt_location |= LOCATION_FACE;
+	else if (bulletHeight > clientHeight - 10)
+		client->lasthurt_location |= LOCATION_SHOULDER;
+	else if (bulletHeight > clientHeight - 16)
+		client->lasthurt_location |= LOCATION_CHEST;
+	else if (bulletHeight > clientHeight - 26)
+		client->lasthurt_location |= LOCATION_STOMACH;
+	else if (bulletHeight > clientHeight - 29)
+		client->lasthurt_location |= LOCATION_GROIN;
+	else if (bulletHeight < 4)
+		client->lasthurt_location |= LOCATION_FOOT;
+	else
+		client->lasthurt_location |= LOCATION_LEG;
+
+	// Apply damage multipliers  
+	int bodyPart = client->lasthurt_location & ~(LOCATION_BACK | LOCATION_LEFT | LOCATION_RIGHT | LOCATION_FRONT);
+
+	switch (bodyPart) {
+	case LOCATION_HEAD:
+		return baseDamage * 1.8f;
+	case LOCATION_FACE:
+		return (client->lasthurt_location & LOCATION_FRONT) ? baseDamage * 5.0f : baseDamage * 1.8f;
+	case LOCATION_SHOULDER:
+		return (client->lasthurt_location & (LOCATION_FRONT | LOCATION_BACK)) ? baseDamage * 1.4f : baseDamage * 1.1f;
+	case LOCATION_CHEST:
+		return (client->lasthurt_location & (LOCATION_FRONT | LOCATION_BACK)) ? baseDamage * 1.3f : baseDamage * 0.8f;
+	case LOCATION_STOMACH:
+		return baseDamage * 1.2f;
+	case LOCATION_GROIN:
+		return (client->lasthurt_location & LOCATION_FRONT) ? baseDamage * 1.3f : baseDamage;
+	case LOCATION_LEG:
+		return baseDamage * 0.7f;
+	case LOCATION_FOOT:
+		return baseDamage * 0.5f;
+	default:
+		return baseDamage;
+	}
+}
+
 void BasePlayer::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info)
 {
 	int			take;
@@ -38,7 +115,16 @@ void BasePlayer::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageI
 		return;
 	}
 
-	damage = damageDealt;
+	damage = info.damage;
+
+	if (client && health > 0 && info.location[0] != 0 && info.location[1] != 0 && info.location[2] != 0)
+	{
+		damage = CalculateLocationDamage(info.location, this, damage);
+	}
+	else if (client)
+	{
+		client->lasthurt_location = LOCATION_NONE;
+	}
 
 	// the intermission has already been qualified for, so don't
 	// allow any extra scoring
@@ -84,13 +170,13 @@ void BasePlayer::TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageI
 		knockback = 0;
 	}
 	
-	if ( damageFlags & DAMAGE_NO_KNOCKBACK ) 
+	if ( info.damageFlags & DAMAGE_NO_KNOCKBACK ) 
 	{
 		knockback = 0;
 	}
 
 	// check for completely getting out of the damage
-	if ( !(damageFlags & DAMAGE_NO_PROTECTION) ) 
+	if ( !(info.damageFlags & DAMAGE_NO_PROTECTION) ) 
 	{
 		//// if TF_NO_FRIENDLY_FIRE is set, don't do damage to the target
 		//// if the attacker was on the same team	
@@ -676,8 +762,10 @@ void Entities::BasePlayer::WorldEffects()
 
 				// don't play a normal pain sound
 				painDebounceTime = level.time + 200;
-
-				TakeDamage( nullptr, nullptr, DAMAGE_NO_ARMOR, damage );
+				DamageInfo di;
+				di.damageFlags = DAMAGE_NO_ARMOR;
+				di.damage = damage;
+				TakeDamage(this, this, di);
 			}
 		}
 	}
@@ -700,15 +788,21 @@ void Entities::BasePlayer::WorldEffects()
 			}
 			else 
 			{
+
+
 				// TODO on takedamage: worldspawn is the attacker
-				if ( waterType & CONTENTS_LAVA ) 
-				{
-					TakeDamage( nullptr, nullptr, 0, 30 * waterLevel );
+				if (waterType & CONTENTS_LAVA) {
+					DamageInfo di;
+					di.damageFlags = 0;
+					di.damage = 30 * waterLevel;
+					TakeDamage(nullptr, nullptr, di);
 				}
 
-				if ( waterType & CONTENTS_SLIME ) 
-				{
-					TakeDamage( nullptr, nullptr, 0, 10 * waterLevel );
+				if (waterType & CONTENTS_SLIME) {
+					DamageInfo di;
+					di.damageFlags = 0;
+					di.damage = 10 * waterLevel;
+					TakeDamage(nullptr, nullptr, di);
 				}
 			}
 		}

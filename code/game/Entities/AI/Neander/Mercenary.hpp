@@ -91,7 +91,7 @@ namespace Entities
 
 		void			Precache() override;
 
-		void			TakeDamage( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage ) override;
+		void TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info) override;
 		void			Die( IEntity* killer ) override;
 
 		BaseEntity*		TestEntityPosition() override;

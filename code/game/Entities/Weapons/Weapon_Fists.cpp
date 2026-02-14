@@ -96,5 +96,10 @@ void Weapon_Fists::Swing( float damage )
 	if ( nullptr == ent )
 		return;
 
-	ent->TakeDamage( player, player, DamageFlags::Punch, damage );
+	DamageInfo di;
+	di.direction = forward;
+	di.location = tr.endpos;
+	di.damageFlags = DamageFlags::Punch;
+	di.damage = damage;
+	ent->TakeDamage(player, player, di);
 }

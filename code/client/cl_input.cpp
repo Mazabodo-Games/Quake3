@@ -24,6 +24,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include "client.hpp"
 #include "ButtonFunction.hpp"
 
+/*
+JC-GPL= all of the file
+admers= buttonfunctions.
+*/
+
 unsigned	frame_msec;
 int			old_com_frameTime;
 
@@ -912,6 +917,7 @@ void CL_SendCmd( void ) {
 	CL_WritePacket();
 }
 
+// Admers
 BaseButtonFunction buttonFunctions[] =
 {
 	// movement buttons

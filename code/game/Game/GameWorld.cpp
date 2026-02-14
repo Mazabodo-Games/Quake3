@@ -1277,104 +1277,88 @@ void GameWorld::ClientImpacts( Entities::BasePlayer* player, pmove_t* pm )
 	}
 }
 
-void GameWorld::ClientEvents( Entities::BasePlayer* player, int oldEventSequence )
+void GameWorld::ClientEvents(Entities::BasePlayer* player, int oldEventSequence)
 {
 	using WeaponEvent = Entities::WeaponEvent;
 
-	int		i, j;
-	int		event;
+	int     i, j;
+	int     event;
 	gclient_t* client;
-	int		damage;
-	vec3_t	origin, angles;
-	//	qboolean	fired;
+	int     damage;
+	vec3_t  origin, angles;
 	gitem_t* item;
-	//gentity_t* drop;
 
 	client = player->GetClient();
 
-	if ( oldEventSequence < client->ps.eventSequence - MAX_PS_EVENTS ) 
+	if (oldEventSequence < client->ps.eventSequence - MAX_PS_EVENTS)
 	{
 		oldEventSequence = client->ps.eventSequence - MAX_PS_EVENTS;
 	}
-	
-	for ( i = oldEventSequence; i < client->ps.eventSequence; i++ ) 
+
+	for (i = oldEventSequence; i < client->ps.eventSequence; i++)
 	{
 		event = client->ps.events[i & (MAX_PS_EVENTS - 1)];
 
-		switch ( event ) {
+		switch (event) {
 		case EV_FALL_MEDIUM:
-		case EV_FALL_FAR:
-			if ( player->GetState()->eType != ET_PLAYER ) 
-			{
-				break;		// not in the player model
-			}
-			
-			if ( g_dmflags.integer & DF_NO_FALLING ) 
+		case EV_FALL_FAR: {  // Add opening brace here  
+			if (player->GetState()->eType != ET_PLAYER)
 			{
 				break;
 			}
-			
+
+			if (g_dmflags.integer & DF_NO_FALLING)
+			{
+				break;
+			}
+
 			damage = player->GetClient()->ps.fallDamage;
 
-			//player->pain_debounce_time = level.time + 200;	// no normal pain sound
-			player->TakeDamage( nullptr, nullptr, 0, damage );
+			DamageInfo di;
+			di.damageFlags = 0;
+			di.damage = damage;
+			player->TakeDamage(player, player, di);
 			break;
+		}  // Add closing brace here  
 
 		case EV_FIRE_WEAPON:
 			player->FireWeapon();
 			break;
 
-		case EV_WEAPON_PRIMARY:		player->SendWeaponEvent( WeaponEvent::WE_DoPrimaryAttack ); break;
-		case EV_WEAPON_SECONDARY:	player->SendWeaponEvent( WeaponEvent::WE_DoSecondaryAttack ); break;
-		case EV_WEAPON_TERTIARY:	player->SendWeaponEvent( WeaponEvent::WE_DoTertiaryAttack ); break;
-		case EV_WEAPON_RELOAD:		player->SendWeaponEvent( WeaponEvent::WE_DoReload ); break;
-		case EV_WEAPON_HOLSTER:		player->SendWeaponEvent( WeaponEvent::WE_DoHolster ); break;
-		case EV_WEAPON_DRAW:		player->SendWeaponEvent( WeaponEvent::WE_DoDraw ); break;
-		case EV_PLAYERUSE:			player->PlayerUse(); break;
+		case EV_WEAPON_PRIMARY:     player->SendWeaponEvent(WeaponEvent::WE_DoPrimaryAttack); break;
+		case EV_WEAPON_SECONDARY:   player->SendWeaponEvent(WeaponEvent::WE_DoSecondaryAttack); break;
+		case EV_WEAPON_TERTIARY:    player->SendWeaponEvent(WeaponEvent::WE_DoTertiaryAttack); break;
+		case EV_WEAPON_RELOAD:      player->SendWeaponEvent(WeaponEvent::WE_DoReload); break;
+		case EV_WEAPON_HOLSTER:     player->SendWeaponEvent(WeaponEvent::WE_DoHolster); break;
+		case EV_WEAPON_DRAW:        player->SendWeaponEvent(WeaponEvent::WE_DoDraw); break;
+		case EV_PLAYERUSE:          player->PlayerUse(); break;
 
-			// TODO: Handle this event
-		case EV_USE_ITEM1:		// teleporter
-			// drop flags in CTF
+		case EV_USE_ITEM1: {  // Add opening brace here  
+			// drop flags in CTF  
 			item = NULL;
 			j = 0;
 
-			if ( player->GetClient()->ps.powerups[PW_REDFLAG] ) 
+			if (player->GetClient()->ps.powerups[PW_REDFLAG])
 			{
-				item = BG_FindItemForPowerup( PW_REDFLAG );
+				item = BG_FindItemForPowerup(PW_REDFLAG);
 				j = PW_REDFLAG;
 			}
-			
-			else if ( player->GetClient()->ps.powerups[PW_BLUEFLAG] ) 
+			else if (player->GetClient()->ps.powerups[PW_BLUEFLAG])
 			{
-				item = BG_FindItemForPowerup( PW_BLUEFLAG );
+				item = BG_FindItemForPowerup(PW_BLUEFLAG);
 				j = PW_BLUEFLAG;
 			}
-			
-			else if ( player->GetClient()->ps.powerups[PW_NEUTRALFLAG] ) 
+			else if (player->GetClient()->ps.powerups[PW_NEUTRALFLAG])
 			{
-				item = BG_FindItemForPowerup( PW_NEUTRALFLAG );
+				item = BG_FindItemForPowerup(PW_NEUTRALFLAG);
 				j = PW_NEUTRALFLAG;
 			}
 
-			// TODO: Implement Drop_Item
-			/*if ( item ) 
-			{
-				//drop = Drop_Item( player, item, 0 );
-				// decide how many seconds it has left
-				drop->count = (player->GetClient()->ps.powerups[j] - level.time) / 1000;
-				if ( drop->count < 1 ) 
-				{
-					drop->count = 1;
-				}
-
-				player->GetClient()->ps.powerups[j] = 0;
-			}*/
-
-			//SelectSpawnPoint( player->GetClient()->ps.origin, origin, angles, qfalse );
-			//TeleportPlayer( player, origin, angles );
+			// TODO: Implement Drop_Item  
 			break;
+		} 
 
-		case EV_USE_ITEM2:		// medkit
+		case EV_USE_ITEM2:  // medkit  
 			player->health = player->GetClient()->ps.stats[STAT_MAX_HEALTH] + 25;
 			break;
 

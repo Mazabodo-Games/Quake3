@@ -1,6 +1,12 @@
 #include "client.hpp"
 #include "ButtonFunction.hpp"
 
+/*
+'kind of' Admers code
+
+TODO: reimplement in_keyup, in_keydown.
+*/
+
 int BitsToIndex( int bits )
 {
 	for ( int i = 0; i < 32; i++ )

@@ -4,10 +4,13 @@
 
 class EntityClassInfo;
 
+struct DamageInfo;  // or else error
+
 namespace Components
 {
 	class IComponent;
 }
+
 
 namespace Entities
 {
@@ -17,7 +20,7 @@ namespace Entities
 	typedef void (IEntity::* usePointer       )( IEntity* activator, IEntity* caller, float value );
 	typedef void (IEntity::* touchPointer     )( IEntity* other, trace_t* trace );
 	typedef void (IEntity::* blockedPointer   )( IEntity* other );
-	typedef void (IEntity::* takeDamagePointer)( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage );
+	typedef void (IEntity::* takeDamagePointer)(IEntity* attacker, IEntity* inflictor, const DamageInfo& info);
 	typedef void (IEntity::* diePointer       )( IEntity* killer );
 
 	class IEntity
@@ -33,7 +36,7 @@ namespace Entities
 		virtual void				Use( IEntity* activator, IEntity* caller, float value ) = 0;
 		virtual void				Touch( IEntity* other, trace_t* trace ) = 0;
 		virtual void				Blocked( IEntity* other ) = 0;
-		virtual void				TakeDamage( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage ) = 0;
+		virtual void				TakeDamage(IEntity* attacker, IEntity* inflictor, const DamageInfo& info) = 0;
 		virtual void				Die( IEntity* killer ) = 0;
 		
 		virtual void				Remove() = 0; // Mark for removal
@@ -194,7 +197,7 @@ namespace Entities
 		void						(IEntity::* useFunction)( IEntity* activator, IEntity* caller, float value );
 		void						(IEntity::* touchFunction)( IEntity* other, trace_t* trace );
 		void						(IEntity::* blockedFunction)( IEntity* other );
-		void						(IEntity::* takeDamageFunction)( IEntity* attacker, IEntity* inflictor, int damageFlags, float damage );
+		void (IEntity::* takeDamageFunction)(IEntity* attacker, IEntity* inflictor, const DamageInfo& info);
 		void						(IEntity::* dieFunction)( IEntity* killer );
 	};
 
