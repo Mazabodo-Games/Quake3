@@ -39,6 +39,9 @@
     <ClInclude Include="..\..\code\qcommon\Util\Utilities.hpp">
       <Filter>qcommon\Util</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\nuklear.h">
+      <Filter>ui</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\..\code\shared\bg_misc.cpp">
@@ -181,6 +184,9 @@
     </ClCompile>
     <ClCompile Include="..\..\code\q3_ui\ui_campaign.cpp">
       <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\nuke.cpp">
+      <Filter>qcommon</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

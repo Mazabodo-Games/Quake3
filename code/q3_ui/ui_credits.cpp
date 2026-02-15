@@ -61,6 +61,7 @@ static void UI_CreditMenu_Draw_ioq3( void ) {
 		"Zack Middleton",
 		"Ludwig Nussel",
 		"Julian Priestley",
+		"King paul the terrible II",
 		"Scirocco Six",
 		"Thilo Schulz",
 		"Zachary J. Slater",

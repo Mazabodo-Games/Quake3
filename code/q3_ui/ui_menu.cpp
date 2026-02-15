@@ -8,7 +8,7 @@ MAIN MENU
 
 
 #include "ui_local.hpp"
-
+#include "../qcommon/nuklear.h"
 
 #define ID_SINGLEPLAYER			10
 #define ID_MULTIPLAYER			11
@@ -102,25 +102,25 @@ void Main_MenuEvent (void* ptr, int event) {
 		UI_DemosMenu();
 		break;
 
-	case ID_CINEMATICS:
-		UI_CinematicsMenu();
-		break;
+//	case ID_CINEMATICS:
+//		UI_CinematicsMenu();
+//		break;
 
 	case ID_MODS:
 		UI_ModsMenu();
 		break;
 
-	case ID_TEAMARENA:
-		trap_Cvar_Set( "fs_game", BASETA);
-		trap_Cmd_ExecuteText( EXEC_APPEND, "vid_restart;" );
-		break;
+	//case ID_TEAMARENA:
+	//	trap_Cvar_Set( "fs_game", BASETA);
+	//	trap_Cmd_ExecuteText( EXEC_APPEND, "vid_restart;" );
+	//	break;
 
-	case ID_HELP:
-		UI_HelpMenu();
-		break;
+	//case ID_HELP:
+		//UI_HelpMenu();
+		//break;
 
 	case ID_EXIT:
-		UI_ConfirmMenu( "Imagine leaving the game, what a loser.", 0, MainMenu_ExitAction );
+		UI_ConfirmMenu( "Exiting.. really?", 0, MainMenu_ExitAction );
 		break;
 	}
 }
@@ -380,20 +380,20 @@ void UI_MainMenu( void ) {
 	s_main.exit.color						= color_menutext;
 	s_main.exit.style						= style;
 
-	s_main.help.generic.type				= MTYPE_PTEXT;
-	s_main.help.generic.flags				= QMF_RIGHT_JUSTIFY | QMF_PULSEIFFOCUS;
-	s_main.help.generic.x					= 640 - MAIN_MENU_HORIZONTAL_START;
-	s_main.help.generic.y					= y;
-	s_main.help.generic.id					= ID_HELP;
-	s_main.help.generic.callback			= Main_MenuEvent;
-	s_main.help.string						= "Help";
-	s_main.help.color						= color_menutext;
-	s_main.help.style						= UI_RIGHT | UI_DROPSHADOW;
+	// s_main.help.generic.type				= MTYPE_PTEXT;
+	// s_main.help.generic.flags				= QMF_RIGHT_JUSTIFY | QMF_PULSEIFFOCUS;
+	// s_main.help.generic.x					= 640 - MAIN_MENU_HORIZONTAL_START;
+	// s_main.help.generic.y					= y;
+	// s_main.help.generic.id					= ID_HELP;
+	// s_main.help.generic.callback			= Main_MenuEvent;
+	// s_main.help.string						= "Help";
+	// s_main.help.color						= color_menutext;
+	// s_main.help.style						= UI_RIGHT | UI_DROPSHADOW;
 
 	Menu_AddItem( &s_main.menu,	&s_main.singleplayer );
 	Menu_AddItem( &s_main.menu,	&s_main.multiplayer );
-	Menu_AddItem( &s_main.menu,	&s_main.setup );
-	Menu_AddItem( &s_main.menu, &s_main.help );
+	//Menu_AddItem( &s_main.menu,	&s_main.setup );
+	//Menu_AddItem( &s_main.menu, &s_main.help );
 	//Menu_AddItem( &s_main.menu,	&s_main.demos );
 	//Menu_AddItem( &s_main.menu,	&s_main.cinematics );
 	
