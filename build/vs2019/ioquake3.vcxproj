@@ -148,7 +148,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <AdditionalDependencies>user32.lib;advapi32.lib;winmm.lib;wsock32.lib;ws2_32.lib;OpenGL32.lib;psapi.lib;gdi32.lib;bLib.$(PlatformTarget).$(Configuration).lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalOptions>/SAFESEH:NO %(AdditionalOptions)</AdditionalOptions>
-      <AdditionalLibraryDirectories>..\..\libs\bLib\;D:\hyper-q3\libs\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\libs\bLib\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <Manifest>
       <AdditionalManifestFiles>../../res/win_manifest.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
@@ -377,13 +377,6 @@
     <ClCompile Include="..\..\code\sys\sys_win32.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <CustomBuild Include="..\..\code\asm\common_x64.asm">
-      <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ml64 /c /Zi /Fo"$(IntDir)%(Filename).obj" "%(FullPath)"</Command>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Assembling %(Filename).asm...
-</Message>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(IntDir)%(Filename).obj</Outputs>
-    </CustomBuild>
     <None Include="..\..\res\win_manifest.manifest" />
   </ItemGroup>
   <ItemGroup>

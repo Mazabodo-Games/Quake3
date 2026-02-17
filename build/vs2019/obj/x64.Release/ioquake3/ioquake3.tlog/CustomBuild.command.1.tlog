@@ -1,8 +1,0 @@
-^D:\HYPER-Q3\CODE\ASM\COMMON_X64.ASM
-ml64 /c /Zi /Fo"obj\x64.Release\ioquake3\common_x64.obj" "D:\hyper-q3\code\asm\common_x64.asm"
-^D:\HYPER-Q3\CODE\ASM\FTOLA.ASM
-ml64 /c /D idx64 /Zi /Fo"obj\x64.Release\ioquake3\/ftola.asm.obj" "..\..\code\asm\ftola.asm"
-^D:\HYPER-Q3\CODE\ASM\SNAPVECTOR.ASM
-ml64 /c /D idx64 /Zi /Fo"obj\x64.Release\ioquake3\/snapvector.asm.obj" "..\..\code\asm\snapvector.asm"
-^D:\HYPER-Q3\CODE\ASM\VM_X86_64.ASM
-ml64 /c /D idx64 /Zi /Fo"obj\x64.Release\ioquake3\/vm_x86_64.asm.obj" "..\..\code\asm\vm_x86_64.asm"

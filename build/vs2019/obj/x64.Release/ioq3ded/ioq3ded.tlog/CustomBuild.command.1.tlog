@@ -1,6 +1,0 @@
-^D:\HYPER-Q3\CODE\ASM\FTOLA.ASM
-ml64 /c /D idx64 /Zi /Fo"obj\x64.Release\ioq3ded\/ftola.asm.obj" "..\..\code\asm\ftola.asm"
-^D:\HYPER-Q3\CODE\ASM\SNAPVECTOR.ASM
-ml64 /c /D idx64 /Zi /Fo"obj\x64.Release\ioq3ded\/snapvector.asm.obj" "..\..\code\asm\snapvector.asm"
-^D:\HYPER-Q3\CODE\ASM\VM_X86_64.ASM
-ml64 /c /D idx64 /Zi /Fo"obj\x64.Release\ioq3ded\/vm_x86_64.asm.obj" "..\..\code\asm\vm_x86_64.asm"

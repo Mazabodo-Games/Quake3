@@ -8,6 +8,7 @@ MAIN MENU
 
 
 #include "ui_local.hpp"
+#include "../qcommon/nuklear.h"
 
 #define ID_SINGLEPLAYER			10
 #define ID_MULTIPLAYER			11

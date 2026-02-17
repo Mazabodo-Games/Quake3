@@ -23,66 +23,107 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #ifndef __Q_SHARED_H
 #define __Q_SHARED_H
 
+// Scroll down to line 518 for an explanation why this is necessary
+#ifdef __cplusplus
+#define ExternCStart extern "C" {
+#define ExternCEnd }
+#else 
+#define ExternCStart
+#define ExternCEnd
+#endif
+
 // q_shared.h -- included first by ALL program modules.
 // A user mod should never modify this file
 
-#define Q3_VERSION            "Q3 1.32e"
-#ifndef SVN_VERSION
-  #define SVN_VERSION Q3_VERSION
+// always defined as the solution was generated with a script that set standalone to 1 
+#ifdef STANDALONE
+  #define PRODUCT_NAME				"BurekTech"
+  #define BASEGAME					"base"
+  #define CLIENT_WINDOW_TITLE		"BurekTech"
+  #define CLIENT_WINDOW_MIN_TITLE	"Burek"
+  #define HOMEPATH_NAME_UNIX		".burektech"
+  #define HOMEPATH_NAME_WIN			"BurekTech"
+  #define HOMEPATH_NAME_MACOSX		HOMEPATH_NAME_WIN
+//  #define STEAMPATH_NAME			"Foo Bar"
+//  #define STEAMPATH_APPID         ""
+  #define GAMENAME_FOR_MASTER		"BurekTech"	// must NOT contain whitespace
+  #define CINEMATICS_LOGO		"bureklogo.roq"
+  #define CINEMATICS_INTRO		"intro.roq"
+//  #define LEGACY_PROTOCOL	// You probably don't need this for your standalone game
+#else
+  #define PRODUCT_NAME				"ioq3"
+  #define BASEGAME					"baseq3"
+  #define CLIENT_WINDOW_TITLE		"ioquake3"
+  #define CLIENT_WINDOW_MIN_TITLE	"ioq3"
+  #define HOMEPATH_NAME_UNIX		".q3a"
+  #define HOMEPATH_NAME_WIN			"Quake3"
+  #define HOMEPATH_NAME_MACOSX		HOMEPATH_NAME_WIN
+  #define STEAMPATH_NAME			"Quake 3 Arena"
+  #define STEAMPATH_APPID			"2200"
+  #define GOGPATH_ID				"1441704920"
+  #define GAMENAME_FOR_MASTER		"Quake3Arena"
+  #define CINEMATICS_LOGO		"idlogo.RoQ"
+  #define CINEMATICS_INTRO		"intro.RoQ"
+  #define LEGACY_PROTOCOL
 #endif
-#define CLIENT_WINDOW_TITLE   "Quake 3: Arena"
-#define CONSOLE_WINDOW_TITLE  "Quake 3 Console"
-// 1.32 released 7-10-2002
 
-//#define DEFAULT_GAME			"edawn"
+// Heartbeat for dpmaster protocol. You shouldn't change this unless you know what you're doing
+#define HEARTBEAT_FOR_MASTER		"DarkPlaces"
 
-#define BASEGAME				"baseq3"
-#define BASEDEMO				"demoq3"
-#define BASETA					"missionpack"
-#define STEAMPATH_NAME			"Quake 3 Arena"
-#define STEAMPATH_APPID			"2200"
+// When com_gamename is LEGACY_MASTER_GAMENAME, use quake3 master protocol.
+// You shouldn't change this unless you know what you're doing
+#define LEGACY_MASTER_GAMENAME		"Quake3Arena"
+#define LEGACY_HEARTBEAT_FOR_MASTER	"QuakeArena-1"
 
-#define MAX_TEAMNAME            32
+#define BASETA				"missionpack"
+
+#ifndef PRODUCT_VERSION
+  #define PRODUCT_VERSION "1.00"
+#endif
+
+#ifndef PRODUCT_DATE
+#  define PRODUCT_DATE __DATE__
+#endif
+
+#define Q3_VERSION PRODUCT_NAME " " PRODUCT_VERSION
+
+#define MAX_TEAMNAME		32
 #define MAX_MASTER_SERVERS      5	// number of supported master servers
-
-#define GAMENAME_FOR_MASTER		"Quake3Arena"
-#define HEARTBEAT_FOR_MASTER	"QuakeArena-1"
 
 #define DEMOEXT	"dm_"			// standard demo extension
 
 #ifdef _MSC_VER
 
+#pragma warning(disable : 4834)		// discarding return value of function with 'nodiscard' attribute
+#pragma warning(disable : 4065)		// switch statement contains 'default' but no 'case' labels
+#pragma warning(disable : 4305)		// truncation from double to float etc.
+#pragma warning(disable : 4996)		// stricmp vs. _stricmp etc.
 #pragma warning(disable : 4018)     // signed/unsigned mismatch
-//#pragma warning(disable : 4032)
-//#pragma warning(disable : 4051)
+#pragma warning(disable : 4032)
+#pragma warning(disable : 4051)
 #pragma warning(disable : 4057)		// slightly different base types
 #pragma warning(disable : 4100)		// unreferenced formal parameter
-//#pragma warning(disable : 4115)
+#pragma warning(disable : 4115)
 #pragma warning(disable : 4125)		// decimal digit terminates octal escape sequence
 #pragma warning(disable : 4127)		// conditional expression is constant
-//#pragma warning(disable : 4136)
+#pragma warning(disable : 4136)
 #pragma warning(disable : 4152)		// nonstandard extension, function/data pointer conversion in expression
-#pragma warning(disable : 4200)		// nonstandard extension used: size-sided array in struct/union
 //#pragma warning(disable : 4201)
-#pragma warning(disable : 4206)		// nonstandard extension used: translation unit is empty
 //#pragma warning(disable : 4214)
-#pragma warning(disable : 4267)		// conversion from 'size_t' to 'int', possible loss of data
 #pragma warning(disable : 4244)
 #pragma warning(disable : 4142)		// benign redefinition
 //#pragma warning(disable : 4305)		// truncation from const double to float
 //#pragma warning(disable : 4310)		// cast truncates constant value
 //#pragma warning(disable:  4505) 	// unreferenced local function has been removed
-//#pragma warning(disable : 4514)
+#pragma warning(disable : 4514)
 #pragma warning(disable : 4702)		// unreachable code
 #pragma warning(disable : 4711)		// selected for automatic inline expansion
 #pragma warning(disable : 4220)		// varargs matches remaining parameters
-#pragma warning(disable : 4324)		// 'q_jpeg_error_mgr_s' : structure was padded due to alignment specifier
-#pragma warning(disable : 4091)		// 'typedef': ignored on lef of <..> when no variable is declared
 //#pragma intrinsic( memset, memcpy )
 #endif
 
-//Ignore __attribute__ on non-gcc/clang platforms
-#if !defined(__GNUC__) && !defined(__clang__)
+//Ignore __attribute__ on non-gcc platforms
+#ifndef __GNUC__
 #ifndef __attribute__
 #define __attribute__(x)
 #endif
@@ -104,24 +145,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #define Q_EXPORT
 #endif
 
-#if defined(__GNUC__) || defined(__clang__)
-#define NORETURN __attribute__((noreturn))
-#define NORETURN_PTR __attribute__((noreturn))
-#elif defined(_MSC_VER)
-#define NORETURN __declspec(noreturn)
-// __declspec doesn't work on function pointers
-#define NORETURN_PTR /* nothing */
-#else
-#define NORETURN /* nothing */
-#define NORETURN_PTR /* nothing */
-#endif
-
-#if defined(__GNUC__) || defined(__clang__)
-#define FORMAT_PRINTF(x, y) __attribute__((format (printf, x, y)))
-#else
-#define FORMAT_PRINTF(x, y) /* nothing */
-#endif
-
 /**********************************************************************
   VM Considerations
 
@@ -138,99 +161,115 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
  **********************************************************************/
 
-#ifdef Q3_VM
+//#ifdef Q3_VM
 
-#include "../game/bg_lib.h"
+//#include "../game/bg_lib.h"
 
-#else
+//typedef int intptr_t;
+//
+//#else
 
 #include <assert.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
-#include <stdlib.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include <time.h>
 #include <ctype.h>
 #include <limits.h>
 
+#include "Maths/Vector.hpp"
+
+#ifdef _MSC_VER
+  #include <io.h>
+
+  typedef signed __int64 int64_t;
+  typedef signed __int32 int32_t;
+  typedef signed __int16 int16_t;
+  typedef signed __int8 int8_t;
+  typedef unsigned __int64 uint64_t;
+  typedef unsigned __int32 uint32_t;
+  typedef unsigned __int16 uint16_t;
+  typedef unsigned __int8 uint8_t;
+#else
+  #include <stdint.h>
 #endif
 
-//endianness
-short ShortSwap( short l );
-int LongSwap( int l );
-float FloatSwap( const float *f );
-void CopyShortSwap( void *dest, void *src );
-void CopyLongSwap( void *dest, void *src );
+#ifdef _WIN32
 
-#include "q_platform.h"
+// Temporary __CPP guards until we port the entire code to C++
+// *
+// In case any real beginners stumble upon this:
+// C++ mangles function names after compiling: myFunction becomes, I dunno, myFunction@@YAXHPADZZ
+// C doesn't mangle them, so when you try linking C and C++ object code, you get a linker error
+// The compiler looks for myFunction@YAXHPADZZ, but there's only myFunction, LOL
+// This is a temporary workaround, so that when we compile in C, we get unmangled names
+// and when we compile in C++, we expect unmangled names
+// *
+// For all the experienced programmers out there: God, forgive me for doing this mess, I swear I'll redeem myself :(
+
+// vsnprintf is ISO/IEC 9899:1999
+// abstracting this to make it portable
+int Q_vsnprintf(char *str, size_t size, const char *format, va_list ap);
+
+#else
+  #define Q_vsnprintf vsnprintf
+#endif
+
+//#endif
+
+
+#include "q_platform.hpp"
 
 //=============================================================
 
-#ifdef Q3_VM
-	typedef int intptr_t;
+typedef unsigned char 		byte;
+
+// Until we have the ENTIRE engine in C++,
+// qboolean will stay as a 32-bit enum
+// Otherwise, if we had 8-bit qbooleans
+// in one project and 32-bit qbooleans
+// in another, we'd get mismatches in traces,
+// and a lot of other structs, causing
+// "stack around the variable ' ' was corrupted"
+
+//#ifndef __CPP
+#if 1
+#define qboolean unsigned int
+#define qfalse 0
+#define qtrue 1
+//typedef enum {qfalse, qtrue}	qboolean;
 #else
-	#if defined (_MSC_VER) && !defined(__clang__)
-		typedef __int64 int64_t;
-		typedef __int32 int32_t;
-		typedef __int16 int16_t;
-		typedef signed __int8 int8_t;
-		typedef unsigned __int64 uint64_t;
-		typedef unsigned __int32 uint32_t;
-		typedef unsigned __int16 uint16_t;
-		typedef unsigned __int8 uint8_t;
-	#else
-		#include <stdint.h>
-	#endif
-
-	#ifdef _WIN32
-		// vsnprintf is ISO/IEC 9899:1999
-		// abstracting this to make it portable
-		int Q_vsnprintf( char *str, size_t size, const char *format, va_list ap );
-	#else
-		#define Q_vsnprintf vsnprintf
-	#endif
-#endif
-
-#if defined (_WIN32)
-#if !defined(_MSC_VER)
-// use GCC/Clang functions
-#define Q_setjmp __builtin_setjmp
-#define Q_longjmp __builtin_longjmp
-#elif idx64 && (_MSC_VER >= 1910)
-// use custom setjmp()/longjmp() implementations
-#define Q_setjmp Q_setjmp_c
-#define Q_longjmp Q_longjmp_c
-int Q_setjmp_c(void *);
-int Q_longjmp_c(void *, int);
-#else // !idx64 || MSVC<2017
-#define Q_setjmp setjmp
-#define Q_longjmp longjmp
-#endif
-#else // !_WIN32
-#define Q_setjmp setjmp
-#define Q_longjmp longjmp
-#endif
-
-typedef unsigned char byte;
-
-typedef enum { qfalse = 0, qtrue } qboolean;
-
-typedef union floatint_u
+#define qfalse false
+#define qtrue true
+//#define qboolean bool
+class qboolean
 {
-	int32_t i;
-	uint32_t u;
-	float f;
-	byte b[4];
-}
-floatint_t;
+public:
+	qboolean( bool b )
+	{
+		truth = b;
+	}
+
+	operator bool()
+	{
+		return truth != 0;
+	}
+
+private:
+	int truth;
+};
+#endif
+
+static_assert(sizeof( qboolean ) == 4U, "qboolean MUST be 4 bytes big!");
 
 typedef union {
-	byte rgba[4];
-	uint32_t u32;
-} color4ub_t;
-
+	float f;
+	int i;
+	unsigned int ui;
+} floatint_t;
 
 typedef int		qhandle_t;
 typedef int		sfxHandle_t;
@@ -252,13 +291,15 @@ typedef int		clipHandle_t;
 #define NULL ((void *)0)
 #endif
 
+#define STRING(s)			#s
+// expand constants before stringifying them
+#define XSTRING(s)			STRING(s)
+
 #define	MAX_QINT			0x7fffffff
 #define	MIN_QINT			(-MAX_QINT-1)
 
-#define	MAX_UINT			((unsigned)(~0))
-
-#define ARRAY_LEN(x)		(sizeof(x) / sizeof(*(x)))
-#define STRARRAY_LEN(x)		(ARRAY_LEN(x) - 1)
+#define ARRAY_LEN(x)			(sizeof(x) / sizeof(*(x)))
+#define STRARRAY_LEN(x)			(ARRAY_LEN(x) - 1)
 
 // angle indexes
 #define	PITCH				0		// up / down
@@ -272,11 +313,9 @@ typedef int		clipHandle_t;
 #define	MAX_TOKEN_CHARS		1024	// max length of an individual token
 
 #define	MAX_INFO_STRING		1024
-#define	MAX_INFO_KEY		1024
+#define	MAX_INFO_KEY		  1024
 #define	MAX_INFO_VALUE		1024
 
-#define MAX_USERINFO_LENGTH (MAX_INFO_STRING-13) // incl. length of 'connect ""' or 'userinfo ""' and reserving one byte to avoid q3msgboom
-													
 #define	BIG_INFO_STRING		8192  // used for system info key only
 #define	BIG_INFO_KEY		  8192
 #define	BIG_INFO_VALUE		8192
@@ -353,7 +392,7 @@ typedef enum {
 #define UI_INVERSE		0x00002000
 #define UI_PULSE		0x00004000
 
-#if defined(_DEBUG) && !defined(BSPC)
+#if !defined(NDEBUG) && !defined(BSPC)
 	#define HUNK_DEBUG
 #endif
 
@@ -368,14 +407,6 @@ typedef enum {
 void *Hunk_AllocDebug( int size, ha_pref preference, char *label, char *file, int line );
 #else
 void *Hunk_Alloc( int size, ha_pref preference );
-#endif
-
-#if defined(__GNUC__) && !defined(__MINGW32__) && !defined(MACOS_X)
-// https://zerowing.idsoftware.com/bugzilla/show_bug.cgi?id=371
-// custom Snd_Memset implementation for glibc memset bug workaround
-void Snd_Memset (void* dest, const int val, const size_t count);
-#else
-#define Snd_Memset Com_Memset
 #endif
 
 #define Com_Memset memset
@@ -412,22 +443,6 @@ typedef	int	fixed16_t;
 #define M_PI		3.14159265358979323846f	// matches value in gcc v2 math.h
 #endif
 
-#ifndef M_LN2
-#define M_LN2      0.693147180559945309417f
-#endif
-
-#ifdef __linux__
-#ifdef __GLIBC__
-#if idx64
-// force version for better runtime compatibility
-__asm__(".symver logf,logf@GLIBC_2.2.5");
-__asm__(".symver powf,powf@GLIBC_2.2.5");
-__asm__(".symver expf,expf@GLIBC_2.2.5");
-__asm__(".symver memcpy,memcpy@GLIBC_2.2.5");
-#endif
-#endif
-#endif
-
 #define NUMVERTEXNORMALS	162
 extern	vec3_t	bytedirs[NUMVERTEXNORMALS];
 
@@ -460,34 +475,28 @@ extern	vec4_t		colorLtGrey;
 extern	vec4_t		colorMdGrey;
 extern	vec4_t		colorDkGrey;
 
-#define Q_COLOR_ESCAPE	'^'
-#define Q_IsColorString(p) ( *(p) == Q_COLOR_ESCAPE && *((p)+1) && *((p)+1) != Q_COLOR_ESCAPE )
+qboolean Q_IsColorString(const char *p);  // ^[0-9a-zA-Z]
 
-#define COLOR_BLACK		'0'
-#define COLOR_RED		'1'
-#define COLOR_GREEN		'2'
+#define Q_COLOR_ESCAPE	'^'
+#define COLOR_BLACK	'0'
+#define COLOR_RED	'1'
+#define COLOR_GREEN	'2'
 #define COLOR_YELLOW	'3'
-#define COLOR_BLUE		'4'
-#define COLOR_CYAN		'5'
+#define COLOR_BLUE	'4'
+#define COLOR_CYAN	'5'
 #define COLOR_MAGENTA	'6'
-#define COLOR_WHITE		'7'
-#define ColorIndex(c)	( ( (c) - '0' ) & 7 )
+#define COLOR_WHITE	'7'
+#define ColorIndexForNumber(c) ((c) & 0x07)
+#define ColorIndex(c) (ColorIndexForNumber((c) - '0'))
 
 #define S_COLOR_BLACK	"^0"
-#define S_COLOR_RED		"^1"
+#define S_COLOR_RED	"^1"
 #define S_COLOR_GREEN	"^2"
 #define S_COLOR_YELLOW	"^3"
 #define S_COLOR_BLUE	"^4"
 #define S_COLOR_CYAN	"^5"
 #define S_COLOR_MAGENTA	"^6"
 #define S_COLOR_WHITE	"^7"
-
-#define S_COLOR_DEVEL	S_COLOR_CYAN
-#define S_COLOR_WARNING	S_COLOR_YELLOW
-#define S_COLOR_ERROR	S_COLOR_RED
-
-extern const vec4_t	g_color_table[ 64 ];
-extern int ColorIndexFromChar( char ccode );
 
 #define	MAKERGB( v, r, g, b ) v[0]=r;v[1]=g;v[2]=b
 #define	MAKERGBA( v, r, g, b, a ) v[0]=r;v[1]=g;v[2]=b;v[3]=a
@@ -497,32 +506,112 @@ extern int ColorIndexFromChar( char ccode );
 
 struct cplane_s;
 
-extern	const vec3_t	vec3_origin;
+extern vec4_t	g_color_table[8];
+extern	vec3_t	vec3_origin;
 extern	vec3_t	axisDefault[3];
+int Q_isnan(float x);
 
 #define	nanmask (255<<23)
-
 #define	IS_NAN(x) (((*(int *)&x)&nanmask)==nanmask)
 
+// These are defined in some .asm files, so
+// they HAVE TO BE extern "C", else we'll get linker errors
+#ifdef __CPP
+ExternCStart
+#endif
+#if idx64
+  extern long qftolsse(float f);
+  extern int qvmftolsse(void);
+  extern void qsnapvectorsse(vec3_t vec);
+
+  #define Q_ftol qftolsse
+  #define Q_SnapVector qsnapvectorsse
+
+  extern int (*Q_VMftol)(void);
+#elif id386
+  extern long QDECL qftolx87(float f);
+  extern long QDECL qftolsse(float f);
+  extern int QDECL qvmftolx87(void);
+  extern int QDECL qvmftolsse(void);
+  extern void QDECL qsnapvectorx87(vec3_t vec);
+  extern void QDECL qsnapvectorsse(vec3_t vec);
+
+  extern long (QDECL *Q_ftol)(float f);
+  extern int (QDECL *Q_VMftol)(void);
+  extern void (QDECL *Q_SnapVector)(vec3_t vec);
+#else
+  // Q_ftol must expand to a function name so the pluggable renderer can take
+  // its address
+  #define Q_ftol lrintf
+  #define Q_SnapVector(vec)\
+	do\
+	{\
+		vec3_t *temp = (vec);\
+		\
+		(*temp)[0] = round((*temp)[0]);\
+		(*temp)[1] = round((*temp)[1]);\
+		(*temp)[2] = round((*temp)[2]);\
+	} while(0)
+#endif
+#ifdef __CPP
+ExternCEnd
+#endif
+  
+/*
+// if your system does not have lrintf() and round() you can try this block. Please also open a bug report at bugzilla.icculus.org
+// or write a mail to the ioq3 mailing list.
+#else
+  #define Q_ftol(v) ((long) (v))
+  #define Q_round(v) do { if((v) < 0) (v) -= 0.5f; else (v) += 0.5f; (v) = Q_ftol((v)); } while(0)
+  #define Q_SnapVector(vec) \
+	do\
+	{\
+		vec3_t *temp = (vec);\
+		\
+		Q_round((*temp)[0]);\
+		Q_round((*temp)[1]);\
+		Q_round((*temp)[2]);\
+	} while(0)
+#endif
+*/
+
+#if idppc
+
+static ID_INLINE float Q_rsqrt( float number ) {
+		float x = 0.5f * number;
+                float y;
+#ifdef __GNUC__            
+                asm("frsqrte %0,%1" : "=f" (y) : "f" (number));
+#else
+		y = __frsqrte( number );
+#endif
+		return y * (1.5f - (x * y * y));
+	}
+
+#ifdef __GNUC__            
+static ID_INLINE float Q_fabs(float x) {
+    float abs_x;
+    
+    asm("fabs %0,%1" : "=f" (abs_x) : "f" (x));
+    return abs_x;
+}
+#else
+#define Q_fabs __fabsf
+#endif
+
+#else
 float Q_fabs( float f );
 float Q_rsqrt( float f );		// reciprocal square root
-
-float Q_log2f( float f );
-float Q_exp2f( float f );
+#endif
 
 #define SQRTFAST( x ) ( (x) * Q_rsqrt( x ) )
 
 signed char ClampChar( int i );
-signed char ClampCharMove( int i );
 signed short ClampShort( int i );
 
 // this isn't a real cheap function to call!
 int DirToByte( vec3_t dir );
 void ByteToDir( int b, vec3_t dir );
-
-#ifndef SGN
-#define SGN(x) (((x) >= 0) ? !!(x) : -1)
-#endif
 
 #if	1
 
@@ -532,9 +621,6 @@ void ByteToDir( int b, vec3_t dir );
 #define VectorCopy(a,b)			((b)[0]=(a)[0],(b)[1]=(a)[1],(b)[2]=(a)[2])
 #define	VectorScale(v, s, o)	((o)[0]=(v)[0]*(s),(o)[1]=(v)[1]*(s),(o)[2]=(v)[2]*(s))
 #define	VectorMA(v, s, b, o)	((o)[0]=(v)[0]+(b)[0]*(s),(o)[1]=(v)[1]+(b)[1]*(s),(o)[2]=(v)[2]+(b)[2]*(s))
-
-#define DotProduct4(a,b)		((a)[0]*(b)[0] + (a)[1]*(b)[1] + (a)[2]*(b)[2] + (a)[3]*(b)[3])
-#define VectorScale4(a,b,c)		((c)[0]=(a)[0]*(b),(c)[1]=(a)[1]*(b),(c)[2]=(a)[2]*(b),(c)[3]=(a)[3]*(b))
 
 #else
 
@@ -547,7 +633,9 @@ void ByteToDir( int b, vec3_t dir );
 
 #endif
 
-#ifdef Q3_VM
+// No Q3_VM
+
+/*#ifdef Q3_VM
 #ifdef VectorCopy
 #undef VectorCopy
 // this is a little hack to get more efficient copies in our interpreter
@@ -557,18 +645,18 @@ typedef struct {
 #define VectorCopy(a,b)	(*(vec3struct_t *)b=*(vec3struct_t *)a)
 #endif
 #endif
+*/
 
 #define VectorClear(a)			((a)[0]=(a)[1]=(a)[2]=0)
 #define VectorNegate(a,b)		((b)[0]=-(a)[0],(b)[1]=-(a)[1],(b)[2]=-(a)[2])
 #define VectorSet(v, x, y, z)	((v)[0]=(x), (v)[1]=(y), (v)[2]=(z))
-#define Vector4Set(v,x,y,z,w)	((v)[0]=(x), (v)[1]=(y), (v)[2]=(z), v[3]=(w))
 #define Vector4Copy(a,b)		((b)[0]=(a)[0],(b)[1]=(a)[1],(b)[2]=(a)[2],(b)[3]=(a)[3])
 
 #define Byte4Copy(a,b)			((b)[0]=(a)[0],(b)[1]=(a)[1],(b)[2]=(a)[2],(b)[3]=(a)[3])
 
 #define QuatCopy(a,b)			((b)[0]=(a)[0],(b)[1]=(a)[1],(b)[2]=(a)[2],(b)[3]=(a)[3])
 
-#define	SnapVector(v) {v[0]=((int)(v[0]));v[1]=((int)(v[1]));v[2]=((int)(v[2]));}
+#define	Macro_SnapVector(v) {v[0]=((int)(v[0]));v[1]=((int)(v[1]));v[2]=((int)(v[2]));}
 // just in case you don't want to use the macros
 vec_t _DotProduct( const vec3_t v1, const vec3_t v2 );
 void _VectorSubtract( const vec3_t veca, const vec3_t vecb, vec3_t out );
@@ -577,8 +665,8 @@ void _VectorCopy( const vec3_t in, vec3_t out );
 void _VectorScale( const vec3_t in, float scale, vec3_t out );
 void _VectorMA( const vec3_t veca, float scale, const vec3_t vecb, vec3_t vecc );
 
-unsigned ColorBytes3 (float r, float g, float b);
-unsigned ColorBytes4 (float r, float g, float b, float a);
+unsigned ColorBytes3( float r, float g, float b );
+unsigned ColorBytes4( float r, float g, float b, float a );
 
 float NormalizeColor( const vec3_t in, vec3_t out );
 
@@ -595,7 +683,7 @@ static ID_INLINE int VectorCompare( const vec3_t v1, const vec3_t v2 ) {
 }
 
 static ID_INLINE vec_t VectorLength( const vec3_t v ) {
-	return (vec_t)sqrtf (v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
+	return (vec_t)sqrt (v[0]*v[0] + v[1]*v[1] + v[2]*v[2]);
 }
 
 static ID_INLINE vec_t VectorLengthSquared( const vec3_t v ) {
@@ -660,17 +748,17 @@ void CrossProduct( const vec3_t v1, const vec3_t v2, vec3_t cross );
 
 #endif
 
-vec_t VectorNormalize (vec3_t v);		// returns vector length
+vec_t VectorNormalize( vec3_t v );		// returns vector length
 vec_t VectorNormalize2( const vec3_t v, vec3_t out );
 void Vector4Scale( const vec4_t in, vec_t scale, vec4_t out );
-void VectorRotate( const vec3_t in, const vec3_t matrix[3], vec3_t out );
-int Q_log2(int val);
+void VectorRotate( vec3_t in, vec3_t matrix[3], vec3_t out );
+int Q_log2( int val );
 
-float Q_acos(float c);
+float Q_acos( float c );
 
-int		Q_rand( int *seed );
-float	Q_random( int *seed );
-float	Q_crandom( int *seed );
+int		Q_rand( int* seed );
+float	Q_random( int* seed );
+float	Q_crandom( int* seed );
 
 #define random()	((rand () & 0x7fff) / ((float)0x7fff))
 #define crandom()	(2.0 * (random() - 0.5))
@@ -712,8 +800,6 @@ void MakeNormalVectors( const vec3_t forward, vec3_t right, vec3_t up );
 void MatrixMultiply(float in1[3][3], float in2[3][3], float out[3][3]);
 void AngleVectors( const vec3_t angles, vec3_t forward, vec3_t right, vec3_t up);
 void PerpendicularVector( vec3_t dst, const vec3_t src );
-int Q_isnan( float x );
-float Q_atof( const char *str );
 
 #ifndef MAX
 #define MAX(x,y) ((x)>(y)?(x):(y))
@@ -724,7 +810,6 @@ float Q_atof( const char *str );
 #endif
 
 //=============================================
-
 float Com_Clamp( float min, float max, float value );
 
 char	*COM_SkipPath( char *pathname );
@@ -733,39 +818,14 @@ void	COM_StripExtension(const char *in, char *out, int destsize);
 qboolean COM_CompareExtension(const char *in, const char *ext);
 void	COM_DefaultExtension( char *path, int maxSize, const char *extension );
 
-unsigned long Com_GenerateHashValue( const char *fname, const unsigned int size );
-
 void	COM_BeginParseSession( const char *name );
 int		COM_GetCurrentParseLine( void );
-const char	*COM_Parse( const char **data_p );
-const char	*COM_ParseExt( const char **data_p, qboolean allowLineBreak );
+char	*COM_Parse( char **data_p );
+char	*COM_ParseExt( char **data_p, qboolean allowLineBreak );
 int		COM_Compress( char *data_p );
-void	COM_ParseError( const char *format, ... ) __attribute__ ((format (printf, 1, 2)));
-void	COM_ParseWarning( const char *format, ... ) __attribute__ ((format (printf, 1, 2)));
-//int		COM_ParseInfos( const char *buf, int max, char infos[][MAX_INFO_STRING] );
-
-char	*COM_ParseComplex( const char **data_p, qboolean allowLineBreak );
-
-typedef enum {
-	TK_GENEGIC = 0, // for single-char tokens
-	TK_STRING,
-	TK_QUOTED,
-	TK_EQ,
-	TK_NEQ,
-	TK_GT,
-	TK_GTE,
-	TK_LT,
-	TK_LTE,
-	TK_MATCH,
-	TK_OR,
-	TK_AND,
-	TK_SCOPE_OPEN,
-	TK_SCOPE_CLOSE,
-	TK_NEWLINE,
-	TK_EOF,
-} tokenType_t;
-
-extern tokenType_t com_tokentype;
+void	COM_ParseError( char *format, ... ) __attribute__ ((format (printf, 1, 2)));
+void	COM_ParseWarning( char *format, ... ) __attribute__ ((format (printf, 1, 2)));
+//int		COM_ParseInfos( char *buf, int max, char infos[][MAX_INFO_STRING] );
 
 #define MAX_TOKENLENGTH		1024
 
@@ -788,22 +848,22 @@ typedef struct pc_token_s
 } pc_token_t;
 
 // data is an in/out parm, returns a parsed out token
+void	COM_MatchToken( char**buf_p, char *match );
 
-qboolean SkipBracedSection( const char **program, int depth );
-void SkipRestOfLine( const char **data );
+qboolean SkipBracedSection (char **program, int depth);
+void SkipRestOfLine ( char **data );
 
-void Parse1DMatrix( const char **buf_p, int x, float *m);
-void Parse2DMatrix( const char **buf_p, int y, int x, float *m);
-void Parse3DMatrix( const char **buf_p, int z, int y, int x, float *m);
+void Parse1DMatrix (char **buf_p, int x, float *m);
+void Parse2DMatrix (char **buf_p, int y, int x, float *m);
+void Parse3DMatrix (char **buf_p, int z, int y, int x, float *m);
+int Com_HexStrToInt( const char *str );
 
-int QDECL Com_sprintf( char *dest, int size, const char *fmt, ... ) __attribute__ ((format (printf, 3, 4)));
+int QDECL Com_sprintf (char *dest, int size, const char *fmt, ...) __attribute__ ((format (printf, 3, 4)));
 
-const char *Com_SkipTokens( const char *s, int numTokens, const char *sep );
-const char *Com_SkipCharset( const char *s, const char *sep );
+char *Com_SkipTokens( char *s, int numTokens, char *sep );
+char *Com_SkipCharset( char *s, char *sep );
 
 void Com_RandomBytes( byte *string, int len );
-
-void Com_SortList( char** list, int n );
 
 // mode parm for FS_FOpenFile
 typedef enum {
@@ -821,14 +881,12 @@ typedef enum {
 
 //=============================================
 
-extern const byte locase[ 256 ];
-
 int Q_isprint( int c );
 int Q_islower( int c );
 int Q_isupper( int c );
 int Q_isalpha( int c );
-
-qboolean Q_streq( const char *s1, const char *s2 );
+qboolean Q_isanumber( const char *s );
+qboolean Q_isintegral( float f );
 
 // portable case insensitive compare
 int		Q_stricmp (const char *s1, const char *s2);
@@ -838,17 +896,9 @@ char	*Q_strlwr( char *s1 );
 char	*Q_strupr( char *s1 );
 const char	*Q_stristr( const char *s, const char *find);
 
-qboolean Q_isanumber( const char *s );
-qboolean Q_isintegral( float f );
-
 // buffer size safe library replacements
 void	Q_strncpyz( char *dest, const char *src, int destsize );
 void	Q_strcat( char *dest, int size, const char *src );
-
-int     Q_replace( const char *str1, const char *str2, char *src, int max_len );
-
-char	*Q_stradd( char *dst, const char *src );
-char	*Q_strncpy( char *dest, char *src, int destsize );
 
 // strlen that discounts Quake color sequences
 int Q_PrintStrlen( const char *string );
@@ -886,30 +936,27 @@ float	LittleFloat (const float *l);
 
 void	Swap_Init (void);
 */
-const char *QDECL va( const char *format, ... ) __attribute__ ((format( printf, 1, 2 )));
+char* QDECL va( char* format, ... ) __attribute__( (format( printf, 1, 2 )) );
 
 #define TRUNCATE_LENGTH	64
-void Com_TruncateLongString( char *buffer, const char *s );
+void Com_TruncateLongString( char* buffer, const char* s );
 
 //=============================================
 
 //
 // key / value info strings
 //
-const char *Info_ValueForKey( const char *s, const char *key );
-void Info_Tokenize( const char *s );
-const char *Info_ValueForKeyToken( const char *key );
-#define Info_SetValueForKey( buf, key, value ) Info_SetValueForKey_s( (buf), MAX_INFO_STRING, (key), (value) )
-qboolean Info_SetValueForKey_s( char *s, int slen, const char *key, const char *value );
-qboolean Info_Validate( const char *s );
-qboolean Info_ValidateKeyValue( const char *s );
-const char *Info_NextPair( const char *s, char *key, char *value );
-int Info_RemoveKey( char *s, const char *key );
+char* Info_ValueForKey( const char* s, const char* key );
+void Info_RemoveKey( char* s, const char* key );
+void Info_RemoveKey_Big( char* s, const char* key );
+void Info_SetValueForKey( char* s, const char* key, const char* value );
+void Info_SetValueForKey_Big( char* s, const char* key, const char* value );
+qboolean Info_Validate( const char* s );
+void Info_NextPair( const char** s, char* key, char* value );
 
 // this is only here so the functions in q_shared.c and bg_*.c can link
-void NORETURN FORMAT_PRINTF(2, 3) QDECL Com_Error( errorParm_t level, const char *fmt, ... );
-void FORMAT_PRINTF(1, 2) QDECL Com_Printf( const char *msg, ... );
-
+void	QDECL Com_Error( int level, const char* error, ... ) __attribute__( (noreturn, format( printf, 2, 3 )) );
+void	QDECL Com_Printf( const char* msg, ... ) __attribute__( (format( printf, 1, 2 )) );
 
 /*
 ==========================================================
@@ -928,75 +975,50 @@ default values.
 #define	CVAR_USERINFO		0x0002	// sent to server on connect or change
 #define	CVAR_SERVERINFO		0x0004	// sent in response to front end requests
 #define	CVAR_SYSTEMINFO		0x0008	// these cvars will be duplicated on all clients
-#define	CVAR_INIT			0x0010	// don't allow change from console at all,
+#define	CVAR_INIT		0x0010	// don't allow change from console at all,
 					// but can be set from the command line
-#define	CVAR_LATCH			0x0020	// will only change when C code next does
+#define	CVAR_LATCH		0x0020	// will only change when C code next does
 					// a Cvar_Get(), so it can't be changed
 					// without proper initialization.  modified
 					// will be set, even though the value hasn't
 					// changed yet
-#define	CVAR_ROM			0x0040	// display only, cannot be set by user at all
+#define	CVAR_ROM		0x0040	// display only, cannot be set by user at all
 #define	CVAR_USER_CREATED	0x0080	// created by a set command
-#define	CVAR_TEMP			0x0100	// can be set even when cheats are disabled, but is not archived
-#define CVAR_CHEAT			0x0200	// can not be changed if cheats are disabled
+#define	CVAR_TEMP		0x0100	// can be set even when cheats are disabled, but is not archived
+#define CVAR_CHEAT		0x0200	// can not be changed if cheats are disabled
 #define CVAR_NORESTART		0x0400	// do not clear when a cvar_restart is issued
 
 #define CVAR_SERVER_CREATED	0x0800	// cvar was created by a server the client connected to.
 #define CVAR_VM_CREATED		0x1000	// cvar was created exclusively in one of the VMs.
 #define CVAR_PROTECTED		0x2000	// prevent modifying this var from VMs or the server
-
-#define CVAR_NODEFAULT		0x4000	// do not write to config if matching with default value
-
-#define CVAR_PRIVATE		0x8000	// can't be read from VM
-
-#define CVAR_DEVELOPER		0x10000 // can be set only in developer mode
-#define CVAR_NOTABCOMPLETE	0x20000 // no tab completion in console
-
-#define CVAR_ARCHIVE_ND		(CVAR_ARCHIVE | CVAR_NODEFAULT)
-
 // These flags are only returned by the Cvar_Flags() function
 #define CVAR_MODIFIED		0x40000000	// Cvar was modified
 #define CVAR_NONEXISTENT	0x80000000	// Cvar doesn't exist.
-
-typedef enum {
-	CV_NONE = 0,
-	CV_FLOAT,
-	CV_INTEGER,
-	CV_FSPATH,
-	CV_MAX,
-} cvarValidator_t;
-
-typedef enum {
-	CVG_NONE = 0,
-	CVG_RENDERER,
-	CVG_SERVER,
-	CVG_MAX,
-} cvarGroup_t;
 
 // nothing outside the Cvar_*() functions should modify these fields!
 typedef struct cvar_s cvar_t;
 
 struct cvar_s {
-	char		*name;
-	char		*string;
-	char		*resetString;		// cvar_restart will reset to this value
-	char		*latchedString;		// for CVAR_LATCH vars
-	int			flags;
+	char			*name;
+	char			*string;
+	char			*resetString;		// cvar_restart will reset to this value
+	char			*latchedString;		// for CVAR_LATCH vars
+	int				flags;
 	qboolean	modified;			// set each time the cvar is changed
-	int			modificationCount;	// incremented each time the cvar is changed
-	float		value;				// Q_atof( string )
-	int			integer;			// atoi( string )
-	cvarValidator_t validator;
-	char		*mins;
-	char		*maxs;
-	char		*description;
+	int				modificationCount;	// incremented each time the cvar is changed
+	float			value;				// atof( string )
+	int				integer;			// atoi( string )
+	qboolean	validate;
+	qboolean	integral;
+	float			min;
+	float			max;
+	char			*description;
 
-	cvar_t		*next;
-	cvar_t		*prev;
-	cvar_t		*hashNext;
-	cvar_t		*hashPrev;
+	cvar_t *next;
+	cvar_t *prev;
+	cvar_t *hashNext;
+	cvar_t *hashPrev;
 	int			hashIndex;
-	cvarGroup_t	group;				// to track changes
 };
 
 #define	MAX_CVAR_VALUE_STRING	256
@@ -1013,6 +1035,23 @@ typedef struct {
 	char		string[MAX_CVAR_VALUE_STRING];
 } vmCvar_t;
 
+
+/*
+==============================================================
+
+VoIP
+
+==============================================================
+*/
+
+// if you change the count of flags be sure to also change VOIP_FLAGNUM
+#define VOIP_SPATIAL		0x01		// spatialized voip message
+#define VOIP_DIRECT		0x02		// non-spatialized voip message
+
+// number of flags voip knows. You will have to bump protocol version number if you
+// change this.
+#define VOIP_FLAGCNT		2
+
 /*
 ==============================================================
 
@@ -1021,7 +1060,7 @@ COLLISION DETECTION
 ==============================================================
 */
 
-#include "surfaceflags.h"			// shared with the q3map utility
+#include "surfaceflags.hpp"			// shared with the q3map utility
 
 // plane types are used to speed some tests
 // 0-2 are axial planes
@@ -1049,7 +1088,6 @@ typedef struct cplane_s {
 	byte	pad[2];
 } cplane_t;
 
-
 // a trace is returned when a box is swept through the world
 typedef struct {
 	qboolean	allsolid;	// if true, plane is not valid
@@ -1059,7 +1097,7 @@ typedef struct {
 	cplane_t	plane;		// surface normal at impact, transformed to world space
 	int			surfaceFlags;	// surface hit
 	int			contents;	// contents on other side of surface hit
-	int			entityNum;	// entity the contacted surface is a part of
+	int			entityNum;	// entity the contacted sirface is a part of
 } trace_t;
 
 // trace->entityNum can also be 0 to (MAX_GENTITIES-1)
@@ -1072,8 +1110,6 @@ typedef struct {
 	int		numPoints;
 } markFragment_t;
 
-
-
 typedef struct {
 	vec3_t		origin;
 	vec3_t		axis[3];
@@ -1081,18 +1117,17 @@ typedef struct {
 
 //=====================================================================
 
-
 // in order from highest priority to lowest
 // if none of the catchers are active, bound key strings will be executed
-#define KEYCATCH_CONSOLE    0x0001
-#define KEYCATCH_UI         0x0002
-#define KEYCATCH_MESSAGE    0x0004
-#define KEYCATCH_CGAME      0x0008
+#define KEYCATCH_CONSOLE		0x0001
+#define	KEYCATCH_UI					0x0002
+#define	KEYCATCH_MESSAGE		0x0004
+#define	KEYCATCH_CGAME			0x0008
 
 
 // sound channels
 // channel 0 never willingly overrides
-// other channels will always override a playing sound on that channel
+// other channels will allways override a playing sound on that channel
 typedef enum {
 	CHAN_AUTO,
 	CHAN_LOCAL,		// menu sounds, etc
@@ -1126,7 +1161,8 @@ typedef enum {
 #define	MAX_CLIENTS			64		// absolute limit
 #define MAX_LOCATIONS		64
 
-#define	GENTITYNUM_BITS		10		// don't need to send any more
+// Changed bits from 10 to 13, now the maximum number of entities is raised from 1024 to 8192
+#define	GENTITYNUM_BITS		13		// don't need to send any more
 #define	MAX_GENTITIES		(1<<GENTITYNUM_BITS)
 
 // entitynums are communicated with GENTITY_BITS, so any reserved
@@ -1136,12 +1172,13 @@ typedef enum {
 #define	ENTITYNUM_WORLD		(MAX_GENTITIES-2)
 #define	ENTITYNUM_MAX_NORMAL	(MAX_GENTITIES-2)
 
+// Increased from 8 to 10 bits -Admer
+#define	MAX_MODELS			1024	// these are sent over the net as 10 bits
+#define	MAX_SOUNDS			1024	// so if you wanna increase them, check msg.cpp
+#define MAX_CSSHADERS		256		// Some entities like env_sprite need config string shaders
 
-#define	MAX_MODELS			256		// these are sent over the net as 8 bits
-#define	MAX_SOUNDS			256		// so they cannot be blindly increased
-
-
-#define	MAX_CONFIGSTRINGS	1024
+// If you change MAX_MODELS, MAX_SOUNDS or MAX_CSSHADERS, you'll also need to update this:
+#define	MAX_CONFIGSTRINGS	2528	// Changed from 1024 to 2528
 
 // these are the only configstrings that the system reserves, all the
 // other ones are strictly for servergame to clientgame communication
@@ -1150,7 +1187,8 @@ typedef enum {
 
 #define	RESERVED_CONFIGSTRINGS	2	// game can't modify below this, only the system can
 
-#define	MAX_GAMESTATE_CHARS	16000
+// Increased from 16000 to 65536 -Admer
+#define	MAX_GAMESTATE_CHARS	65536
 typedef struct {
 	int			stringOffsets[MAX_CONFIGSTRINGS];
 	char		stringData[MAX_GAMESTATE_CHARS];
@@ -1163,11 +1201,16 @@ typedef struct {
 #define	MAX_STATS				16
 #define	MAX_PERSISTANT			16
 #define	MAX_POWERUPS			16
-#define	MAX_WEAPONS				16		
+#define	MAX_WEAPONS				32		
 
-#define	MAX_PS_EVENTS			2
+#define	MAX_PS_EVENTS			32
 
 #define PS_PMOVEFRAMECOUNTBITS	6
+
+struct PlayerWeaponFlags
+{
+	static constexpr uint32_t PistolLaser = 1 << 0U;
+};
 
 // playerState_t is the information needed by both the client and server
 // to predict player motion and actions
@@ -1222,6 +1265,7 @@ typedef struct playerState_s {
 	int			clientNum;		// ranges from 0 to MAX_CLIENTS-1
 	int			weapon;			// copied to entityState_t->weapon
 	int			weaponstate;
+	int			weaponFlags;	// Weapon_Pistol's laser toggle, for example
 
 	vec3_t		viewangles;		// for fixed views
 	int			viewheight;
@@ -1235,7 +1279,8 @@ typedef struct playerState_s {
 	int			stats[MAX_STATS];
 	int			persistant[MAX_PERSISTANT];	// stats that aren't cleared on death
 	int			powerups[MAX_POWERUPS];	// level.time that the powerup runs out
-	int			ammo[MAX_WEAPONS];
+	int			ammo[MAX_WEAPONS]; // how much do we have total?
+	int			ammoMag[MAX_WEAPONS]; // how much do we have in the current magazine?
 
 	int			generic1;
 	int			loopSound;
@@ -1243,48 +1288,65 @@ typedef struct playerState_s {
 
 	// not communicated over the net at all
 	int			ping;			// server to game info for scoreboard
-	int			pmove_framecount;	// FIXME: don't transmit over the network
+	int			pmove_framecount;
 	int			jumppad_frame;
 	int			entityEventSequence;
+	int			fallDamage;
 } playerState_t;
 
-
-//====================================================================
-
-
-//
-// usercmd_t->button bits, many of which are generated by the client system,
-// so they aren't game/cgame only definitions
-//
-#define	BUTTON_ATTACK		1
-#define	BUTTON_TALK			2			// displays talk balloon and disables actions
-#define	BUTTON_USE_HOLDABLE	4
-#define	BUTTON_GESTURE		8
-#define	BUTTON_WALKING		16			// walking can't just be inferred from MOVE_RUN
-										// because a key pressed late in the frame will
-										// only generate a small move value for that frame
-										// walking will use different animations and
-										// won't generate footsteps
-#define BUTTON_AFFIRMATIVE	32
-#define	BUTTON_NEGATIVE		64
-
-#define BUTTON_GETFLAG		128
-#define BUTTON_GUARDBASE	256
-#define BUTTON_PATROL		512
-#define BUTTON_FOLLOWME		1024
-
-#define	BUTTON_ANY			2048			// any key whatsoever
+//====================================================================									
 
 #define	MOVE_RUN			120			// if forwardmove or rightmove are >= MOVE_RUN,
-										// then BUTTON_WALKING should be set
+										// then Button_Walking should be set
+
+// usercmd_t->button bits, many of which are generated by the client system,
+// so they aren't game/cgame only definitions
+enum ButtonBits
+{
+	Button_Attack = 1 << 0,
+
+	// displays talk balloon and disables actions
+	Button_Talk = 1 << 1,
+	Button_UseHoldable = 1 << 2,
+	Button_Gesture = 1 << 3,
+
+	// walking can't just be inferred from MOVE_RUN because a key pressed late in the frame will only generate
+	// a small move value for that frame walking will use different animations and won't generate footsteps
+	Button_Walking = 1 << 4,
+	Button_Affirmative = 1 << 5,
+	Button_Negative = 1 << 6,
+	Button_GetFlag = 1 << 7,
+	Button_GuardBase = 1 << 8,
+	Button_Patrol = 1 << 9,
+	Button_FollowMe = 1 << 10,
+
+	// any key whatsoever
+	Button_Any = 1 << 31			
+};
+
+enum InteractionBits
+{
+	Interaction_PrimaryAttack = 1 << 0,
+	Interaction_SecondaryAttack = 1 << 1,
+	Interaction_TertiaryAttack = 1 << 2,
+	Interaction_Reload = 1 << 3,
+	Interaction_Use = 1 << 4,
+	Interaction_UseItem = 1 << 5,
+
+	Interaction_MAX = 1 << 15 // 16 special interaction buttons should be just enough
+};
 
 // usercmd_t is sent to the server each client frame
 typedef struct usercmd_s {
 	int				serverTime;
 	int				angles[3];
-	int 			buttons;
-	byte			weapon;           // weapon 
-	signed char	forwardmove, rightmove, upmove;
+	int 			buttons;			// general-purpose buttons; 32 bits
+	short			interactionButtons; // special-purpose buttons; 16 bits: primary attack, secondary, tertiary, use etc.
+	byte			weapon;				// weapon 
+	signed char		forwardmove, rightmove, upmove;
+
+	// Clientside only
+	float			mouse[2];
 } usercmd_t;
 
 //===================================================================
@@ -1292,22 +1354,136 @@ typedef struct usercmd_s {
 // if entityState->solid == SOLID_BMODEL, modelindex is an inline model number
 #define	SOLID_BMODEL	0xffffff
 
-typedef enum {
+enum AnimationFlags
+{
+	AnimFlag_None = 0,
+
+	// Force loop
+	AnimFlag_Loop = 1 << 0,
+
+	// Don't increment entityState::frame, animation is no longer controlled by framerate; useful for sprites
+	AnimFlag_Manual = 1 << 1,
+
+	// Reset the animation; this flag gets cleared by the server
+	AnimFlag_ForceStart = 1 << 2,
+};
+
+enum ClipFlags
+{
+	// Never clip against this
+	ClipFlag_Never = 1 << 0,
+
+	// Special clipflag for triggers
+	// They aren't clipped against, but they're still different than ClipFlag_Never
+	ClipFlag_Trigger = 1 << 1,
+
+	// If a solid entity has an origin brush, this gets set
+	// SV_AreaEntities will then take into consideration its origin vector 
+	// instead of its abs bbox
+	ClipFlag_HasOriginBrush = 1 << 2,
+
+	// LinkEntity won't touch absmin and absmax
+	ClipFlag_ManualAbsoluteBox = 1 << 3,
+};
+
+enum trType_t
+{
 	TR_STATIONARY,
 	TR_INTERPOLATE,				// non-parametric, but interpolate between snapshots
 	TR_LINEAR,
 	TR_LINEAR_STOP,
 	TR_SINE,					// value = base + sin( time / duration ) * delta
 	TR_GRAVITY
-} trType_t;
+};
 
-typedef struct {
+// Locational damage flags  
+#define LOCATION_NONE       0x00000000  
+
+// Height layers  
+#define LOCATION_HEAD       0x00000001  
+#define LOCATION_FACE       0x00000002  
+#define LOCATION_SHOULDER   0x00000004  
+#define LOCATION_CHEST      0x00000008  
+#define LOCATION_STOMACH    0x00000010  
+#define LOCATION_GROIN      0x00000020  
+#define LOCATION_LEG        0x00000040  
+#define LOCATION_FOOT       0x00000080  
+
+// Direction flags  
+#define LOCATION_LEFT       0x00000100  
+#define LOCATION_RIGHT      0x00000200  
+#define LOCATION_FRONT      0x00000400  
+#define LOCATION_BACK       0x00000800
+
+// Tightly packed and optimised axial orientation
+// You can extract forward, up and right vectors from this,
+// but they're networked as shorts
+class TightOrientation
+{
+public:
+	constexpr static float Factor = 32767.0f;
+
+	inline Vector GetForward() const
+	{
+		return Vector(
+			forward[0] / Factor,
+			forward[1] / Factor,
+			forward[2] / Factor
+		).Normalized();
+	}
+
+	inline Vector GetUp() const
+	{
+		return Vector(
+			up[0] / Factor,
+			up[1] / Factor,
+			up[2] / Factor
+		).Normalized();
+	}
+
+	inline Vector GetRight() const
+	{
+		return GetForward().CrossProduct( GetUp() );
+	}
+
+	void SetForward( const Vector& v )
+	{
+		forward[0] = v.x * Factor;
+		forward[1] = v.y * Factor;
+		forward[2] = v.z * Factor;
+	}
+
+	void SetUp( const Vector& v )
+	{
+		up[0] = v.x * Factor;
+		up[1] = v.y * Factor;
+		up[2] = v.z * Factor;
+	}
+
+	signed short forward[3];
+	signed short up[3];
+};
+
+struct trajectory_t
+{
 	trType_t	trType;
 	int		trTime;
 	int		trDuration;			// if non 0, trTime + trDuration = stop time
 	vec3_t	trBase;
 	vec3_t	trDelta;			// velocity, etc
-} trajectory_t;
+
+	// Used by apos only!!!
+	// This is used so we can attach stuff onto bones/joints/tags
+	TightOrientation axialOrientation;
+};
+
+struct EffectFlags
+{
+	static constexpr uint32_t Fire = 1 << 0U; // the entity emits fire and flames
+	static constexpr uint32_t Frame = 1 << 1U; // Deus Ex 1-style frame drawn around the entity
+	static constexpr uint32_t Bubbles = 1 << 2U; // entity emits bubbles (only works underwater)
+	static constexpr uint32_t GlowShell = 1 << 3U; // environment-mapped additive shell around the entity
+};
 
 // entityState_t is the information conveyed from the server
 // in an update message about entities that the client will
@@ -1344,12 +1520,21 @@ typedef struct entityState_s {
 	int		modelindex;
 	int		modelindex2;
 	int		clientNum;		// 0 to (MAX_CLIENTS - 1), for players and corpses
-	int		frame;
+	int		frame;			// -1 = use automatic frame managing, else handle animation manually
+
+	float	framerate;		// framerate of the animation
+	byte	animation;		// ID of the animation to play
+	byte	animationFlags; // AnimationFlags enum
+	int		animationTime;	// When did this animation start? (msec)
 
 	int		solid;			// for client side prediction, trap_linkentity sets this properly
+	int		clipFlags;		// Acts like a clipmask
 
 	int		event;			// impulse events -- muzzle flashes, footsteps, etc
 	int		eventParm;
+	byte	complexEvent;	// is actually a "bool", don't touch, only used for networking
+
+	int		effectFlags;	// clientside visual effects
 
 	// for players
 	int		powerups;		// bit flags
@@ -1357,7 +1542,10 @@ typedef struct entityState_s {
 	int		legsAnim;		// mask off ANIM_TOGGLEBIT
 	int		torsoAnim;		// mask off ANIM_TOGGLEBIT
 
-	int		generic1;
+	int		generic1;		// Can be used as an event parameter in some cases
+
+	// Special: for attachment entities
+	char	attachBone[16]; // e.g. attacher_1
 } entityState_t;
 
 typedef enum {
@@ -1465,5 +1653,9 @@ typedef enum _flag_status {
 
 #define LERP( a, b, w ) ( ( a ) * ( 1.0f - ( w ) ) + ( b ) * ( w ) )
 #define LUMA( red, green, blue ) ( 0.2126f * ( red ) + 0.7152f * ( green ) + 0.0722f * ( blue ) )
+
+#include "Util/Utilities.hpp"
+#include "Assets/Models/ModelAnimation.hpp"
+#include "Assets/Models/ModelConfigData.hpp"
 
 #endif	// __Q_SHARED_H

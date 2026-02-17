@@ -25,10 +25,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include "../qcommon/q_shared.hpp"
 #include "../shared/bg_public.hpp"
 #include "g_public.hpp"
-
-#if !defined(Q_HAS_D3D12) && !defined(Q_HAS_D3D11)  
-#include "Maths/Vector.hpp"  
-#endif
+#include "Maths/Vector.hpp"
 // Define DamageInfo before IEntity.hpp needs it  
 struct DamageInfo
 {

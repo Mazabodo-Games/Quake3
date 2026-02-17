@@ -1,8 +1,0 @@
-﻿  adler32.c
-  crc32.c
-  inffast.c
-  inflate.c
-  inftrees.c
-  zutil.c
-  Generating Code...
-  zlib.vcxproj -> D:\hyper-q3\build\vs2019\bin_x64\zlib.lib

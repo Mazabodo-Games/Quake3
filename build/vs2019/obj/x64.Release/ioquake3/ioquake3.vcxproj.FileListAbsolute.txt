@@ -1,1 +1,0 @@
-D:\hyper-q3\build\vs2019\obj\x64.Release\ioquake3\ioquake3.vcxproj.Up2Date
