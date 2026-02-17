@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30204.135
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "engine", "engine", "{A25D632C-8EC0-F2D0-3746-2B872388BE53}"
 EndProject
@@ -36,6 +36,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Renderer_OpenGL2", "renderer_opengl2.vcxproj", "{1225D153-FE1D-F0A5-2750-D52A13A8CFB1}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "bLib", "burekLib.vcxproj", "{A86E4336-CD35-4E64-971E-39F242C35474}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "rend_vulkan_x86_64", "rend_vulkan_x86_64.vcxproj", "{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -149,6 +151,14 @@ Global
 		{A86E4336-CD35-4E64-971E-39F242C35474}.Release|Win32.Build.0 = Release|Win32
 		{A86E4336-CD35-4E64-971E-39F242C35474}.Release|x64.ActiveCfg = Release|x64
 		{A86E4336-CD35-4E64-971E-39F242C35474}.Release|x64.Build.0 = Release|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Debug|Win32.ActiveCfg = Debug|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Debug|Win32.Build.0 = Debug|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Debug|x64.ActiveCfg = Debug|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Debug|x64.Build.0 = Debug|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Release|Win32.ActiveCfg = Release|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Release|Win32.Build.0 = Release|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Release|x64.ActiveCfg = Release|x64
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -167,6 +177,7 @@ Global
 		{16CFA17C-0206-A30D-ABF2-881097081F0F} = {4317F77E-AF81-ABF5-F8BF-5C9B6469894A}
 		{1225D153-FE1D-F0A5-2750-D52A13A8CFB1} = {03F2312D-EFBF-2533-D853-9659C4C00198}
 		{A86E4336-CD35-4E64-971E-39F242C35474} = {4317F77E-AF81-ABF5-F8BF-5C9B6469894A}
+		{37FB44EA-D627-3376-80D7-5D86C0BD7E2B} = {03F2312D-EFBF-2533-D853-9659C4C00198}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9CFB21E1-1A3C-4170-B4FF-E48082F28B9D}

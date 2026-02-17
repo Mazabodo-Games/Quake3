@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs />
+  <ContentFiles>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\depth_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\fsq_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\genericunlitst_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\skybox_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\dlight_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\genericmt_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\genericst_ps.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\depth_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\fsq_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\skybox_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\dlight_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\genericmt_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\genericst_vs.cso</FullPath>
+    </ContentFile>
+    <ContentFile>
+      <FullPath>D:\hyper-q3\build\build\bin\Cirkuz33\x64\Release\baseq3\hlsl\blur_cs.cso</FullPath>
+    </ContentFile>
+  </ContentFiles>
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

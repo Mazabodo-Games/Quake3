@@ -31,6 +31,12 @@
     <Filter Include="qcommon\Util">
       <UniqueIdentifier>{54a43b67-9347-4d5b-85a1-fa67110843c2}</UniqueIdentifier>
     </Filter>
+    <Filter Include="renderergl2\glad">
+      <UniqueIdentifier>{533105f0-29ef-47a0-8ac9-52e0e74fa719}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderergl2\glad\src">
+      <UniqueIdentifier>{6641095a-1ace-4d8b-83cd-1c40e289aaee}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\code\jpeg-8c\jconfig.h">
@@ -116,6 +122,9 @@
     </ClInclude>
     <ClInclude Include="..\..\code\qcommon\Util\Utilities.hpp">
       <Filter>qcommon\Util</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderergl2\glad\glad.h">
+      <Filter>renderergl2\glad</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -478,6 +487,9 @@
     </ClCompile>
     <ClCompile Include="..\..\code\qcommon\Util\Util_RendererGL2.cpp">
       <Filter>qcommon\Util</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\glad\src\glad.c">
+      <Filter>renderergl2\glad\src</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

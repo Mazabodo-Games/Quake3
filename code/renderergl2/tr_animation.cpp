@@ -62,6 +62,7 @@ static int R_MDRCullModel( mdrHeader_t *header, trRefEntity_t *ent ) {
 			{
 				// Ummm... yeah yeah I know we don't really have an md3 here.. but we pretend
 				// we do. After all, the purpose of mdrs are not that different, are they?
+				// - Random MDR Author guy
 				
 				case CULL_OUT:
 					tr.pc.c_sphere_cull_md3_out++;

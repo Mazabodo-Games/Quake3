@@ -27,7 +27,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 #pragma once
 
+#if !defined(Q_HAS_D3D12) && !defined(Q_HAS_D3D11)
 #include "Maths/Vector.hpp"
+#endif
 
 #define	GAME_VERSION		BASEGAME "-1"
 

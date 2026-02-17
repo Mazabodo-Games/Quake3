@@ -1,0 +1,56 @@
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\BOKEH_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\bokeh_fp.glsl" "dynamic\renderergl2\bokeh_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\BOKEH_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\bokeh_vp.glsl" "dynamic\renderergl2\bokeh_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\CALCLEVELS4X_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\calclevels4x_fp.glsl" "dynamic\renderergl2\calclevels4x_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\CALCLEVELS4X_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\calclevels4x_vp.glsl" "dynamic\renderergl2\calclevels4x_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\DEPTHBLUR_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\depthblur_fp.glsl" "dynamic\renderergl2\depthblur_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\DEPTHBLUR_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\depthblur_vp.glsl" "dynamic\renderergl2\depthblur_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\DLIGHT_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\dlight_fp.glsl" "dynamic\renderergl2\dlight_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\DLIGHT_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\dlight_vp.glsl" "dynamic\renderergl2\dlight_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\DOWN4X_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\down4x_fp.glsl" "dynamic\renderergl2\down4x_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\DOWN4X_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\down4x_vp.glsl" "dynamic\renderergl2\down4x_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\FOGPASS_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\fogpass_fp.glsl" "dynamic\renderergl2\fogpass_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\FOGPASS_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\fogpass_vp.glsl" "dynamic\renderergl2\fogpass_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\GENERIC_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\generic_fp.glsl" "dynamic\renderergl2\generic_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\GENERIC_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\generic_vp.glsl" "dynamic\renderergl2\generic_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\LIGHTALL_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\lightall_fp.glsl" "dynamic\renderergl2\lightall_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\LIGHTALL_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\lightall_vp.glsl" "dynamic\renderergl2\lightall_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\PSHADOW_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\pshadow_fp.glsl" "dynamic\renderergl2\pshadow_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\PSHADOW_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\pshadow_vp.glsl" "dynamic\renderergl2\pshadow_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\SHADOWFILL_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\shadowfill_fp.glsl" "dynamic\renderergl2\shadowfill_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\SHADOWFILL_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\shadowfill_vp.glsl" "dynamic\renderergl2\shadowfill_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\SHADOWMASK_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\shadowmask_fp.glsl" "dynamic\renderergl2\shadowmask_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\SHADOWMASK_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\shadowmask_vp.glsl" "dynamic\renderergl2\shadowmask_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\SSAO_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\ssao_fp.glsl" "dynamic\renderergl2\ssao_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\SSAO_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\ssao_vp.glsl" "dynamic\renderergl2\ssao_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\TEXTURECOLOR_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\texturecolor_fp.glsl" "dynamic\renderergl2\texturecolor_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\TEXTURECOLOR_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\texturecolor_vp.glsl" "dynamic\renderergl2\texturecolor_vp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\TONEMAP_FP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\tonemap_fp.glsl" "dynamic\renderergl2\tonemap_fp.c"
+^D:\HYPER-Q3\CODE\RENDERERGL2\GLSL\TONEMAP_VP.GLSL
+cscript.exe "D:\hyper-q3\build\vs2019\../../misc/msvc/glsl_stringify.vbs" //Nologo "..\..\code\renderergl2\glsl\tonemap_vp.glsl" "dynamic\renderergl2\tonemap_vp.c"

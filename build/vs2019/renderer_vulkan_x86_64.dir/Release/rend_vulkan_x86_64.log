@@ -1,0 +1,51 @@
+﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(524,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  Building Custom Rule D:/Quake3e-main/CMakeLists.txt
+  tr_animation.c
+  tr_backend.c
+  tr_bsp.c
+  tr_cmds.c
+  tr_curve.c
+  tr_image.c
+  tr_init.c
+  tr_light.c
+  tr_main.c
+  tr_marks.c
+  tr_mesh.c
+  tr_model.c
+  tr_model_iqm.c
+  tr_scene.c
+  tr_shade.c
+  tr_shade_calc.c
+  tr_shader.c
+  tr_shadows.c
+  tr_sky.c
+  tr_surface.c
+  Generating Code...
+  Compiling...
+  tr_world.c
+  vk.c
+  vk_flares.c
+  vk_vbo.c
+  tr_font.c
+  tr_image_bmp.c
+  tr_image_jpg.c
+  tr_image_pcx.c
+  tr_image_png.c
+  tr_image_tga.c
+  tr_noise.c
+  q_shared.c
+  puff.c
+D:\Quake3e-main\code\qcommon\puff.c(82,9): warning C4005: 'Q_setjmp': macro redefinition
+      D:\Quake3e-main\code\qcommon\q_shared.h(203,9):
+      see previous definition of 'Q_setjmp'
+  
+D:\Quake3e-main\code\qcommon\puff.c(83,9): warning C4005: 'Q_longjmp': macro redefinition
+      D:\Quake3e-main\code\qcommon\q_shared.h(204,9):
+      see previous definition of 'Q_longjmp'
+  
+  q_math.c
+  Generating Code...
+     Creating library D:/Quake3e-main/build/Release/quake3e_vulkan_x86_64.lib and object D:/Quake3e-main/build/Release/quake3e_vulkan_x86_64.exp
+  rend_vulkan_x86_64.vcxproj -> D:\hyper-q3\bin\x64.Release\renderer_vulkan_x86_64.dll
+  Der Befehl "pwsh.exe" ist entweder falsch geschrieben oder
+  konnte nicht gefunden werden.

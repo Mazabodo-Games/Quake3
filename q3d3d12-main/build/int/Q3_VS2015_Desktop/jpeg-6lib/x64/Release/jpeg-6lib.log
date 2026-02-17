@@ -1,0 +1,22 @@
+﻿  jcapimin.c
+  jccoefct.c
+  jccolor.c
+  jcdctmgr.c
+  jchuff.c
+  jcinit.c
+  jcmainct.c
+  jcmarker.c
+  jcmaster.c
+  jcomapi.c
+  jcparam.c
+  jcphuff.c
+  jcprepct.c
+  jcsample.c
+  jctrans.c
+  jdapimin.c
+  jdapistd.c
+  jdatadst.c
+  jdcolor.c
+  jddctmgr.c
+  Generating Code...
+  Compiler terminating.  Please wait........... Abort complete.

@@ -1,0 +1,43 @@
+﻿C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Microsoft\VC\v170\Microsoft.CppBuild.targets(524,5): warning MSB8004: Output Directory does not end with a trailing slash.  This build instance will add the slash as it is required to allow proper evaluation of the Output Directory.
+  pch.cpp
+  BackBufferState.cpp
+  BlurPP.cpp
+  CommandState.cpp
+  ConstantBuffer.cpp
+  D3D12Core.cpp
+  D3D12QAPI.cpp
+  DescriptorBatch.cpp
+  DescriptorHeaps.cpp
+  Device.cpp
+  DlightBuffers.cpp
+  DrawStages.cpp
+  Fence.cpp
+  Frame.cpp
+  FSQ.cpp
+  GenericDrawStage.cpp
+  GenericDrawStageDepth.cpp
+  GenericDrawStageDlight.cpp
+  GenericDrawStageMT.cpp
+  GenericDrawStageST.cpp
+  GenericDrawStageUnlitST.cpp
+  Generating Code...
+  Compiling...
+  GenericShaders.cpp
+  GlobalCommandList.cpp
+  Image.cpp
+  PipelineState.cpp
+  PostProcess.cpp
+  PSODB.cpp
+  RenderState.cpp
+  Resources.cpp
+  RootSignature.cpp
+  Shader.cpp
+  SkyBox.cpp
+  SwapChain.cpp
+  TessBuffers.cpp
+  Upload.cpp
+  UploadRingBuffer.cpp
+  UploadScratch.cpp
+  DDSTextureLoader.cpp
+  Generating Code...
+  d3d12lib.vcxproj -> D:\hyper-q3\libs\rend\d3d12lib.lib

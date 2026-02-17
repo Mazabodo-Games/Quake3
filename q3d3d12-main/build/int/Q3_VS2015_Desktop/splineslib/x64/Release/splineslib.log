@@ -1,0 +1,27 @@
+﻿  math_angles.cpp
+  math_matrix.cpp
+  math_quaternion.cpp
+  math_vector.cpp
+  splines.cpp
+D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(830,16): error C2220: the following warning is treated as an error
+D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(830,16): warning C4456: declaration of 'token' hides previous local declaration
+      D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(809,14):
+      see declaration of 'token'
+  
+D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(934,16): warning C4456: declaration of 'token' hides previous local declaration
+      D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(913,14):
+      see declaration of 'token'
+  
+D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(1013,16): warning C4456: declaration of 'token' hides previous local declaration
+      D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(991,14):
+      see declaration of 'token'
+  
+D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(1058,16): warning C4456: declaration of 'token' hides previous local declaration
+      D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(1036,14):
+      see declaration of 'token'
+  
+D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(1107,16): warning C4456: declaration of 'token' hides previous local declaration
+      D:\hyper-q3\q3d3d12-main\code\splines\splines.cpp(1085,14):
+      see declaration of 'token'
+  
+  Generating Code...
