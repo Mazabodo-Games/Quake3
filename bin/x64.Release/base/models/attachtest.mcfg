@@ -1,0 +1,8 @@
+animationDef idle
+{
+	firstFrame 0
+	numFrames 60
+	loopFrames 60
+	frameLerp 41.6666
+	reversed 0
+}

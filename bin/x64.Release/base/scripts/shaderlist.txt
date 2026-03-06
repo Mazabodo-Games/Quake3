@@ -1,0 +1,12 @@
+// this file lists all the separate shader files
+skies
+tools
+remda_floor
+remda_dev
+mat_fog
+mat_mega
+mat_gen_misc
+mat_natural_misc
+mat_urban_misc
+mat_water
+sprites

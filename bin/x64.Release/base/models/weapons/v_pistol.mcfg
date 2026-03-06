@@ -1,0 +1,73 @@
+
+//idle start 0 length 120 at 60fps, 2s
+AnimationDef idle
+{
+	firstFrame 0
+	numFrames 120
+	frameLerp 16.675
+}
+
+//idle_empty start 120 length 120 at 60fps, 2s
+AnimationDef idle_empty
+{
+	firstFrame 123
+	numFrames 119
+	frameLerp 16.675
+}
+
+//reload start 240 length 160 at 60fps, 2.6666s
+AnimationDef reload
+{
+	firstFrame 241
+	numFrames 170
+	frameLerp 16.675
+}
+
+//reload_tactical start 400 length 160 at 60fps, 2.6666s
+AnimationDef reload_tactical
+{
+	firstFrame 404
+	numFrames 170
+	frameLerp 16.675
+}
+
+//shot1 start 560 length 60 at 60fps, 1s
+AnimationDef shot1
+{
+	firstFrame 564
+	numFrames 59
+	frameLerp 16.675
+}
+
+//shot2 start 620 length 60 at 60fps, 1s
+AnimationDef shot2
+{
+	firstFrame 625
+	numFrames 59
+	frameLerp 16.675
+}
+
+//shot3 start 680 length 60 at 60fps, 1s
+AnimationDef shot3
+{
+	firstFrame 686
+	numFrames 59
+	frameLerp 16.675
+}
+
+//shot_empty start 740 length 20 at 60fps, 0.333333
+AnimationDef shot_empty
+{
+	firstFrame 746
+	numFrames 17
+	frameLerp 16.675
+}
+
+//shot_toempty start 760 length 60 at 60fps, 1s
+AnimationDef shot_toempty
+{
+	firstFrame 769
+	numFrames 59
+	frameLerp 16.675
+}
+
