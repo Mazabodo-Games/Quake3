@@ -354,6 +354,7 @@
     <ClCompile Include="..\..\code\qcommon\puff.cpp" />
     <ClCompile Include="..\..\code\qcommon\q_math.cpp" />
     <ClCompile Include="..\..\code\qcommon\q_shared.cpp" />
+    <ClCompile Include="..\..\code\qcommon\sse_stubs.cpp" />
     <ClCompile Include="..\..\code\qcommon\unzip.cpp" />
     <ClCompile Include="..\..\code\qcommon\Util\Utilities_Engine.cpp" />
     <ClCompile Include="..\..\code\qcommon\vm.cpp" />
@@ -381,41 +382,6 @@
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\..\res\win_resource.rc" />
-  </ItemGroup>
-  <ItemGroup>
-    <CustomBuild Include="..\..\code\asm\ftola.asm">
-      <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">ml /c /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">ml /c /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ml64 /c /D idx64 /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ml64 /c /D idx64 /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">obj/$(PlatformTarget).$(Configuration)/ioquake3/ftola.asm.obj</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">obj/$(PlatformTarget).$(Configuration)/ioquake3/ftola.asm.obj</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">obj/$(PlatformTarget).$(Configuration)/ioquake3/ftola.asm.obj</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">obj/$(PlatformTarget).$(Configuration)/ioquake3/ftola.asm.obj</Outputs>
-      <Message>Assembling...</Message>
-    </CustomBuild>
-    <CustomBuild Include="..\..\code\asm\snapvector.asm">
-      <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">ml /c /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">ml /c /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ml64 /c /D idx64 /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ml64 /c /D idx64 /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">obj/$(PlatformTarget).$(Configuration)/ioquake3/snapvector.asm.obj</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">obj/$(PlatformTarget).$(Configuration)/ioquake3/snapvector.asm.obj</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">obj/$(PlatformTarget).$(Configuration)/ioquake3/snapvector.asm.obj</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">obj/$(PlatformTarget).$(Configuration)/ioquake3/snapvector.asm.obj</Outputs>
-      <Message>Assembling...</Message>
-    </CustomBuild>
-    <CustomBuild Include="..\..\code\asm\vm_x86_64.asm">
-      <FileType>Document</FileType>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">ml64 /c /D idx64 /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">ml64 /c /D idx64 /Zi /Fo"$(IntDir)/%(Filename).asm.obj" "%(Identity)"</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">obj/$(PlatformTarget).$(Configuration)/ioquake3/vm_x86_64.asm.obj</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">obj/$(PlatformTarget).$(Configuration)/ioquake3/vm_x86_64.asm.obj</Outputs>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Assembling...</Message>
-      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Assembling...</Message>
-    </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="SDL2.vcxproj">

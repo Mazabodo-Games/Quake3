@@ -37,6 +37,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 // surface geometry should not exceed these limits
 #define	SHADER_MAX_VERTEXES	16384
 #define	SHADER_MAX_INDEXES	(6*SHADER_MAX_VERTEXES)
+#define SHADER_MAX_TRIANGLES (SHADER_MAX_INDEXES / 3)
 
 
 // the maximum size of game relative pathnames
@@ -50,8 +51,9 @@ QVM files
 ========================================================================
 */
 
+// UNUSED
+
 #define	VM_MAGIC			0x12721444
-#define	VM_MAGIC_VER2	0x12721445
 typedef struct {
 	int		vmMagic;
 
@@ -76,6 +78,8 @@ typedef struct {
 
 ========================================================================
 */
+
+// UNUSED
 
 #define MD3_IDENT			(('3'<<24)+('P'<<16)+('D'<<8)+'I')
 #define MD3_VERSION			15
@@ -382,11 +386,13 @@ typedef struct {
 #define	LUMP_LIGHTMAPS		14
 #define	LUMP_LIGHTGRID		15
 #define	LUMP_VISIBILITY		16
-#define LUMP_HYL_TERRAIN	17
-#define LUMP_HYL_FOLIAGE	18
-#define LUMP_HYL_SCRIPTS	19
-#define LUMP_HYL_NAVMESH	20
-#define	HEADER_LUMPS		21
+#define LUMP_TERRAIN    17 // shitty stuff
+#define LUMP_FOLIAGE    18
+#define LUMP_SCRIPTS    19
+#define LUMP_NAVMESH    20
+#define LUMP_OCTREE     21  // pre-baked octree nodes
+#define LUMP_OCTREE_REFS 22 // leaf reference lists
+#define HEADER_LUMPS        23
 
 // BSPv47
 

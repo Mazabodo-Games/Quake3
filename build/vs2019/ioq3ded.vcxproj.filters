@@ -422,6 +422,9 @@
     <ClCompile Include="..\..\code\qcommon\Util\Utilities_Engine.cpp">
       <Filter>qcommon\Util</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\sse_stubs.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\res\win_manifest.manifest">
@@ -432,16 +435,5 @@
     <ResourceCompile Include="..\..\res\win_resource.rc">
       <Filter>res</Filter>
     </ResourceCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <CustomBuild Include="..\..\code\asm\ftola.asm">
-      <Filter>asm</Filter>
-    </CustomBuild>
-    <CustomBuild Include="..\..\code\asm\snapvector.asm">
-      <Filter>asm</Filter>
-    </CustomBuild>
-    <CustomBuild Include="..\..\code\asm\vm_x86_64.asm">
-      <Filter>asm</Filter>
-    </CustomBuild>
   </ItemGroup>
 </Project>
