@@ -1,0 +1,31 @@
+; Export list used to build an import library for the SDL2.dll shipped in
+; bin/ (the tree has no MSVC SDL2.lib). Only what renderer_vulkan calls.
+LIBRARY SDL2
+EXPORTS
+    SDL_CreateRGBSurfaceFrom
+    SDL_CreateWindow
+    SDL_DestroyWindow
+    SDL_FreeSurface
+    SDL_GetCurrentVideoDriver
+    SDL_GetDesktopDisplayMode
+    SDL_GetDisplayMode
+    SDL_GetError
+    SDL_GetNumDisplayModes
+    SDL_GetPixelFormatName
+    SDL_GetVersion
+    SDL_GetWindowDisplayIndex
+    SDL_GetWindowDisplayMode
+    SDL_GetWindowFlags
+    SDL_GetWindowPosition
+    SDL_HideWindow
+    SDL_Init
+    SDL_MinimizeWindow
+    SDL_QuitSubSystem
+    SDL_SetWindowFullscreen
+    SDL_SetWindowIcon
+    SDL_Vulkan_CreateSurface
+    SDL_Vulkan_GetVkGetInstanceProcAddr
+    SDL_Vulkan_LoadLibrary
+    SDL_WasInit
+    SDL_calloc
+    SDL_free

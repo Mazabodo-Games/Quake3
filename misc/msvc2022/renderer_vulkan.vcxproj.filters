@@ -1,0 +1,522 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="renderervk">
+      <UniqueIdentifier>{D5B42A23-D8EE-5BFB-BDA5-608C1C2BA77A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderervk\shaders">
+      <UniqueIdentifier>{734C7EAC-112C-58AD-AAE4-05375996E943}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderervk\vulkan">
+      <UniqueIdentifier>{FDF9250D-3416-58CD-9242-D91374790952}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderercommon">
+      <UniqueIdentifier>{04821D75-31FF-57AF-A28B-99A42A7637A4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon">
+      <UniqueIdentifier>{E79A7689-4E45-542E-9FE6-FFEE4A735D79}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="jpeg-8c">
+      <UniqueIdentifier>{E983520A-D015-5A92-B71E-432692B700CA}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\code\renderervk\glConfig.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\matrix_multiplication.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_DebugGraphics.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_FindShader.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_ImageProcess.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_LerpTag.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_ListShader.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_LoadImage.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_LoadMD3.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_LoadMDR.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_ModelBounds.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_Parser.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_PortalPlane.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_PrintMat.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\R_StretchRaw.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\RB_DrawNormals.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\RB_DrawTris.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\RB_ShowImages.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\RB_SurfaceAnim.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\RE_RegisterModel.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\ref_import.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\render_export.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_animation.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_backend.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_bsp.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_cmds.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_common_bridge.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_Cull.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_curve.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_cvar.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_flares.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_fog.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_globals.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_image.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_init.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_light.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_main.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_marks.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_mesh.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_model.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_model_iqm.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_scene.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_shade.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_shade_calc.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_shader.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_shadows.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_sky.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_surface.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\tr_world.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_cmd.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_create_window_SDL.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_depth_attachment.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_frame.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_image.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_image_sampler2.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_init.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_instance.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_pipelines.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_screenshot.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_shade_geometry.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_shaders.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_swapchain.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\multi_texture_clipping_plane_vert.cpp">
+      <Filter>renderervk\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\multi_texture_frag.cpp">
+      <Filter>renderervk\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\multi_texture_vert.cpp">
+      <Filter>renderervk\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\single_texture_clipping_plane_vert.cpp">
+      <Filter>renderervk\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\single_texture_frag.cpp">
+      <Filter>renderervk\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\single_texture_vert.cpp">
+      <Filter>renderervk\shaders</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_font.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_bmp.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_jpg.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_pcx.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_png.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_tga.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_noise.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\puff.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_math.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_shared.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jaricom.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcapimin.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcapistd.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcarith.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jccoefct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jccolor.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcdctmgr.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jchuff.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcinit.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmainct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmarker.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmaster.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcomapi.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcparam.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcprepct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcsample.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jctrans.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdapimin.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdapistd.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdarith.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdatadst.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdatasrc.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdcoefct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdcolor.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jddctmgr.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdhuff.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdinput.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmainct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmarker.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmaster.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmerge.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdpostct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdsample.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdtrans.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jerror.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctflt.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctfst.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctint.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctflt.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctfst.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctint.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jmemmgr.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jmemnobs.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jquant1.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jquant2.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jutils.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\code\renderervk\vulkan\vk_platform.h">
+      <Filter>renderervk\vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vulkan\vulkan.h">
+      <Filter>renderervk\vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vulkan\vulkan_core.h">
+      <Filter>renderervk\vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\glConfig.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\image_loader.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\matrix_multiplication.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\R_DebugGraphics.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\R_ImageProcess.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\R_Parser.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\R_PortalPlane.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\R_PrintMat.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\RB_DrawNormals.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\RB_DrawTris.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\RB_ShowImages.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\RB_SurfaceAnim.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\ref_import.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\render_export.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_backend.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_cvar.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_flares.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_fog.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_globals.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_image.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_light.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_local.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_model.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\tr_shader.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_cmd.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_depth_attachment.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_frame.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_image.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_image_sampler.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_init.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_instance.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_pipelines.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_screenshot.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_shade_geometry.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_shaders.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\vk_swapchain.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderervk\VKimpl.h">
+      <Filter>renderervk</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SDL2.def" />
+  </ItemGroup>
+</Project>
