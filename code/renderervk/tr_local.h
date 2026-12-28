@@ -24,8 +24,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #ifndef TR_LOCAL_H
 #define TR_LOCAL_H
 
-#include "../qcommon/q_shared.h"
-#include "../qcommon/qfiles.h"
+#include "../qcommon/q_shared.hpp"
+#include "../qcommon/qfiles.hpp"
 
 #include "../renderercommon/tr_types.h"
 
@@ -201,11 +201,14 @@ typedef struct {
 	// + = clockwise
 	// - = counterclockwise
 	float			rotateSpeed;
+	// TMOD_ROTATE: evaluate sin/cos exactly instead of through the lookup table
+	qboolean		useSmoothRotation;
 
 } texModInfo_t;
 
 
-#define	MAX_IMAGE_ANIMATIONS	8
+// 64 as in the OpenGL renderer of this tree; the game's materials rely on long animMaps
+#define	MAX_IMAGE_ANIMATIONS	64
 
 typedef struct {
 	image_t*        image[MAX_IMAGE_ANIMATIONS];
@@ -297,6 +300,7 @@ typedef struct shader_s {
 	int			contentFlags;
 
 	qboolean	entityMergable;			// merge across entites optimizable (smoke, blood)
+	byte		shaderRenderMask;		// see refEntity_t's shaderRenderMask
 
 	qboolean	isSky;
 	skyParms_t	sky;
@@ -446,7 +450,9 @@ typedef enum {
 } surfaceType_t;
 
 typedef struct drawSurf_s {
-	unsigned		sort;			// bit combination for fast compares
+	// 64 bits: this tree raised REFENTITYNUM_BITS to 16, so entity and shader
+	// indexes no longer fit a 32 bit key (same change as renderergl2)
+	uint64_t		sort;			// bit combination for fast compares
 	surfaceType_t * surface;		// any of surface*_t
 } drawSurf_t;
 
@@ -667,10 +673,19 @@ the bits are allocated as follows:
 7-16  : entity index
 2-6   : fog index
 0-1   : dlightmap index
+
+	64 bit key used by this tree (REFENTITYNUM_BITS == 16):
+23-36 : sorted shader index
+7-22  : entity index
+2-6   : fog index
+0-1   : dlightmap index
 */
 #define	QSORT_FOGNUM_SHIFT	2
 #define	QSORT_ENTITYNUM_SHIFT	7
-#define	QSORT_SHADERNUM_SHIFT	17
+#define	QSORT_SHADERNUM_SHIFT	(QSORT_ENTITYNUM_SHIFT+REFENTITYNUM_BITS)
+#if (QSORT_SHADERNUM_SHIFT+14) > 64
+	#error "Need to update sorting, too many bits."
+#endif
 
 
 
@@ -697,7 +712,8 @@ typedef struct {
 
 
 
-float R_NoiseGet4f( float x, float y, float z, float t );
+// implemented in renderercommon/tr_noise.cpp, which takes the time as double
+float R_NoiseGet4f( float x, float y, float z, double t );
 void  R_NoiseInit( void );
 
 void R_RenderView( viewParms_t *parms );
@@ -706,7 +722,8 @@ void R_AddMD3Surfaces( trRefEntity_t *e );
 
 void R_AddPolygonSurfaces( void );
 
-void R_DecomposeSort( unsigned sort, int *entityNum, shader_t **shader, 
+void R_ProjectionMatrix( float fovX, float fovY, float zNear, float zFar, float * const out );
+void R_DecomposeSort( uint64_t sort, int *entityNum, shader_t **shader, 
 					 int *fogNum, int *dlightMap );
 
 void R_AddDrawSurf( surfaceType_t *surface, shader_t *shader, int fogIndex, int dlightMap );
@@ -894,7 +911,7 @@ void	RB_DeformTessGeometry( void );
 void	RB_CalcEnvironmentTexCoords( float *dstTexCoords );
 void	RB_CalcFogTexCoords( float *dstTexCoords );
 void	RB_CalcScrollTexCoords( const float scroll[2], float *dstTexCoords );
-void	RB_CalcRotateTexCoords( float rotSpeed, float *dstTexCoords );
+void	RB_CalcRotateTexCoords( float rotSpeed, float *dstTexCoords, qboolean smooth );
 void	RB_CalcScaleTexCoords( const float scale[2], float *dstTexCoords );
 void	RB_CalcTurbulentTexCoords( const waveForm_t *wf, float *dstTexCoords );
 void	RB_CalcTransformTexCoords( const texModInfo_t *tmi, float *dstTexCoords );

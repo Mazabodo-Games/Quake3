@@ -1,7 +1,7 @@
 #ifndef TR_CVAR_H_
 #define TR_CVAR_H_
 
-#include "../qcommon/q_shared.h"
+#include "../qcommon/q_shared.hpp"
 
 
 extern cvar_t	*r_railWidth;
@@ -86,10 +86,11 @@ extern	cvar_t	*r_directedScale;
 extern	cvar_t	*r_debugLight;
 
 extern cvar_t* r_allowResize; // make window resizable
+extern cvar_t* r_noborder;
 extern cvar_t* r_mode;
 extern cvar_t* r_fullscreen;
 extern cvar_t* r_displayRefresh;
-extern cvar_t* r_loadImgAPI;
+
 
 void R_Register( void );
 

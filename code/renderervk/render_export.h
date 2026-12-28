@@ -1,7 +1,7 @@
 #ifndef RENDER_EXPORT_H_
 #define RENDER_EXPORT_H_
 
-#include "../qcommon/q_shared.h"
+#include "../qcommon/q_shared.hpp"
 #include "../renderercommon/tr_types.h"
 #include "../renderercommon/tr_public.h"
 
@@ -45,6 +45,11 @@ int	RE_LerpTag( orientation_t *tag, qhandle_t handle, int startFrame, int endFra
 					 float frac, const char *tagName );
 
 void RE_ModelBounds( qhandle_t handle, vec3_t mins, vec3_t maxs );
+
+// refexport_t entries that only exist in this tree's renderer interface
+int RE_GetAnimationLength( qhandle_t material );
+int R_TagIndexForName( qhandle_t handle, const char* tagName );
+const char* R_TagNameForIndex( qhandle_t handle, int tagId );
 void RE_RegisterFont(const char *fontName, int pointSize, fontInfo_t *font);
 
 void RE_RemapShader(const char *oldShader, const char *newShader, const char *timeOffset);

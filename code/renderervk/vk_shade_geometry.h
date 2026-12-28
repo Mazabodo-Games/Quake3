@@ -14,6 +14,8 @@ enum Vk_Depth_Range {
 const float * getptr_modelview_matrix(void);
 
 void set_modelview_matrix(const float mv[16]);
+// NULL restores the projection of the current view
+void set_projection_matrix(const float * proj);
 
 void vk_shade_geometry(VkPipeline pipeline, VkBool32 multitexture, enum Vk_Depth_Range depth_range, VkBool32 indexed);
 void vk_UploadXYZI(float (*pXYZ)[4], uint32_t nVertex, uint32_t* pIdx, uint32_t nIndex);

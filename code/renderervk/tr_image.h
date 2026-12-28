@@ -4,7 +4,12 @@
 #include "VKimpl.h"
 
 
-typedef struct image_s {
+// The struct tag differs from renderercommon's image_s on purpose: the shared
+// font and image loader sources are built against the OpenGL image_t layout
+// from tr_common.h and only ever see images as opaque handles
+// (see tr_common_bridge.cpp). A distinct tag keeps both definitions legal
+// inside one module.
+typedef struct vk_image_s {
 	char		imgName[MAX_QPATH];		// game path, including extension
 	uint32_t	width, height;				// source image
 	uint32_t	uploadWidth, uploadHeight;	// after power of two and picmip but not including clamp to MAX_TEXTURE_SIZE
@@ -30,7 +35,7 @@ typedef struct image_s {
     VkBool32    allowPicmip;        // for vulkan
     VkBool32    isLightmap;
 
-	struct image_s*	next;
+	struct vk_image_s*	next;
 } image_t;
 
 
