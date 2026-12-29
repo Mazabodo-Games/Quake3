@@ -3193,6 +3193,44 @@ int CL_ScaledMilliseconds(void) {
 	return Sys_Milliseconds()*com_timescale->value;
 }
 
+#ifdef USE_RENDERER_DLOPEN
+// The renderer every install is expected to have. It is used when the preferred one
+// (cl_renderer, "vulkan" by default) is missing or reports that it cannot run here.
+#define FALLBACK_RENDERER "opengl2"
+
+/*
+============
+CL_LoadRendererLib
+
+Loads renderer_<name>_<arch> into rendererLib and returns its GetRefAPI,
+or NULL (with rendererLib cleared) when the library or the symbol is missing.
+============
+*/
+static GetRefAPI_t CL_LoadRendererLib( const char *name ) {
+	GetRefAPI_t		GetRefAPI;
+	char			dllName[MAX_OSPATH];
+
+	Com_sprintf(dllName, sizeof(dllName), "renderer_%s_" ARCH_STRING DLL_EXT, name);
+
+	rendererLib = Sys_LoadDll(dllName, qfalse);
+	if(!rendererLib)
+	{
+		Com_Printf("failed:\n\"%s\"\n", Sys_LibraryError());
+		return NULL;
+	}
+
+	GetRefAPI = (GetRefAPI_t)Sys_LoadFunction(rendererLib, "GetRefAPI");
+	if(!GetRefAPI)
+	{
+		Com_Printf("Can't load symbol GetRefAPI: '%s'\n", Sys_LibraryError());
+		Sys_UnloadLibrary(rendererLib);
+		rendererLib = NULL;
+	}
+
+	return GetRefAPI;
+}
+#endif
+
 /*
 ============
 CL_InitRef
@@ -3203,35 +3241,29 @@ void CL_InitRef( void ) {
 	refexport_t	*ret;
 #ifdef USE_RENDERER_DLOPEN
 	GetRefAPI_t		GetRefAPI;
-	char			dllName[MAX_OSPATH];
+	const char		*rendererName;
 #endif
 
 	Com_Printf( "----- Initializing Renderer ----\n" );
 
 #ifdef USE_RENDERER_DLOPEN
-	cl_renderer = Cvar_Get("cl_renderer", "opengl2", CVAR_ARCHIVE | CVAR_LATCH);
+	cl_renderer = Cvar_Get("cl_renderer", "vulkan", CVAR_ARCHIVE | CVAR_LATCH);
 
-	Com_sprintf(dllName, sizeof(dllName), "renderer_%s_" ARCH_STRING DLL_EXT, cl_renderer->string);
+	// cl_renderer keeps what the user asked for, so a fallback is retried on the next
+	// start; cl_rendererActive tells which renderer is really running.
+	rendererName = cl_renderer->string;
+	GetRefAPI = CL_LoadRendererLib(rendererName);
 
-	if(!(rendererLib = Sys_LoadDll(dllName, qfalse)) && strcmp(cl_renderer->string, cl_renderer->resetString))
+	if(!GetRefAPI && Q_stricmp(rendererName, FALLBACK_RENDERER))
 	{
-		Com_Printf("failed:\n\"%s\"\n", Sys_LibraryError());
-		Cvar_ForceReset("cl_renderer");
-
-		Com_sprintf(dllName, sizeof(dllName), "renderer_opengl2_" ARCH_STRING DLL_EXT);
-		rendererLib = Sys_LoadDll(dllName, qfalse);
+		Com_Printf("Renderer '%s' is not available, using '" FALLBACK_RENDERER "'\n", rendererName);
+		rendererName = FALLBACK_RENDERER;
+		GetRefAPI = CL_LoadRendererLib(rendererName);
 	}
 
-	if(!rendererLib)
-	{
-		Com_Printf("failed:\n\"%s\"\n", Sys_LibraryError());
-		Com_Error(ERR_FATAL, "Failed to load renderer");
-	}
-
-	GetRefAPI = (GetRefAPI_t)Sys_LoadFunction(rendererLib, "GetRefAPI");
 	if(!GetRefAPI)
 	{
-		Com_Error(ERR_FATAL, "Can't load symbol GetRefAPI: '%s'",  Sys_LibraryError());
+		Com_Error(ERR_FATAL, "Failed to load renderer");
 	}
 #endif
 
@@ -3290,6 +3322,30 @@ void CL_InitRef( void ) {
 	ri.Sys_LowPhysicalMemory = Sys_LowPhysicalMemory;
 
 	ret = GetRefAPI( REF_API_VERSION, &ri );
+
+#ifdef USE_RENDERER_DLOPEN
+	// A renderer returns NULL when it cannot work on this machine (the Vulkan renderer
+	// does so when there is no Vulkan runtime or no usable device).
+	if ( !ret && Q_stricmp(rendererName, FALLBACK_RENDERER) )
+	{
+		Com_Printf("Renderer '%s' could not start, using '" FALLBACK_RENDERER "'\n", rendererName);
+
+		Sys_UnloadLibrary( rendererLib );
+		rendererLib = NULL;
+
+		rendererName = FALLBACK_RENDERER;
+		GetRefAPI = CL_LoadRendererLib(rendererName);
+		if(!GetRefAPI)
+		{
+			Com_Error(ERR_FATAL, "Failed to load renderer");
+		}
+
+		ret = GetRefAPI( REF_API_VERSION, &ri );
+	}
+
+	Cvar_Get("cl_rendererActive", rendererName, CVAR_ROM);
+	Cvar_Set("cl_rendererActive", rendererName);
+#endif
 
 #if defined __USEA3D && defined __A3D_GEOM
 	hA3Dg_ExportRenderGeom (ret);
