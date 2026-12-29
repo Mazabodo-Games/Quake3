@@ -195,6 +195,9 @@
     <ClCompile Include="..\..\code\renderervk\vk_pipelines.cpp">
       <Filter>renderervk</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\code\renderervk\vk_probe.cpp">
+      <Filter>renderervk</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\code\renderervk\vk_screenshot.cpp">
       <Filter>renderervk</Filter>
     </ClCompile>

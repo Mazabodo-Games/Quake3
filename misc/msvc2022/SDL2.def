@@ -19,10 +19,13 @@ EXPORTS
     SDL_GetWindowPosition
     SDL_HideWindow
     SDL_Init
+    SDL_LoadFunction
+    SDL_LoadObject
     SDL_MinimizeWindow
     SDL_QuitSubSystem
     SDL_SetWindowFullscreen
     SDL_SetWindowIcon
+    SDL_UnloadObject
     SDL_Vulkan_CreateSurface
     SDL_Vulkan_GetVkGetInstanceProcAddr
     SDL_Vulkan_LoadLibrary

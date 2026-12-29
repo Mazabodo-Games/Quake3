@@ -2,6 +2,7 @@
 #include "../renderercommon/tr_public.h"
 
 extern refexport_t* R_Export(void);
+extern qboolean vk_probe(void);
 
 refimport_t	ri;
 
@@ -26,6 +27,13 @@ refexport_t* GetRefAPI(int apiVersion, refimport_t *rimp)
 	if( apiVersion != REF_API_VERSION )
 	{
 		ri.Printf(PRINT_ALL, "Mismatched REF_API_VERSION: expected %i, got %i\n", REF_API_VERSION, apiVersion );
+		return NULL;
+	}
+
+	// NULL makes the client fall back to its OpenGL renderer instead of stopping with an error.
+	if( !vk_probe() )
+	{
+		ri.Printf(PRINT_ALL, "Vulkan is not usable on this system, renderer not started\n");
 		return NULL;
 	}
 
