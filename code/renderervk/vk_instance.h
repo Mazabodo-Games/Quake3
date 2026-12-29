@@ -27,10 +27,8 @@ extern PFN_vkGetPhysicalDeviceSurfaceFormatsKHR		    qvkGetPhysicalDeviceSurface
 extern PFN_vkGetPhysicalDeviceSurfacePresentModesKHR	qvkGetPhysicalDeviceSurfacePresentModesKHR;
 extern PFN_vkGetPhysicalDeviceSurfaceSupportKHR		    qvkGetPhysicalDeviceSurfaceSupportKHR;
 
-#ifndef NDEBUG
 extern PFN_vkCreateDebugReportCallbackEXT				qvkCreateDebugReportCallbackEXT;
 extern PFN_vkDestroyDebugReportCallbackEXT				qvkDestroyDebugReportCallbackEXT;
-#endif
 
 extern PFN_vkAllocateCommandBuffers					    qvkAllocateCommandBuffers;
 extern PFN_vkAllocateDescriptorSets					    qvkAllocateDescriptorSets;
@@ -196,9 +194,8 @@ struct Vk_Instance {
 
     VkBool32 isInitialized;
 
-#ifndef NDEBUG
+    // only valid while the validation layer is in use (r_vulkanValidation)
     VkDebugReportCallbackEXT h_debugCB;
-#endif
 };
 
 

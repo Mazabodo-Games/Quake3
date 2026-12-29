@@ -41,10 +41,8 @@ PFN_vkGetPhysicalDeviceSurfaceFormatsKHR		qvkGetPhysicalDeviceSurfaceFormatsKHR;
 PFN_vkGetPhysicalDeviceSurfacePresentModesKHR	qvkGetPhysicalDeviceSurfacePresentModesKHR;
 PFN_vkGetPhysicalDeviceSurfaceSupportKHR		qvkGetPhysicalDeviceSurfaceSupportKHR;
 
-#ifndef NDEBUG
 PFN_vkCreateDebugReportCallbackEXT				qvkCreateDebugReportCallbackEXT;
 PFN_vkDestroyDebugReportCallbackEXT				qvkDestroyDebugReportCallbackEXT;
-#endif
 
 PFN_vkAllocateCommandBuffers					qvkAllocateCommandBuffers;
 PFN_vkAllocateDescriptorSets					qvkAllocateDescriptorSets;
@@ -124,14 +122,44 @@ PFN_vkQueuePresentKHR							qvkQueuePresentKHR;
 
 
 
-#ifndef NDEBUG
+// The validation layer used to be requested by every debug build, which made a debug DLL
+// fail to start on any machine without the Vulkan SDK. It is now a run-time choice
+// (r_vulkanValidation) that works in every configuration and is ignored, with a message,
+// when the layer is not installed.
+static qboolean s_validationActive = qfalse;
+static const char* const s_validationLayerName = "VK_LAYER_KHRONOS_validation";
+
+static qboolean vk_validationLayerAvailable(void)
+{
+    PFN_vkEnumerateInstanceLayerProperties enumerateLayers =
+        (PFN_vkEnumerateInstanceLayerProperties) qvkGetInstanceProcAddr(NULL, "vkEnumerateInstanceLayerProperties");
+    uint32_t count = 0;
+    qboolean found = qfalse;
+
+    if (enumerateLayers == NULL || enumerateLayers(&count, NULL) != VK_SUCCESS || count == 0)
+        return qfalse;
+
+    VkLayerProperties* pLayers = (VkLayerProperties*) malloc(count * sizeof(VkLayerProperties));
+    if (enumerateLayers(&count, pLayers) >= VK_SUCCESS)
+    {
+        uint32_t i;
+        for (i = 0; i < count; i++)
+        {
+            if (strcmp(pLayers[i].layerName, s_validationLayerName) == 0)
+                found = qtrue;
+        }
+    }
+    free(pLayers);
+    return found;
+}
+
 
 VKAPI_ATTR VkBool32 VKAPI_CALL vk_DebugCallback(
         VkDebugReportFlagsEXT flags, VkDebugReportObjectTypeEXT object_type,
         uint64_t object, size_t location, int32_t message_code, 
         const char* layer_prefix, const char* message, void* user_data )
 {
-    ri.Printf(PRINT_WARNING, "%s\n", message);
+    ri.Printf(PRINT_WARNING, "VALIDATION: %s\n", message);
 	return VK_FALSE;
 }
 
@@ -151,8 +179,6 @@ static void vk_createDebugCallback( PFN_vkDebugReportCallbackEXT qvkDebugCB)
 
     VK_CHECK(qvkCreateDebugReportCallbackEXT(vk.instance, &desc, NULL, &vk.h_debugCB));
 }
-
-#endif
 
 
 static void vk_createInstance(void)
@@ -246,16 +272,24 @@ static void vk_createInstance(void)
     instanceCreateInfo.enabledExtensionCount = nInsExt;
 	instanceCreateInfo.ppEnabledExtensionNames = ppInstanceExt;
 
-#ifndef NDEBUG
-    ri.Printf(PRINT_ALL, "Using VK_LAYER_KHRONOS_validation\n");
-
-    const char* const validation_layer_name = "VK_LAYER_KHRONOS_validation";
-    instanceCreateInfo.enabledLayerCount = 1;
-	instanceCreateInfo.ppEnabledLayerNames = &validation_layer_name;
-#else
     instanceCreateInfo.enabledLayerCount = 0;
 	instanceCreateInfo.ppEnabledLayerNames = NULL;
-#endif
+
+    s_validationActive = qfalse;
+    if (ri.Cvar_Get("r_vulkanValidation", "0", CVAR_LATCH)->integer)
+    {
+        if (vk_validationLayerAvailable())
+        {
+            ri.Printf(PRINT_ALL, "Using %s\n", s_validationLayerName);
+            instanceCreateInfo.enabledLayerCount = 1;
+            instanceCreateInfo.ppEnabledLayerNames = &s_validationLayerName;
+            s_validationActive = qtrue;
+        }
+        else
+        {
+            ri.Printf(PRINT_WARNING, "r_vulkanValidation is set but %s is not installed\n", s_validationLayerName);
+        }
+    }
 
 
     VkResult e = qvkCreateInstance(&instanceCreateInfo, NULL, &vk.instance);
@@ -326,10 +360,14 @@ static void vk_loadGlobalFunctions(void)
 	INIT_INSTANCE_FUNCTION(vkGetPhysicalDeviceSurfaceSupportKHR)
    
 
-#ifndef NDEBUG
-    INIT_INSTANCE_FUNCTION(vkCreateDebugReportCallbackEXT)
-	INIT_INSTANCE_FUNCTION(vkDestroyDebugReportCallbackEXT)	//
-#endif
+    if (s_validationActive)
+    {
+        // optional: without the extension the layer still validates, but its messages are not captured in the console
+        qvkCreateDebugReportCallbackEXT = (PFN_vkCreateDebugReportCallbackEXT) qvkGetInstanceProcAddr(vk.instance, "vkCreateDebugReportCallbackEXT");
+        qvkDestroyDebugReportCallbackEXT = (PFN_vkDestroyDebugReportCallbackEXT) qvkGetInstanceProcAddr(vk.instance, "vkDestroyDebugReportCallbackEXT");
+        if (qvkCreateDebugReportCallbackEXT == NULL || qvkDestroyDebugReportCallbackEXT == NULL)
+            s_validationActive = qfalse;
+    }
 
     #undef INIT_INSTANCE_FUNCTION
 
@@ -728,10 +766,10 @@ void vk_getProcAddress(void)
 {
     vk_loadGlobalFunctions();
 
-#ifndef NDEBUG
-	// Create debug callback.
-    vk_createDebugCallback(vk_DebugCallback);
-#endif
+    if (s_validationActive)
+    {
+        vk_createDebugCallback(vk_DebugCallback);
+    }
 
     // The window surface needs to be created right after the instance creation,
     // because it can actually influence the presentation mode selection.
@@ -766,11 +804,13 @@ void vk_clearProcAddress(void)
     // make sure that the surface is destroyed before the instance
     qvkDestroySurfaceKHR(vk.instance, vk.surface, NULL);
 
-#ifndef NDEBUG
-    ri.Printf( PRINT_ALL, " Destroy callback function: vk.h_debugCB. \n" );
+    if (s_validationActive)
+    {
+        ri.Printf( PRINT_ALL, " Destroy callback function: vk.h_debugCB. \n" );
 
-	qvkDestroyDebugReportCallbackEXT(vk.instance, vk.h_debugCB, NULL);
-#endif
+        qvkDestroyDebugReportCallbackEXT(vk.instance, vk.h_debugCB, NULL);
+        s_validationActive = qfalse;
+    }
 
     ri.Printf( PRINT_ALL, " Destroy instance: vk.instance. \n" );
 	qvkDestroyInstance(vk.instance, NULL);
@@ -797,10 +837,8 @@ void vk_clearProcAddress(void)
 	qvkGetPhysicalDeviceSurfaceFormatsKHR		= NULL;
 	qvkGetPhysicalDeviceSurfacePresentModesKHR	= NULL;
 	qvkGetPhysicalDeviceSurfaceSupportKHR		= NULL;
-#ifndef NDEBUG
 	qvkCreateDebugReportCallbackEXT				= NULL;
 	qvkDestroyDebugReportCallbackEXT			= NULL;
-#endif
 
 	qvkAllocateCommandBuffers					= NULL;
 	qvkAllocateDescriptorSets					= NULL;
