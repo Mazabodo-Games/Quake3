@@ -6,16 +6,31 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "engine", "engine", "{A25D632C-8EC0-F2D0-3746-2B872388BE53}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ioquake3", "ioquake3.vcxproj", "{271947D3-13E6-A1DE-3CFF-8F86282BD76C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A86E4336-CD35-4E64-971E-39F242C35474} = {A86E4336-CD35-4E64-971E-39F242C35474}
+	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ioq3ded", "ioq3ded.vcxproj", "{6EA569A1-DA84-E83C-E39C-73134FFB4E9E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A86E4336-CD35-4E64-971E-39F242C35474} = {A86E4336-CD35-4E64-971E-39F242C35474}
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DLLs", "DLLs", "{41442ED0-2D12-22D6-16A6-92FC0213FE3A}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Client", "baseq3_cgame_dll.vcxproj", "{BB8D662E-A786-8580-D0B8-6A05BC10658C}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A86E4336-CD35-4E64-971E-39F242C35474} = {A86E4336-CD35-4E64-971E-39F242C35474}
+	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Game", "baseq3_qagame_dll.vcxproj", "{AAABC479-16C2-C20F-5F39-4E31CB8E9397}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A86E4336-CD35-4E64-971E-39F242C35474} = {A86E4336-CD35-4E64-971E-39F242C35474}
+	EndProjectSection
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UI", "baseq3_ui_dll.vcxproj", "{9C4CD901-080D-5538-D147-9EB53DC79914}"
+	ProjectSection(ProjectDependencies) = postProject
+		{A86E4336-CD35-4E64-971E-39F242C35474} = {A86E4336-CD35-4E64-971E-39F242C35474}
+	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Libs", "Libs", "{4317F77E-AF81-ABF5-F8BF-5C9B6469894A}"
 EndProject

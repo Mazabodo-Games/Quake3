@@ -138,7 +138,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <AdditionalDependencies>winmm.lib;bLib.$(PlatformTarget).$(Configuration).lib;Jolt.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ImportLibrary>bin_x64\baseq3\qagamex86_64.lib</ImportLibrary>
-      <AdditionalLibraryDirectories>..\..\libs\bLib\;D:\hyper-q3\libs\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\libs\bLib\;..\..\libs\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
