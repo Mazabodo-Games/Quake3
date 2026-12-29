@@ -101,9 +101,20 @@ gets darker, as it does in OpenGL).
 
 When the swapchain is out of date (minimise/restore, focus change in
 fullscreen, monitor change) only the swapchain, its image views and the
-framebuffers are rebuilt. If the surface changed size a `vid_restart` is
-queued for the next frame. While the window is minimised frames are recorded
+framebuffers are rebuilt. While the window is minimised, or while its size
+does not match the size the renderer was started with, frames are recorded
 and dropped.
+
+A resized window (`r_allowResize 1`) is handled by the client: it stores the
+new size in `r_customwidth`/`r_customheight` and runs `vid_restart` one
+second after the last resize event, exactly as with OpenGL. The renderer
+queues a `vid_restart` of its own only when the surface size still differs
+1.5 seconds after it last changed, which covers size changes the client does
+not see.
+
+An error that interrupts a frame (`ERR_DROP` from the back end) leaves the
+frame open; the next renderer shutdown ends and presents it and discards the
+commands that were still queued, so the following map load starts clean.
 
 The imported code reacted by executing `vid_restart` in the middle of the
 frame. During map loading that ends in
@@ -128,7 +139,8 @@ renderer are unloaded while they are still on the call stack.
   indexes (about 52 MB of host visible memory). When a frame needs more, the
   rest of that frame is not drawn and a warning is printed once.
 - Not tested: `.roq` cinematics (none in the game data), portals and mirrors,
-  fog volumes, dynamic lights, resizing the window, minimising in fullscreen.
+  fog volumes, dynamic lights, minimising in fullscreen. Resizing was tested
+  once, by resizing the window from another process.
 - Shader scripts in `base/scripts` use no keyword unknown to this parser.
 - Windows x64 only has been built and run.
 

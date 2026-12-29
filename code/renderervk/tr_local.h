@@ -1011,6 +1011,7 @@ void RB_ExecuteRenderCommands( const void *data );
 
 
 void R_IssueRenderCommands( qboolean runPerformanceCounters );
+void R_DiscardRenderCommands( void );
 void FixRenderCommandList( int newShader );
 void R_AddDrawSurfCmd( drawSurf_t *drawSurfs, int numDrawSurfs );
 

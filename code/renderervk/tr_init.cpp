@@ -27,6 +27,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 #include "tr_cvar.h"
 
 #include "vk_init.h"
+#include "vk_frame.h"
 
 #include "vk_screenshot.h"
 #include "vk_shade_geometry.h"
@@ -163,6 +164,14 @@ void RE_Shutdown( qboolean destroyWindow )
     ri.Cmd_RemoveCommand("pipelineList");
     ri.Cmd_RemoveCommand("gpuMem");
     ri.Cmd_RemoveCommand("printOR");
+
+	// only does something after an error interrupted a frame
+	R_DiscardRenderCommands();
+	if ( isVKinitialied() && !destroyWindow )
+	{
+		// with destroyWindow the device goes away (possibly because it failed): nothing to hand back
+		vk_abort_frame();
+	}
 
 	R_DoneFreeType();
 

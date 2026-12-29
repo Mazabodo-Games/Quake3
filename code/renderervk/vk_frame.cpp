@@ -88,6 +88,9 @@ VkFence fence_renderFinished;
 static qboolean s_frameSkipped = qfalse;
 // the fence is only signalled by a submit, so it is only waited for after one
 static qboolean s_frameSubmitted = qfalse;
+// set between vk_begin_frame and vk_end_frame: the command buffer is recording inside the
+// render pass and a swapchain image is held
+static qboolean s_frameOpen = qfalse;
 
 
 void vk_create_sync_primitives(void)
@@ -448,6 +451,7 @@ void vk_destroyFrameBuffers(void)
 
     s_frameSkipped = qfalse;
     s_frameSubmitted = qfalse;
+    s_frameOpen = qfalse;
 }
 
 
@@ -601,11 +605,31 @@ void vk_begin_frame(void)
 
 	qvkCmdBeginRenderPass(vk.command_buffer, &renderPass_beginInfo, VK_SUBPASS_CONTENTS_INLINE);
 
+    s_frameOpen = qtrue;
+
+}
+
+
+/*
+An ERR_DROP raised by the back end (or by the game while its frame is being drawn) unwinds
+past vk_end_frame. The command buffer is then still recording and the acquired swapchain
+image and its semaphore are never handed back, so the next vk_begin_frame would begin the
+same command buffer and acquire with a semaphore that is still signalled. The unfinished
+frame is completed and presented as it is instead; it is replaced by the next frame.
+*/
+void vk_abort_frame(void)
+{
+    if (s_frameOpen)
+    {
+        vk_end_frame();
+    }
 }
 
 
 void vk_end_frame(void)
 {
+    s_frameOpen = qfalse;
+
 	qvkCmdEndRenderPass(vk.command_buffer);
 	
     VK_CHECK(qvkEndCommandBuffer(vk.command_buffer));

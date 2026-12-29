@@ -44,12 +44,12 @@ make sure there is enough command space, waiting on the
 render thread if needed.
 ============
 */
-void* R_GetCommandBuffer( int bytes )
+static void* R_GetCommandBufferReserved( int bytes, int reservedBytes )
 {
 	renderCommandList_t	*cmdList = &BE_Commands;
 
 	// always leave room for the end of list command
-	if ( cmdList->used + bytes + 4 > MAX_RENDER_COMMANDS )
+	if ( cmdList->used + bytes + 4 + reservedBytes > MAX_RENDER_COMMANDS )
     {
 		if ( bytes > MAX_RENDER_COMMANDS - 4 ) {
 			ri.Error( ERR_FATAL, "R_GetCommandBuffer: bad size %i", bytes );
@@ -61,6 +61,30 @@ void* R_GetCommandBuffer( int bytes )
 	cmdList->used += bytes;
 
 	return cmdList->cmds + cmdList->used - bytes;
+}
+
+
+// Every command but the end of frame one leaves room for it, as in the OpenGL renderer.
+// Without the reserve a full list dropped the swap command too: the frame was never
+// issued, the list never emptied and nothing was drawn from then on.
+void* R_GetCommandBuffer( int bytes )
+{
+	return R_GetCommandBufferReserved( bytes, sizeof( swapBuffersCommand_t ) );
+}
+
+
+/*
+============
+R_DiscardRenderCommands
+
+An error raised between RE_BeginFrame and RE_EndFrame leaves the commands of the
+unfinished frame in the list. They point to shaders and surfaces that are freed by the
+shutdown that follows, so they must not be executed with the next frame.
+============
+*/
+void R_DiscardRenderCommands( void )
+{
+	BE_Commands.used = 0;
 }
 
 
@@ -183,7 +207,7 @@ void RE_EndFrame( int *frontEndMsec, int *backEndMsec )
 	if ( !tr.registered ) {
 		return;
 	}
-	swapBuffersCommand_t* cmd = (swapBuffersCommand_t*) R_GetCommandBuffer(sizeof(swapBuffersCommand_t));
+	swapBuffersCommand_t* cmd = (swapBuffersCommand_t*) R_GetCommandBufferReserved(sizeof(swapBuffersCommand_t), 0);
 	if ( !cmd ) {
 		return;
 	}

@@ -7,6 +7,13 @@
 
 // set once a vid_restart was queued for a resized surface, cleared with every new swapchain
 static qboolean s_restartQueued = qfalse;
+// The client restarts the renderer by itself one second after the last window resize event.
+// The restart queued here is only for a size change the client does not handle, so it waits
+// a little longer than that and starts counting again whenever the surface size changes;
+// otherwise the window would be rebuilt twice, the first time while it is still being dragged.
+#define SURFACE_RESIZE_RESTART_MSEC 1500
+static VkExtent2D s_resizedExtent = { 0, 0 };
+static int s_resizedTime = 0;
 
 
 /*
@@ -72,7 +79,15 @@ qboolean vk_recreateSwapChain(void)
 
     if ( (extent.width != 0xffffffff) && (extent.width != (uint32_t)width || extent.height != (uint32_t)height) )
     {
-        if (!s_restartQueued)
+        const int now = ri.Milliseconds();
+
+        if (extent.width != s_resizedExtent.width || extent.height != s_resizedExtent.height)
+        {
+            s_resizedExtent = extent;
+            s_resizedTime = now;
+        }
+
+        if (!s_restartQueued && (now - s_resizedTime) >= SURFACE_RESIZE_RESTART_MSEC)
         {
             s_restartQueued = qtrue;
             ri.Printf( PRINT_ALL, " Surface is now %ux%u, rendering at %dx%d: restarting the renderer \n",
@@ -96,6 +111,7 @@ qboolean vk_recreateSwapChain(void)
 void vk_createSwapChain(VkDevice device, VkSurfaceKHR surface, VkSurfaceFormatKHR surface_format)
 {
     s_restartQueued = qfalse;
+    s_resizedExtent.width = s_resizedExtent.height = 0;
 
     // The presentation is arguably the most impottant setting for the swap chain
     // because it represents the actual conditions for showing images to the screen
