@@ -11,28 +11,20 @@ as `renderergl2`, and the cvar defaults of `renderergl2`.
 
 ## Building
 
-`misc/msvc2022/renderer_vulkan.vcxproj` builds the DLL on its own
-(`renderer_vulkan.sln` in the same folder only wraps it).
+Build `build/vs2019/Cirkuz33.sln`. It contains the Renderer_Vulkan project
+(`misc/msvc2022/renderer_vulkan.vcxproj`), x64 only.
+
+The project can also be built on its own:
 
     MSBuild misc\msvc2022\renderer_vulkan.sln /p:Configuration=Release /p:Platform=x64
 
-Output: `build\renderer_vulkan\bin\x64.<Configuration>\renderer_vulkan_x86_64.dll`
-(`build/` is git-ignored; pass `/p:VkBuildRoot=<dir>\` to build elsewhere).
+Output: `bin\x64.<Configuration>\renderer_vulkan_x86_64.dll`, next to the
+engine (pass `/p:VkBuildRoot=<dir>\` to build elsewhere).
 
 Requirements: Visual Studio 2022 (toolset v143), Windows 10 SDK. No Vulkan SDK
 is needed: the Vulkan headers are in `code/renderervk/vulkan`, the SPIR-V
 shaders are compiled into `code/renderervk/shaders/Compiled/*.cpp`, and
 `vulkan-1.dll` is loaded at run time.
-
-### Adding the project to the game solution
-
-1. Solution > Add > Existing Project > `misc/msvc2022/renderer_vulkan.vcxproj`.
-2. Make the engine project depend on it (Project Dependencies) so it is built
-   with the game. Nothing links against it.
-3. Either copy the DLL next to the executable in a post-build step, or set
-   `VkBuildRoot` / `OutDir` so it lands there. The engine looks for
-   `renderer_vulkan_x86_64.dll` in the executable's folder, exactly as it does
-   for `renderer_opengl2_x86_64.dll`.
 
 Defines used by the project (already in the `.vcxproj`):
 `_WIN32;WIN32;__WIN64__;_WINDOWS;_CRT_SECURE_NO_DEPRECATE;_CRT_SECURE_NO_WARNINGS;STANDALONE;USE_ICON;USE_INTERNAL_JPEG;USE_RENDERER_DLOPEN`

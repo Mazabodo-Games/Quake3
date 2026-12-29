@@ -37,6 +37,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Renderer_OpenGL2", "rendere
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "bLib", "burekLib.vcxproj", "{A86E4336-CD35-4E64-971E-39F242C35474}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Renderer_Vulkan", "..\..\misc\msvc2022\renderer_vulkan.vcxproj", "{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Win32 = Debug|Win32
@@ -149,6 +151,12 @@ Global
 		{A86E4336-CD35-4E64-971E-39F242C35474}.Release|Win32.Build.0 = Release|Win32
 		{A86E4336-CD35-4E64-971E-39F242C35474}.Release|x64.ActiveCfg = Release|x64
 		{A86E4336-CD35-4E64-971E-39F242C35474}.Release|x64.Build.0 = Release|x64
+		{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}.Debug|Win32.ActiveCfg = Debug|x64
+		{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}.Debug|x64.ActiveCfg = Debug|x64
+		{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}.Debug|x64.Build.0 = Debug|x64
+		{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}.Release|Win32.ActiveCfg = Release|x64
+		{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}.Release|x64.ActiveCfg = Release|x64
+		{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -167,6 +175,7 @@ Global
 		{16CFA17C-0206-A30D-ABF2-881097081F0F} = {4317F77E-AF81-ABF5-F8BF-5C9B6469894A}
 		{1225D153-FE1D-F0A5-2750-D52A13A8CFB1} = {03F2312D-EFBF-2533-D853-9659C4C00198}
 		{A86E4336-CD35-4E64-971E-39F242C35474} = {4317F77E-AF81-ABF5-F8BF-5C9B6469894A}
+		{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21} = {03F2312D-EFBF-2533-D853-9659C4C00198}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {9CFB21E1-1A3C-4170-B4FF-E48082F28B9D}
