@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="q3_ui">
+      <UniqueIdentifier>{066C1910-7280-41C1-3B02-E520A7D53DF2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon">
+      <UniqueIdentifier>{7F6839ED-EB47-B888-F45F-435F60BE1EEA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ui">
+      <UniqueIdentifier>{C3795900-AF05-880B-18B4-880B045F880B}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{9F35977C-8B6C-980D-3459-7E10206F140F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Asset">
+      <UniqueIdentifier>{7b20318e-f87d-4ed0-b161-b5541250d90d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Asset\Model">
+      <UniqueIdentifier>{ca8e323f-7692-40f4-ba9b-170dba8d8286}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Util">
+      <UniqueIdentifier>{0f47a50c-982b-4065-a526-6fe752eab532}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\code\qcommon\q_shared.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\q3_ui\ui_local.hpp">
+      <Filter>q3_ui</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Assets\Models\ModelConfigData.hpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Assets\Models\ModelAnimation.hpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Util\Utilities.hpp">
+      <Filter>qcommon\Util</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\nuklear.h">
+      <Filter>ui</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\code\shared\bg_misc.cpp">
+      <Filter>Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_math.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_shared.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_addbots.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_atoms.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_cdkey.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_cinematics.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_confirm.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_connect.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_controls2.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_credits.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_demo2.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_display.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_gameinfo.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_ingame.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_main.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_menu.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_mfield.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_mods.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_network.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_options.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_playermodel.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_players.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_playersettings.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_preferences.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_qmenu.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_removebots.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_serverinfo.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_servers2.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_setup.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_sound.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_sparena.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_specifyserver.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_splevel.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_sppostgame.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_spreset.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_spskill.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_startserver.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_team.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_teamorders.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_video.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\ui\ui_syscalls.cpp">
+      <Filter>ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Assets\Models\ModelAnimation.cpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Assets\Models\ModelConfigData.cpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Util\Utilities_UI.cpp">
+      <Filter>qcommon\Util</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_help.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\q3_ui\ui_campaign.cpp">
+      <Filter>q3_ui</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\nuke.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
