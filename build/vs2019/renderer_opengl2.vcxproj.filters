@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="dynamic">
+      <UniqueIdentifier>{AA22BD37-1602-3CD3-1F1A-C7A98B78A234}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="jpeg-8c">
+      <UniqueIdentifier>{B378FBEF-1F58-7A8B-2870-056294CEE0EC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon">
+      <UniqueIdentifier>{7F6839ED-EB47-B888-F45F-435F60BE1EEA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderercommon">
+      <UniqueIdentifier>{85E949C4-71B7-3DCA-5A4B-AEF046B8192F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderergl2">
+      <UniqueIdentifier>{617917AE-CD2E-90A3-5623-8A7AC2D786A7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="renderergl2\glsl">
+      <UniqueIdentifier>{62537C3A-4E4C-9B8C-777E-801163D67A98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="sdl">
+      <UniqueIdentifier>{68A9880B-D4B2-887C-5D2E-9F7CC936947C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Asset">
+      <UniqueIdentifier>{218a79bb-00b5-47c7-a076-6949f116b068}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Asset\Model">
+      <UniqueIdentifier>{77e523ad-2a5a-4645-8a7e-30743d249455}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Util">
+      <UniqueIdentifier>{54a43b67-9347-4d5b-85a1-fa67110843c2}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\code\jpeg-8c\jconfig.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jdct.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jerror.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jinclude.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jmemsys.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jmorecfg.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jpegint.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jpeglib.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\jpeg-8c\jversion.h">
+      <Filter>jpeg-8c</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderercommon\iqm.h">
+      <Filter>renderercommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderercommon\qgl.h">
+      <Filter>renderercommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderercommon\tr_common.h">
+      <Filter>renderercommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderercommon\tr_public.h">
+      <Filter>renderercommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderercommon\tr_types.h">
+      <Filter>renderercommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderergl2\tr_dsa.h">
+      <Filter>renderergl2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderergl2\tr_extramath.h">
+      <Filter>renderergl2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderergl2\tr_extratypes.h">
+      <Filter>renderergl2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderergl2\tr_fbo.h">
+      <Filter>renderergl2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderergl2\tr_local.h">
+      <Filter>renderergl2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\renderergl2\tr_postprocess.h">
+      <Filter>renderergl2</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\puff.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\q_shared.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\qcommon.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\qfiles.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\surfaceflags.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Assets\Models\ModelConfigData.hpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Assets\Models\ModelAnimation.hpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Util\Utilities.hpp">
+      <Filter>qcommon\Util</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\code\jpeg-8c\jaricom.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcapimin.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcapistd.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcarith.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jccoefct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jccolor.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcdctmgr.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jchuff.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcinit.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmainct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmarker.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmaster.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcomapi.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcparam.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcprepct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcsample.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jctrans.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdapimin.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdapistd.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdarith.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdatadst.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdatasrc.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdcoefct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdcolor.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jddctmgr.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdhuff.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdinput.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmainct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmarker.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmaster.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmerge.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdpostct.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdsample.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdtrans.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jerror.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctflt.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctfst.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctint.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctflt.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctfst.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctint.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jmemmgr.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jmemnobs.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jquant1.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jquant2.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jutils.c">
+      <Filter>jpeg-8c</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\bokeh_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\bokeh_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\calclevels4x_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\calclevels4x_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\depthblur_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\depthblur_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\dlight_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\dlight_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\down4x_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\down4x_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\fogpass_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\fogpass_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\generic_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\generic_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\lightall_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\lightall_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\pshadow_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\pshadow_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\shadowfill_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\shadowfill_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\shadowmask_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\shadowmask_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\ssao_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\ssao_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\texturecolor_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\texturecolor_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\tonemap_fp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="dynamic\renderergl2\tonemap_vp.c">
+      <Filter>dynamic</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\puff.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_math.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_shared.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_font.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_bmp.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_jpg.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_pcx.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_png.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_image_tga.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderercommon\tr_noise.cpp">
+      <Filter>renderercommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_animation.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_backend.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_bsp.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_cmds.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_curve.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_dsa.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_extensions.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_extramath.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_fbo.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_flares.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_image.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_image_dds.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_init.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_light.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_main.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_marks.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_mesh.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_model.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_model_iqm.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_postprocess.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_scene.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_shade.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_shade_calc.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_shader.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_shadows.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_sky.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_subs.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_surface.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_vbo.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_world.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\sdl\sdl_gamma.cpp">
+      <Filter>sdl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\sdl\sdl_glimp.cpp">
+      <Filter>sdl</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\renderergl2\tr_glsl.cpp">
+      <Filter>renderergl2</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Assets\Models\ModelAnimation.cpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Assets\Models\ModelConfigData.cpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Util\Util_RendererGL2.cpp">
+      <Filter>qcommon\Util</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\bokeh_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\bokeh_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\calclevels4x_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\calclevels4x_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\depthblur_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\depthblur_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\dlight_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\dlight_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\down4x_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\down4x_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\fogpass_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\fogpass_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\generic_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\generic_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\lightall_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\lightall_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\pshadow_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\pshadow_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\shadowfill_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\shadowfill_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\shadowmask_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\shadowmask_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\ssao_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\ssao_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\texturecolor_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\texturecolor_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\tonemap_fp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\..\code\renderergl2\glsl\tonemap_vp.glsl">
+      <Filter>renderergl2\glsl</Filter>
+    </CustomBuild>
+  </ItemGroup>
+</Project>

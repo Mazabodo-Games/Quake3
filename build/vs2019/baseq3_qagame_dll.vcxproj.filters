@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="qcommon">
+      <UniqueIdentifier>{7F6839ED-EB47-B888-F45F-435F60BE1EEA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources">
+      <UniqueIdentifier>{9F35977C-8B6C-980D-3459-7E10206F140F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities">
+      <UniqueIdentifier>{1b52035a-d5c0-4186-9201-acb0adb10f73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Game">
+      <UniqueIdentifier>{ec6445c0-d72e-419b-aa91-5318d39905b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared">
+      <UniqueIdentifier>{71fe53f1-9986-40fe-a875-9f943178e614}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Components">
+      <UniqueIdentifier>{dc86e3d6-6da8-4424-8532-487393db7dba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Info">
+      <UniqueIdentifier>{a4cb22aa-c13c-4fe3-9260-a3ffdb60ccfc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared\Weapons">
+      <UniqueIdentifier>{951ef776-e95c-41a9-9c7c-e5ad43ee18dd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Weapons">
+      <UniqueIdentifier>{7a8ee1af-1b7d-4ce0-b4b3-19105a1c2d06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Func">
+      <UniqueIdentifier>{4d3d4e21-b6bf-4ab1-ba93-22540908e158}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Trigger">
+      <UniqueIdentifier>{f4180bde-18c7-4c7e-bec8-661adb3e0b9a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Base">
+      <UniqueIdentifier>{2641f497-59e0-42d9-be3f-f614561542d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Env">
+      <UniqueIdentifier>{9b81ee66-2d58-4f05-b30e-aafca67c9b5c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Util">
+      <UniqueIdentifier>{90fb4e2d-2911-4bb4-ba38-118d4546e6fa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Asset">
+      <UniqueIdentifier>{6b2ec9be-983e-4924-9023-a0c1af9d9bc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="qcommon\Asset\Model">
+      <UniqueIdentifier>{a4a94c46-3337-4089-85c8-22bcd2c4e28d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Audio">
+      <UniqueIdentifier>{ee07761f-a0cd-4659-b632-415f83ba2c24}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Logic">
+      <UniqueIdentifier>{8047da74-a7ca-407e-8731-d880cba7f3a8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\AI">
+      <UniqueIdentifier>{179c892b-0385-43e5-aa2e-3b31ddbcdd17}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\AI\Neander">
+      <UniqueIdentifier>{8f46c472-2fc1-49fc-888c-b29c7b02e555}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Item">
+      <UniqueIdentifier>{0a5b811a-8921-41ca-8f82-b893168a7e5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Sources\Entities\Prop">
+      <UniqueIdentifier>{4e3b0afe-5c86-47f1-9211-5aac2e5364ee}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\code\shared\bg_local.hpp">
+      <Filter>Shared</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\shared\bg_public.hpp">
+      <Filter>Shared</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\g_local.hpp">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\g_public.hpp">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\IEntity.hpp">
+      <Filter>Sources\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\BaseEntity.hpp">
+      <Filter>Sources\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\q_shared.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\surfaceflags.hpp">
+      <Filter>qcommon</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\IGame.h">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\IGameImports.h">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\GameExportImport.h">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\GameLocal.h">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Components\IComponent.hpp">
+      <Filter>Sources\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\GameWorld.hpp">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\KeyValueElement.hpp">
+      <Filter>Sources\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Components\SharedComponent.hpp">
+      <Filter>Sources\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Worldspawn.hpp">
+      <Filter>Sources\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\BasePlayer.hpp">
+      <Filter>Sources\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Info\InfoPlayerStart.hpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\EntityClassInfo.hpp">
+      <Filter>Sources\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\TestModel.hpp">
+      <Filter>Sources\Entities</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Weapons\BaseWeapon.hpp">
+      <Filter>Sources\Entities\Weapons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\shared\Weapons\WeaponIDs.hpp">
+      <Filter>Shared\Weapons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncToggle.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Trigger\TriggerOnce.hpp">
+      <Filter>Sources\Entities\Trigger</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncButton.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncBobbing.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Base\BaseMover.hpp">
+      <Filter>Sources\Entities\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Base\BaseTrigger.hpp">
+      <Filter>Sources\Entities\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Trigger\TriggerMultiple.hpp">
+      <Filter>Sources\Entities\Trigger</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Info\InfoPlayerDeathmatch.hpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Info\InfoNull.hpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Info\InfoNotNull.hpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncDoor.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Env\EnvExplosion.hpp">
+      <Filter>Sources\Entities\Env</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Env\EnvSprite.hpp">
+      <Filter>Sources\Entities\Env</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncRotating.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncDoorRotating.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncBreakable.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Weapons\Weapon_Fists.hpp">
+      <Filter>Sources\Entities\Weapons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncDynamic.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Assets\Models\ModelConfigData.hpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Assets\Models\ModelAnimation.hpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\qcommon\Util\Utilities.hpp">
+      <Filter>qcommon\Util</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Audio\AudioMusicSet.hpp">
+      <Filter>Sources\Entities\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Logic\LogicTimer.hpp">
+      <Filter>Sources\Entities\Logic</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Weapons\Weapon_Pistol.hpp">
+      <Filter>Sources\Entities\Weapons</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\AI\Neander\Mercenary.hpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\AI\AI_Common.hpp">
+      <Filter>Sources\Entities\AI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\AI\Neander\Node.hpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\AI\Neander\NavNode.hpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\AI\Neander\ScriptedSequence.hpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\AI\AI_Jobs.hpp">
+      <Filter>Sources\Entities\AI</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Base\BaseAttachment.hpp">
+      <Filter>Sources\Entities\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Func\FuncAttach.hpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Audio\AudioAmbient.hpp">
+      <Filter>Sources\Entities\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Env\EnvMirror.hpp">
+      <Filter>Sources\Entities\Env</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Game\GameMusic.hpp">
+      <Filter>Sources\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Item\ItemMedkit.hpp">
+      <Filter>Sources\Entities\Item</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Audio\Audio2D.hpp">
+      <Filter>Sources\Entities\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\code\game\Entities\Prop\PropExplosiveBarrel.hpp">
+      <Filter>Sources\Entities\Prop</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\code\shared\bg_misc.cpp">
+      <Filter>Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\shared\bg_pmove.cpp">
+      <Filter>Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\shared\bg_slidemove.cpp">
+      <Filter>Shared</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\g_cmds.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\g_main.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\g_svcmds.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\g_syscalls.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\g_utils.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\BaseEntity.cpp">
+      <Filter>Sources\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_math.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\q_shared.cpp">
+      <Filter>qcommon</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\GameLocal.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\GameWorld.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\KeyValueElement.cpp">
+      <Filter>Sources\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Components\SharedComponent.cpp">
+      <Filter>Sources\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Worldspawn.cpp">
+      <Filter>Sources\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\BasePlayer.cpp">
+      <Filter>Sources\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Info\InfoPlayerStart.cpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\BasePlayerCommands.cpp">
+      <Filter>Sources\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\EntityClassInfo.cpp">
+      <Filter>Sources\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\TestModel.cpp">
+      <Filter>Sources\Entities</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Weapons\BaseWeapon.cpp">
+      <Filter>Sources\Entities\Weapons</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncToggle.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Trigger\TriggerOnce.cpp">
+      <Filter>Sources\Entities\Trigger</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncButton.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncBobbing.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Base\BaseMover.cpp">
+      <Filter>Sources\Entities\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Base\BaseTrigger.cpp">
+      <Filter>Sources\Entities\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Trigger\TriggerMultiple.cpp">
+      <Filter>Sources\Entities\Trigger</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Info\InfoPlayerDeathmatch.cpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Info\InfoNull.cpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Info\InfoNotNull.cpp">
+      <Filter>Sources\Entities\Info</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncDoor.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Env\EnvExplosion.cpp">
+      <Filter>Sources\Entities\Env</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Env\EnvSprite.cpp">
+      <Filter>Sources\Entities\Env</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncRotating.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncDoorRotating.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncBreakable.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Weapons\Weapon_Fists.cpp">
+      <Filter>Sources\Entities\Weapons</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncDynamic.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Assets\Models\ModelAnimation.cpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Assets\Models\ModelConfigData.cpp">
+      <Filter>qcommon\Asset\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\qcommon\Util\Utilities_Game.cpp">
+      <Filter>qcommon\Util</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Audio\AudioMusicSet.cpp">
+      <Filter>Sources\Entities\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Logic\LogicTimer.cpp">
+      <Filter>Sources\Entities\Logic</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Weapons\Weapon_Pistol.cpp">
+      <Filter>Sources\Entities\Weapons</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\AI\Neander\Mercenary.cpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\AI\Neander\Node.cpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\AI\Neander\NavNode.cpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\AI\Neander\ScriptedSequence.cpp">
+      <Filter>Sources\Entities\AI\Neander</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Base\BaseAttachment.cpp">
+      <Filter>Sources\Entities\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Func\FuncAttach.cpp">
+      <Filter>Sources\Entities\Func</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Audio\AudioAmbient.cpp">
+      <Filter>Sources\Entities\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Env\EnvMirror.cpp">
+      <Filter>Sources\Entities\Env</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Game\GameMusic.cpp">
+      <Filter>Sources\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Item\ItemMedkit.cpp">
+      <Filter>Sources\Entities\Item</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Audio\Audio2D.cpp">
+      <Filter>Sources\Entities\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Prop\PropExplosiveBarrel.cpp">
+      <Filter>Sources\Entities\Prop</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\code\game\Entities\Trigger\TriggerEnd.cpp">
+      <Filter>Sources\Entities\Trigger</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
