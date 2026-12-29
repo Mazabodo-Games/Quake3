@@ -72,10 +72,8 @@ static qboolean S_ValidSoundInterface( soundInterface_t *si )
 	if( !si->MasterGain ) return qfalse;
 #endif
 
-	if ( !si->StartDynamicSong ) return qfalse;
-	if ( !si->UpdateDynamicSong ) return qfalse;
-	if ( !si->PauseDynamicSong ) return qfalse;
-
+	// dynamic music only exists in the OpenAL backend, so it stays optional here;
+	// requiring it rejected the SDL fallback and killed the client
 	return qtrue;
 }
 
