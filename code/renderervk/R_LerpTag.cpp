@@ -1,0 +1,231 @@
+#include "tr_local.h"
+#include "tr_model.h"
+#include "ref_import.h"
+
+static md3Tag_t *R_GetTag( md3Header_t *mod, int frame, const char *tagName ) {
+	md3Tag_t		*tag;
+	int				i;
+
+	if ( frame >= mod->numFrames ) {
+		// it is possible to have a bad frame while changing models, so don't error
+		frame = mod->numFrames - 1;
+	}
+
+	tag = (md3Tag_t *)((byte *)mod + mod->ofsTags) + frame * mod->numTags;
+	for ( i = 0 ; i < mod->numTags ; i++, tag++ ) {
+		if ( !strcmp( tag->name, tagName ) ) {
+			return tag;	// found it
+		}
+	}
+
+	return NULL;
+}
+
+static md3Tag_t *R_GetAnimTag( mdrHeader_t *mod, int framenum, const char *tagName, md3Tag_t * dest) 
+{
+	int				i, j, k;
+	int				frameSize;
+	mdrFrame_t		*frame;
+	mdrTag_t		*tag;
+
+	if ( framenum >= mod->numFrames ) 
+	{
+		// it is possible to have a bad frame while changing models, so don't error
+		framenum = mod->numFrames - 1;
+	}
+
+	tag = (mdrTag_t *)((byte *)mod + mod->ofsTags);
+	for ( i = 0 ; i < mod->numTags ; i++, tag++ )
+	{
+		if ( !strcmp( tag->name, tagName ) )
+		{
+			Q_strncpyz(dest->name, tag->name, sizeof(dest->name));
+
+			// uncompressed model...
+			//
+			frameSize = (intptr_t)( &((mdrFrame_t *)0)->bones[ mod->numBones ] );
+			frame = (mdrFrame_t *)((byte *)mod + mod->ofsFrames + framenum * frameSize );
+
+			for (j = 0; j < 3; j++)
+			{
+				for (k = 0; k < 3; k++)
+					dest->axis[j][k]=frame->bones[tag->boneIndex].matrix[k][j];
+			}
+
+			dest->origin[0]=frame->bones[tag->boneIndex].matrix[0][3];
+			dest->origin[1]=frame->bones[tag->boneIndex].matrix[1][3];
+			dest->origin[2]=frame->bones[tag->boneIndex].matrix[2][3];				
+
+			return dest;
+		}
+	}
+
+	return NULL;
+}
+
+
+
+int RE_LerpTag( orientation_t *tag, qhandle_t handle, int startFrame, int endFrame, 
+					 float frac, const char *tagName )
+{
+
+    // ri.Printf(PRINT_ALL, "R_LerpTag\n");
+
+	md3Tag_t	*start, *end;
+	md3Tag_t	start_space, end_space;
+	model_t* model = R_GetModelByHandle( handle );
+	if ( !model->md3[0] )
+	{
+		if(model->type == MOD_MDR)
+		{
+			start = R_GetAnimTag((mdrHeader_t *) model->modelData, startFrame, tagName, &start_space);
+			end = R_GetAnimTag((mdrHeader_t *) model->modelData, endFrame, tagName, &end_space);
+		}
+		else if( model->type == MOD_IQM ) {
+			return R_IQMLerpTag( tag, (iqmData_t *) model->modelData,
+					startFrame, endFrame,
+					frac, tagName );
+		} else {
+			start = end = NULL;
+		}
+	}
+	else
+	{
+		start = R_GetTag( model->md3[0], startFrame, tagName );
+		end = R_GetTag( model->md3[0], endFrame, tagName );
+	}
+
+	if ( !start || !end ) {
+        memset(tag, 0, sizeof(orientation_t));
+		return qfalse;
+	}
+
+    
+	uint32_t i;
+    for ( i = 0 ; i < 3 ; i++ ) {
+		tag->origin[i] = start->origin[i] + (end->origin[i] - start->origin[i]) * frac;
+		tag->axis[0][i] = start->axis[0][i] + (end->axis[0][i] - start->axis[0][i]) * frac;
+		tag->axis[1][i] = start->axis[1][i] + (end->axis[1][i] - start->axis[1][i]) * frac;
+		tag->axis[2][i] = start->axis[2][i] + (end->axis[2][i] - start->axis[2][i]) * frac;
+	}
+	VectorNormalize( tag->axis[0] );
+	VectorNormalize( tag->axis[1] );
+	VectorNormalize( tag->axis[2] );
+	return qtrue;
+}
+
+
+/*
+====================================================================
+
+Tag index <-> name lookups. These two refexport_t entries were added by
+this tree (see renderercommon/tr_public.h) so game code can enumerate the
+attachment points of a model. The index is the position of the tag in the
+model's tag table (MD3 / MDR) or of the joint in the skeleton (IQM).
+
+====================================================================
+*/
+
+int R_TagIndexForName( qhandle_t handle, const char* tagName )
+{
+	const model_t * const model = R_GetModelByHandle( handle );
+	int i;
+
+	if ( tagName == NULL )
+	{
+		return -1;
+	}
+
+	if ( model->md3[0] )
+	{
+		// tag names are the same in every frame, the first one is enough
+		const md3Header_t * const md3 = model->md3[0];
+		const md3Tag_t * tag = (const md3Tag_t *)((const byte *)md3 + md3->ofsTags);
+
+		for ( i = 0; i < md3->numTags; i++, tag++ )
+		{
+			if ( !strcmp( tag->name, tagName ) )
+			{
+				return i;
+			}
+		}
+	}
+	else if ( model->type == MOD_MDR && model->modelData )
+	{
+		const mdrHeader_t * const mdr = (const mdrHeader_t *) model->modelData;
+		const mdrTag_t * tag = (const mdrTag_t *)((const byte *)mdr + mdr->ofsTags);
+
+		for ( i = 0; i < mdr->numTags; i++, tag++ )
+		{
+			if ( !strcmp( tag->name, tagName ) )
+			{
+				return i;
+			}
+		}
+	}
+	else if ( model->type == MOD_IQM && model->modelData )
+	{
+		const iqmData_t * const iqm = (const iqmData_t *) model->modelData;
+		const char * names = iqm->jointNames;
+
+		for ( i = 0; i < iqm->num_joints; i++ )
+		{
+			if ( !strcmp( names, tagName ) )
+			{
+				return i;
+			}
+			names += strlen( names ) + 1;
+		}
+	}
+
+	return -1;
+}
+
+
+const char* R_TagNameForIndex( qhandle_t handle, int tagId )
+{
+	const model_t * const model = R_GetModelByHandle( handle );
+	int i;
+
+	if ( tagId < 0 )
+	{
+		return NULL;
+	}
+
+	if ( model->md3[0] )
+	{
+		const md3Header_t * const md3 = model->md3[0];
+		const md3Tag_t * const tags = (const md3Tag_t *)((const byte *)md3 + md3->ofsTags);
+
+		if ( tagId < md3->numTags )
+		{
+			return tags[tagId].name;
+		}
+	}
+	else if ( model->type == MOD_MDR && model->modelData )
+	{
+		const mdrHeader_t * const mdr = (const mdrHeader_t *) model->modelData;
+		const mdrTag_t * const tags = (const mdrTag_t *)((const byte *)mdr + mdr->ofsTags);
+
+		if ( tagId < mdr->numTags )
+		{
+			return tags[tagId].name;
+		}
+	}
+	else if ( model->type == MOD_IQM && model->modelData )
+	{
+		const iqmData_t * const iqm = (const iqmData_t *) model->modelData;
+		const char * names = iqm->jointNames;
+
+		if ( tagId < iqm->num_joints )
+		{
+			for ( i = 0; i < tagId; i++ )
+			{
+				names += strlen( names ) + 1;
+			}
+			return names;
+		}
+	}
+
+	return NULL;
+}

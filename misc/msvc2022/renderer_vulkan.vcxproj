@@ -1,0 +1,406 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{6D2E6C1B-8F0A-4A39-9C55-3B1F5A7E9D21}</ProjectGuid>
+    <RootNamespace>renderer_vulkan</RootNamespace>
+    <ProjectName>renderer_vulkan</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <!-- build/ is git-ignored. Override VkBuildRoot on the command line to build elsewhere. -->
+    <VkBuildRoot Condition="'$(VkBuildRoot)'==''">$(MSBuildProjectDirectory)\..\..\build\renderer_vulkan\</VkBuildRoot>
+    <OutDir>$(VkBuildRoot)bin\$(Platform).$(Configuration)\</OutDir>
+    <IntDir>$(VkBuildRoot)obj\$(Platform).$(Configuration)\</IntDir>
+    <!-- The engine loads renderer_<cl_renderer>_x86_64.dll -->
+    <TargetName>renderer_vulkan_x86_64</TargetName>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <AdditionalIncludeDirectories>..\..\code\SDL2\include;..\..\code\jpeg-8c;..\..\code\bLib;..\..\code\renderervk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WIN32;WIN32;__WIN64__;_DEBUG;_WINDOWS;_CRT_SECURE_NO_DEPRECATE;_CRT_SECURE_NO_WARNINGS;STANDALONE;USE_ICON;USE_INTERNAL_JPEG;USE_RENDERER_DLOPEN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(IntDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL2.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreLinkEvent>
+      <!-- The tree ships SDL2.dll without an MSVC import library, so one is made from the export list. -->
+      <Command>lib /nologo /machine:x64 /def:"$(MSBuildProjectDirectory)\SDL2.def" /out:"$(IntDir)SDL2.lib"</Command>
+      <Message>Creating the SDL2 import library</Message>
+    </PreLinkEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AdditionalIncludeDirectories>..\..\code\SDL2\include;..\..\code\jpeg-8c;..\..\code\bLib;..\..\code\renderervk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_WIN32;WIN32;__WIN64__;NDEBUG;_WINDOWS;_CRT_SECURE_NO_DEPRECATE;_CRT_SECURE_NO_WARNINGS;STANDALONE;USE_ICON;USE_INTERNAL_JPEG;USE_RENDERER_DLOPEN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <ConformanceMode>false</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>$(IntDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>SDL2.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PreLinkEvent>
+      <!-- The tree ships SDL2.dll without an MSVC import library, so one is made from the export list. -->
+      <Command>lib /nologo /machine:x64 /def:"$(MSBuildProjectDirectory)\SDL2.def" /out:"$(IntDir)SDL2.lib"</Command>
+      <Message>Creating the SDL2 import library</Message>
+    </PreLinkEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\code\renderervk\glConfig.cpp" />
+    <ClCompile Include="..\..\code\renderervk\matrix_multiplication.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_DebugGraphics.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_FindShader.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_ImageProcess.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_LerpTag.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_ListShader.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_LoadImage.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_LoadMD3.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_LoadMDR.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_ModelBounds.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_Parser.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_PortalPlane.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_PrintMat.cpp" />
+    <ClCompile Include="..\..\code\renderervk\R_StretchRaw.cpp" />
+    <ClCompile Include="..\..\code\renderervk\RB_DrawNormals.cpp" />
+    <ClCompile Include="..\..\code\renderervk\RB_DrawTris.cpp" />
+    <ClCompile Include="..\..\code\renderervk\RB_ShowImages.cpp" />
+    <ClCompile Include="..\..\code\renderervk\RB_SurfaceAnim.cpp" />
+    <ClCompile Include="..\..\code\renderervk\RE_RegisterModel.cpp" />
+    <ClCompile Include="..\..\code\renderervk\ref_import.cpp" />
+    <ClCompile Include="..\..\code\renderervk\render_export.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_animation.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_backend.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_bsp.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_cmds.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_common_bridge.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_Cull.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_curve.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_cvar.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_flares.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_fog.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_globals.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_image.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_init.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_light.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_main.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_marks.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_mesh.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_model.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_model_iqm.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_scene.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_shade.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_shade_calc.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_shader.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_shadows.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_sky.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_surface.cpp" />
+    <ClCompile Include="..\..\code\renderervk\tr_world.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_cmd.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_create_window_SDL.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_depth_attachment.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_frame.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_image.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_image_sampler2.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_init.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_instance.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_pipelines.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_probe.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_screenshot.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_shade_geometry.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_shaders.cpp" />
+    <ClCompile Include="..\..\code\renderervk\vk_swapchain.cpp" />
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\multi_texture_clipping_plane_vert.cpp" />
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\multi_texture_frag.cpp" />
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\multi_texture_vert.cpp" />
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\single_texture_clipping_plane_vert.cpp" />
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\single_texture_frag.cpp" />
+    <ClCompile Include="..\..\code\renderervk\shaders\Compiled\single_texture_vert.cpp" />
+    <ClCompile Include="..\..\code\renderercommon\tr_font.cpp" />
+    <ClCompile Include="..\..\code\renderercommon\tr_image_bmp.cpp" />
+    <ClCompile Include="..\..\code\renderercommon\tr_image_jpg.cpp" />
+    <ClCompile Include="..\..\code\renderercommon\tr_image_pcx.cpp" />
+    <ClCompile Include="..\..\code\renderercommon\tr_image_png.cpp" />
+    <ClCompile Include="..\..\code\renderercommon\tr_image_tga.cpp" />
+    <ClCompile Include="..\..\code\renderercommon\tr_noise.cpp" />
+    <ClCompile Include="..\..\code\qcommon\puff.cpp" />
+    <ClCompile Include="..\..\code\qcommon\q_math.cpp" />
+    <ClCompile Include="..\..\code\qcommon\q_shared.cpp" />
+    <ClCompile Include="..\..\code\jpeg-8c\jaricom.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcapimin.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcapistd.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcarith.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jccoefct.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jccolor.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcdctmgr.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jchuff.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcinit.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmainct.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmarker.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcmaster.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcomapi.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcparam.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcprepct.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jcsample.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jctrans.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdapimin.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdapistd.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdarith.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdatadst.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdatasrc.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdcoefct.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdcolor.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jddctmgr.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdhuff.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdinput.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmainct.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmarker.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmaster.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdmerge.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdpostct.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdsample.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jdtrans.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jerror.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctflt.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctfst.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jfdctint.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctflt.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctfst.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jidctint.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jmemmgr.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jmemnobs.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jquant1.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jquant2.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\code\jpeg-8c\jutils.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\code\renderervk\vulkan\vk_platform.h" />
+    <ClInclude Include="..\..\code\renderervk\vulkan\vulkan.h" />
+    <ClInclude Include="..\..\code\renderervk\vulkan\vulkan_core.h" />
+    <ClInclude Include="..\..\code\renderervk\glConfig.h" />
+    <ClInclude Include="..\..\code\renderervk\image_loader.h" />
+    <ClInclude Include="..\..\code\renderervk\matrix_multiplication.h" />
+    <ClInclude Include="..\..\code\renderervk\R_DebugGraphics.h" />
+    <ClInclude Include="..\..\code\renderervk\R_ImageProcess.h" />
+    <ClInclude Include="..\..\code\renderervk\R_Parser.h" />
+    <ClInclude Include="..\..\code\renderervk\R_PortalPlane.h" />
+    <ClInclude Include="..\..\code\renderervk\R_PrintMat.h" />
+    <ClInclude Include="..\..\code\renderervk\RB_DrawNormals.h" />
+    <ClInclude Include="..\..\code\renderervk\RB_DrawTris.h" />
+    <ClInclude Include="..\..\code\renderervk\RB_ShowImages.h" />
+    <ClInclude Include="..\..\code\renderervk\RB_SurfaceAnim.h" />
+    <ClInclude Include="..\..\code\renderervk\ref_import.h" />
+    <ClInclude Include="..\..\code\renderervk\render_export.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_backend.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_cvar.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_flares.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_fog.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_globals.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_image.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_light.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_local.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_model.h" />
+    <ClInclude Include="..\..\code\renderervk\tr_shader.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_cmd.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_depth_attachment.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_frame.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_image.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_image_sampler.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_init.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_instance.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_pipelines.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_screenshot.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_shade_geometry.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_shaders.h" />
+    <ClInclude Include="..\..\code\renderervk\vk_swapchain.h" />
+    <ClInclude Include="..\..\code\renderervk\VKimpl.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SDL2.def" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
