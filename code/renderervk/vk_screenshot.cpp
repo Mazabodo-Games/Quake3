@@ -539,13 +539,18 @@ void R_ScreenShotJPEG_f(void)
         {
             int	a,b,c,d;
 
-            a = lastNumber / 1000;
-            lastNumber -= a*1000;
-            b = lastNumber / 100;
-            lastNumber -= b*100;
-            c = lastNumber / 10;
-            lastNumber -= c*10;
-            d = lastNumber;
+            // The digits are taken from a copy: the original code reduced lastNumber
+            // itself, so the counter fell back to its last digit and the scan never
+            // ended once shot0000..shot0010 existed.
+            int n = lastNumber;
+
+            a = n / 1000;
+            n -= a*1000;
+            b = n / 100;
+            n -= b*100;
+            c = n / 10;
+            n -= c*10;
+            d = n;
 
             snprintf( checkname, sizeof(checkname), "screenshots/shot%i%i%i%i.jpg"
                     , a, b, c, d );
