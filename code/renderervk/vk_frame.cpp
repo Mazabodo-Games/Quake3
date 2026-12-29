@@ -53,7 +53,9 @@
 //
 
 VkSemaphore sema_imageAvailable;
-VkSemaphore sema_renderFinished;
+// One per swapchain image: the presentation engine may still hold the semaphore of an image
+// that was presented earlier when the next frame is submitted.
+VkSemaphore sema_renderFinished[MAX_SWAPCHAIN_IMAGES];
 VkFence fence_renderFinished;
 
 /*
@@ -80,6 +82,14 @@ VkFence fence_renderFinished;
    to the signaled state.
 */
 
+// A frame is skipped when no swapchain image could be acquired (minimised window, restart
+// pending). Its commands are still recorded, so the back end needs no special case, but the
+// command buffer is not submitted and nothing is presented.
+static qboolean s_frameSkipped = qfalse;
+// the fence is only signalled by a submit, so it is only waited for after one
+static qboolean s_frameSubmitted = qfalse;
+
+
 void vk_create_sync_primitives(void)
 {
     VkSemaphoreCreateInfo desc;
@@ -96,7 +106,10 @@ void vk_create_sync_primitives(void)
     // which contains information about how the semaphore is to be created.
     // When created, the semaphore is in the unsignaled state.
     VK_CHECK(qvkCreateSemaphore(vk.device, &desc, NULL, &sema_imageAvailable));
-    VK_CHECK(qvkCreateSemaphore(vk.device, &desc, NULL, &sema_renderFinished));
+    for (int i = 0; i < MAX_SWAPCHAIN_IMAGES; i++)
+    {
+        VK_CHECK(qvkCreateSemaphore(vk.device, &desc, NULL, &sema_renderFinished[i]));
+    }
 
 
     VkFenceCreateInfo fence_desc;
@@ -125,7 +138,10 @@ void vk_destroy_sync_primitives(void)
     ri.Printf(PRINT_ALL, " Destroy sema_imageAvailable sema_renderFinished fence_renderFinished\n");
 
     qvkDestroySemaphore(vk.device, sema_imageAvailable, NULL);
-	qvkDestroySemaphore(vk.device, sema_renderFinished, NULL);
+    for (int i = 0; i < MAX_SWAPCHAIN_IMAGES; i++)
+    {
+	    qvkDestroySemaphore(vk.device, sema_renderFinished[i], NULL);
+    }
 
     // To destroy a fence, 
 	qvkDestroyFence(vk.device, fence_renderFinished, NULL);
@@ -351,6 +367,12 @@ void vk_createFrameBuffers(uint32_t w, uint32_t h)
     // Framebuffers represent a collection of specific memory
     // attachments that a render pass instance uses.
 
+    vk_createSwapChainFrameBuffers(w, h);
+}
+
+
+void vk_createSwapChainFrameBuffers(uint32_t w, uint32_t h)
+{
     uint32_t i;
     for (i = 0; i < vk.swapchain_image_count; i++)
     {
@@ -403,10 +425,8 @@ void vk_createFrameBuffers(uint32_t w, uint32_t h)
 }
 
 
-void vk_destroyFrameBuffers(void)
+void vk_destroySwapChainFrameBuffers(void)
 {
-    // we should delete the framebuffers before the image views
-    // and the render pass that they are based on.
     ri.Printf(PRINT_ALL, " Destroy vk.framebuffers vk.swapchain_image_views vk.swapchain\n");
 
     uint32_t i;
@@ -417,8 +437,17 @@ void vk_destroyFrameBuffers(void)
     }
 
     qvkDestroySwapchainKHR(vk.device, vk.swapchain, NULL);
+}
+
+
+void vk_destroyFrameBuffers(void)
+{
+    vk_destroySwapChainFrameBuffers();
 
     qvkDestroyRenderPass(vk.device, vk.render_pass, NULL);
+
+    s_frameSkipped = qfalse;
+    s_frameSubmitted = qfalse;
 }
 
 
@@ -442,21 +471,35 @@ void vk_begin_frame(void)
     // VK_SUBOPTIMAL_KHR is a success code, meaning the swapchain can still be
     // used to present but the surface properties no longer match exactly.
     // This commonly happens on Wayland when the window is resized.
+
+    // The previous frame has to be finished first: its submit still waits on
+    // sema_imageAvailable, which is handed to the acquire below.
+    if (s_frameSubmitted)
+    {
+	    VK_CHECK(qvkWaitForFences(vk.device, 1, &fence_renderFinished, VK_FALSE, 1e9));
+        s_frameSubmitted = qfalse;
+    }
+
     {
         VkResult result = qvkAcquireNextImageKHR(vk.device, vk.swapchain, UINT64_MAX,
             sema_imageAvailable, VK_NULL_HANDLE, &vk.idx_swapchain_image);
         if (result == VK_ERROR_OUT_OF_DATE_KHR || result == VK_ERROR_SURFACE_LOST_KHR)
         {
-            qvkDeviceWaitIdle(vk.device);
-            vk_recreateSwapChain();
-            result = qvkAcquireNextImageKHR(vk.device, vk.swapchain, UINT64_MAX,
-                sema_imageAvailable, VK_NULL_HANDLE, &vk.idx_swapchain_image);
+            if (vk_recreateSwapChain())
+            {
+                result = qvkAcquireNextImageKHR(vk.device, vk.swapchain, UINT64_MAX,
+                    sema_imageAvailable, VK_NULL_HANDLE, &vk.idx_swapchain_image);
+            }
         }
         // VK_SUBOPTIMAL_KHR is acceptable - swapchain is still usable
-        if (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR)
+        s_frameSkipped = (result != VK_SUCCESS && result != VK_SUBOPTIMAL_KHR) ? qtrue : qfalse;
+        if (s_frameSkipped)
         {
-            ri.Printf(PRINT_ALL, "Vulkan: error %s returned by qvkAcquireNextImageKHR\n",
+            ri.Printf(PRINT_DEVELOPER, "Vulkan: no swapchain image (%s), frame not presented\n",
                 cvtResToStr(result));
+            // a valid framebuffer is still needed to record the frame
+            if (vk.idx_swapchain_image >= vk.swapchain_image_count)
+                vk.idx_swapchain_image = 0;
         }
     }
 
@@ -473,8 +516,6 @@ void vk_begin_frame(void)
     //  the time vkWaitForFences is called, then vkWaitForFences will block and 
     //  wait up to timeout nanoseconds for the condition to become satisfied.
 
-	VK_CHECK(qvkWaitForFences(vk.device, 1, &fence_renderFinished, VK_FALSE, 1e9));
- 
     //  To set the state of fences to unsignaled from the host
     //  "1" is the number of fences to reset. 
     //  "fence_renderFinished" is the fence handle to reset.
@@ -569,6 +610,11 @@ void vk_end_frame(void)
 	
     VK_CHECK(qvkEndCommandBuffer(vk.command_buffer));
 
+    if (s_frameSkipped)
+    {
+        return;
+    }
+
 
 	VkPipelineStageFlags wait_dst_stage_mask = VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
     
@@ -584,7 +630,7 @@ void vk_end_frame(void)
 	submit_info.signalSemaphoreCount = 1;
     // specify which semaphones to signal once the command buffers
     // have finished execution
-	submit_info.pSignalSemaphores = &sema_renderFinished;
+	submit_info.pSignalSemaphores = &sema_renderFinished[vk.idx_swapchain_image];
 
 
     //  queue is the queue that the command buffers will be submitted to.
@@ -626,12 +672,13 @@ void vk_end_frame(void)
     //  To submit command buffers to a queue 
     
     VK_CHECK(qvkQueueSubmit(vk.queue, 1, &submit_info, fence_renderFinished));
+    s_frameSubmitted = qtrue;
 
     VkPresentInfoKHR present_info;
 	present_info.sType = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
 	present_info.pNext = NULL;
 	present_info.waitSemaphoreCount = 1;
-	present_info.pWaitSemaphores = &sema_renderFinished;
+	present_info.pWaitSemaphores = &sema_renderFinished[vk.idx_swapchain_image];
 
     // specify the swap chains to present images to
 	present_info.swapchainCount = 1;
@@ -660,11 +707,7 @@ void vk_end_frame(void)
     }
     else if( (result == VK_ERROR_OUT_OF_DATE_KHR) || (result == VK_ERROR_SURFACE_LOST_KHR))
     {
-        // we first call vkDeviceWaitIdle because we 
-        // shouldn't touch resources that still be in use
-        qvkDeviceWaitIdle(vk.device);
-        // recreate the objects that depend on the swap chain and the window size
-
+        // recreate the objects that depend on the swap chain; it waits for the device first
         vk_recreateSwapChain();
     }
 }

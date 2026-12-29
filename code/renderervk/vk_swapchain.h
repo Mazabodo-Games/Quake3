@@ -3,7 +3,8 @@
 
 #include "VKimpl.h"
 
-void vk_recreateSwapChain(void);
+// qfalse when there is nothing to present to right now (minimised window, pending restart)
+qboolean vk_recreateSwapChain(void);
 void vk_createSwapChain(VkDevice device, VkSurfaceKHR surface, VkSurfaceFormatKHR surface_format);
 
 

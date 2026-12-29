@@ -4,6 +4,10 @@
 void vk_begin_frame(void);
 void vk_end_frame(void);
 
+// the parts of vk_createFrameBuffers / vk_destroyFrameBuffers that depend on the swapchain
+void vk_createSwapChainFrameBuffers(uint32_t w, uint32_t h);
+void vk_destroySwapChainFrameBuffers(void);
+
 
 void vk_createFrameBuffers(uint32_t w, uint32_t h);
 void vk_destroyFrameBuffers(void);

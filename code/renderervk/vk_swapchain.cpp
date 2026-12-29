@@ -2,6 +2,11 @@
 #include "tr_cvar.h"
 #include "VKimpl.h"
 #include "vk_instance.h"
+#include "vk_frame.h"
+#include "glConfig.h"
+
+// set once a vid_restart was queued for a resized surface, cleared with every new swapchain
+static qboolean s_restartQueued = qfalse;
 
 
 /*
@@ -32,25 +37,65 @@ vkAcquireNextImageKHR.
 // 3) Available presentation modes
 
 
-void vk_recreateSwapChain(void)
+/*
+The swapchain goes out of date when the window is minimised, restored, moved to another
+monitor or switched to or from fullscreen. That can happen in any frame, including the
+frames the client draws while cgame is still loading a map.
+
+The original code answered with "vid_restart" executed immediately, from inside the frame
+that was being drawn. The restart unloads the game modules and this renderer while both
+are still on the call stack: during map loading it ended in "VM_Free(cgame) on running vm",
+later in a crash after the restart. It also forced r_fullscreen to 0.
+
+Now only the swapchain, its image views and the framebuffers are rebuilt, which the rest
+of the renderer does not notice. A full restart is still needed when the surface changed
+size, because the game modules read the resolution once; it is queued for the client's
+command buffer so it runs between frames.
+*/
+qboolean vk_recreateSwapChain(void)
 {
+    int width, height;
+
+    qvkDeviceWaitIdle(vk.device);
+
+    VK_CHECK(qvkGetPhysicalDeviceSurfaceCapabilitiesKHR(vk.physical_device, vk.surface, &vk.surface_caps));
+
+    const VkExtent2D extent = vk.surface_caps.currentExtent;
+
+    if (extent.width == 0 || extent.height == 0)
+    {
+        // minimised: keep the old objects and try again in a later frame
+        return qfalse;
+    }
+
+    R_GetWinResolution(&width, &height);
+
+    if ( (extent.width != 0xffffffff) && (extent.width != (uint32_t)width || extent.height != (uint32_t)height) )
+    {
+        if (!s_restartQueued)
+        {
+            s_restartQueued = qtrue;
+            ri.Printf( PRINT_ALL, " Surface is now %ux%u, rendering at %dx%d: restarting the renderer \n",
+                    extent.width, extent.height, width, height);
+            ri.Cmd_ExecuteText(EXEC_APPEND, "vid_restart\n");
+        }
+        return qfalse;
+    }
 
     ri.Printf( PRINT_ALL, " Recreate swap chain \n");
 
-    if( r_fullscreen->integer )
-    {
-        ri.Cvar_Set( "r_fullscreen", "0" );
-        r_fullscreen->modified = qtrue;
-    }
-    
-    // hasty prevent crash.
-    ri.Cmd_ExecuteText (EXEC_NOW, "vid_restart\n");
+    vk_destroySwapChainFrameBuffers();
+    vk_createSwapChain(vk.device, vk.surface, vk.surface_format);
+    vk_createSwapChainFrameBuffers(width, height);
+
+    return qtrue;
 }
 
 
 // create swap chain
 void vk_createSwapChain(VkDevice device, VkSurfaceKHR surface, VkSurfaceFormatKHR surface_format)
 {
+    s_restartQueued = qfalse;
 
     // The presentation is arguably the most impottant setting for the swap chain
     // because it represents the actual conditions for showing images to the screen
