@@ -317,19 +317,22 @@ void R_SetupEntityLighting( const trRefdef_t *refdef, trRefEntity_t *ent ) {
 		&& tr.world->lightGridData ) {
 		R_SetupEntityLightingGrid( ent );
 	} else {
+		// scenes without a world are not scaled by the overbright pass, so they get full values
+		const float fixedLight = ( refdef->rd.rdflags & RDF_NOWORLDMODEL ) ? 150 : tr.identityLight * 150;
 		ent->ambientLight[0] = ent->ambientLight[1] = 
-			ent->ambientLight[2] = tr.identityLight * 150;
+			ent->ambientLight[2] = fixedLight;
 		ent->directedLight[0] = ent->directedLight[1] = 
-			ent->directedLight[2] = tr.identityLight * 150;
+			ent->directedLight[2] = fixedLight;
 		VectorCopy( tr.sunDirection, ent->lightDir );
 	}
 
 	// bonus items and view weapons have a fixed minimum add
 	if ( 1 /* ent->e.renderfx & RF_MINLIGHT */ ) {
 		// give everything a minimum light add
-		ent->ambientLight[0] += tr.identityLight * 32;
-		ent->ambientLight[1] += tr.identityLight * 32;
-		ent->ambientLight[2] += tr.identityLight * 32;
+		const float minLight = ( refdef->rd.rdflags & RDF_NOWORLDMODEL ) ? 32 : tr.identityLight * 32;
+		ent->ambientLight[0] += minLight;
+		ent->ambientLight[1] += minLight;
+		ent->ambientLight[2] += minLight;
 	}
 
 	//
@@ -353,10 +356,18 @@ void R_SetupEntityLighting( const trRefdef_t *refdef, trRefEntity_t *ent ) {
 		VectorMA( lightDir, d, dir, lightDir );
 	}
 
-	// clamp ambient
-	for ( i = 0 ; i < 3 ; i++ ) {
-		if ( ent->ambientLight[i] > tr.identityLightByte ) {
-			ent->ambientLight[i] = tr.identityLightByte;
+	// clamp ambient the way the OpenGL renderer of this tree does: keep the hue and allow
+	// the full byte range, so models reach the overbright range like the world around them
+	{
+		float max = ent->ambientLight[0];
+		if ( ent->ambientLight[1] > max ) max = ent->ambientLight[1];
+		if ( ent->ambientLight[2] > max ) max = ent->ambientLight[2];
+
+		if ( max > 255.0f ) {
+			max = 255.0f / max;
+			ent->ambientLight[0] *= max;
+			ent->ambientLight[1] *= max;
+			ent->ambientLight[2] *= max;
 		}
 	}
 

@@ -891,6 +891,16 @@ void create_standard_pipelines(void)
         vk_create_pipeline(&def, &g_stdPipelines.surface_debug_pipeline_outline);
     }
     
+    {
+        // Doubles what is in the colour buffer: src * dst + dst * src with a white quad.
+        struct Vk_Pipeline_Def def;
+        memset(&def, 0, sizeof(def));
+
+        def.face_culling = CT_TWO_SIDED;
+        def.state_bits = GLS_DEPTHTEST_DISABLE | GLS_SRCBLEND_DST_COLOR | GLS_DSTBLEND_SRC_COLOR;
+        vk_create_pipeline(&def, &g_stdPipelines.overbright_finish_pipeline);
+    }
+
     ri.Printf(PRINT_ALL, " Create images debug pipeline \n");
     {
         struct Vk_Pipeline_Def def;
@@ -935,6 +945,7 @@ void vk_destroyGlobalStagePipeline(void)
 		}
 	
     qvkDestroyPipeline(vk.device, g_stdPipelines.shadow_finish_pipeline, NULL);
+    qvkDestroyPipeline(vk.device, g_stdPipelines.overbright_finish_pipeline, NULL);
 	
     
     for (i = 0; i < 2; i++)

@@ -27,6 +27,9 @@ typedef struct {
 
     unsigned char	Color2D[4];
     qboolean	projection2D;	// if qtrue, drawstretchpic doesn't need to change modes
+	// tr.identityLight for views that get the overbright pass, 1 for 2D drawing and
+	// for scenes without a world (menu and HUD models), which are not scaled afterwards
+	float		identityLight;
 	qboolean	isHyperspace;
 
 } backEndState_t;

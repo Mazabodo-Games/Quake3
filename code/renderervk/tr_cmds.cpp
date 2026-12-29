@@ -27,6 +27,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
 #include "vk_instance.h"
 #include "vk_frame.h"
+#include "vk_image_sampler.h"
 #include "vk_screenshot.h"
 #include "vk_shade_geometry.h"
 #include "RB_ShowImages.h"
@@ -152,6 +153,13 @@ void RE_BeginFrame( stereoFrame_t stereoFrame )
 		return;
 	}
 
+	if ( r_textureMode->modified ) {
+		// The previous frame was submitted in RE_EndFrame and nothing is queued yet,
+		// so the descriptor sets can be rewritten here.
+		vk_update_texture_mode();
+		r_textureMode->modified = qfalse;
+	}
+
 	// use the other buffers next frame, because another CPU
 	// may still be rendering into the current ones
 	// draw buffer stuff
@@ -219,6 +227,11 @@ static void RB_RenderDrawSurfList( drawSurf_t* drawSurfs, int numDrawSurfs )
 	// we will need to change the projection matrix before drawing
 	// 2D images again
 	backEnd.projection2D = qfalse;
+
+	// a view of the world is rendered dimmed and scaled back up at the end
+	const qboolean overbrightView = ( tr.overbrightBits > 0
+		&& !( backEnd.refdef.rd.rdflags & RDF_NOWORLDMODEL ) ) ? qtrue : qfalse;
+	backEnd.identityLight = overbrightView ? tr.identityLight : 1.0f;
 
 
 	// ensures that depth writes are enabled for the depth clear
@@ -290,8 +303,14 @@ static void RB_RenderDrawSurfList( drawSurf_t* drawSurfs, int numDrawSurfs )
 		// change the tess parameters if needed
 		// a "entityMergable" shader is a shader that can have surfaces from seperate
 		// entities merged into a single batch, like smoke and blood puff sprites
+		//
+		// Merging only works for surfaces generated in world space (sprites, beams).
+		// The materials of this game also put entityMergable on model materials (trees);
+		// those need their own modelview matrix and lighting, so they are not merged here.
+		// The OpenGL renderer gets the same result because it draws each model surface
+		// from its own vertex buffer.
 		if (shader != oldShader || fogNum != oldFogNum || dlighted != oldDlighted 
-			|| ( entityNum != oldEntityNum && !shader->entityMergable ) ) {
+			|| ( entityNum != oldEntityNum && ( !shader->entityMergable || *drawSurf->surface != SF_ENTITY ) ) ) {
 			if (oldShader != NULL) {
 				RB_EndSurface();
 			}
@@ -380,6 +399,12 @@ static void RB_RenderDrawSurfList( drawSurf_t* drawSurfs, int numDrawSurfs )
 
 	// darken down any stencil shadows
 	RB_ShadowFinish();		
+
+	// A portal or mirror view is drawn into the same buffer before the view that shows it,
+	// so only that outer view scales the result.
+	if ( overbrightView && !backEnd.viewParms.isPortal ) {
+		RB_OverbrightFinish();
+	}
 }
 
 
@@ -391,6 +416,7 @@ void RB_StretchPic( const stretchPicCommand_t * const cmd )
     {
 
 		backEnd.projection2D = qtrue;
+		backEnd.identityLight = 1.0f;
 
         // set 2D virtual screen size
         // set time for 2D shaders

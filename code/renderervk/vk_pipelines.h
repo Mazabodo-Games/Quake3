@@ -22,6 +22,7 @@ struct GlobalPipelineManager {
 	// dim 1: 0 - normal view, 1 - mirror view
 	VkPipeline shadow_volume_pipelines[2][2];
 	VkPipeline shadow_finish_pipeline;
+	VkPipeline overbright_finish_pipeline;	// fullscreen dst * 2, see RB_OverbrightFinish
 
 	// dim 0 is based on fogPass_t: 0 - corresponds to FP_EQUAL, 1 - corresponds to FP_LE.
 	// dim 1 is directly a cullType_t enum value.

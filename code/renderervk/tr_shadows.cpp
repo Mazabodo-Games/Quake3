@@ -290,6 +290,58 @@ void RB_ShadowFinish( void )
 
 /*
 =================
+RB_OverbrightFinish
+
+The OpenGL renderer gets its overbright range from a float framebuffer and shader
+constants. Here the view is rendered at tr.identityLight and its colour buffer is doubled
+with one blended quad per overbright bit, which is what a doubled gamma ramp did in the
+original game. Costs one fullscreen blend per world view; r_overBrightBits 0 skips it.
+=================
+*/
+void RB_OverbrightFinish( void )
+{
+    int i, pass;
+    const float identity[16] = { 1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, 1, 0,
+        0, 0, 0, 1 };
+
+    for (pass = 0; pass < tr.overbrightBits; pass++)
+    {
+        updateCurDescriptor( tr.whiteImage->descriptor_set, 0);
+
+        tess.indexes[0] = 0;
+        tess.indexes[1] = 1;
+        tess.indexes[2] = 2;
+        tess.indexes[3] = 0;
+        tess.indexes[4] = 2;
+        tess.indexes[5] = 3;
+        tess.numIndexes = 6;
+
+        VectorSet(tess.xyz[0], -100,  100, -10);
+        VectorSet(tess.xyz[1],  100,  100, -10);
+        VectorSet(tess.xyz[2],  100, -100, -10);
+        VectorSet(tess.xyz[3], -100, -100, -10);
+
+        for (i = 0; i < 4; i++)
+        {
+            VectorSet(tess.svars.colors[i], 255, 255, 255);
+            tess.svars.colors[i][3] = 255;
+        }
+        tess.numVertexes = 4;
+
+        vk_UploadXYZI(tess.xyz, tess.numVertexes, tess.indexes, tess.numIndexes);
+        updateMVP(backEnd.viewParms.isPortal, backEnd.projection2D, identity);
+        vk_shade_geometry(g_stdPipelines.overbright_finish_pipeline, VK_FALSE, DEPTH_RANGE_NORMAL, VK_TRUE);
+    }
+
+    tess.numIndexes = 0;
+    tess.numVertexes = 0;
+}
+
+
+/*
+=================
 RB_ProjectionShadowDeform
 
 =================

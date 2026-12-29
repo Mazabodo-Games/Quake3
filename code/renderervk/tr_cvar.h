@@ -11,6 +11,7 @@ extern cvar_t	*r_railSegmentLength;
 extern cvar_t	*r_verbose;				// used for verbose debug spew
 
 extern cvar_t	*r_znear;				// near Z clip plane
+extern cvar_t	*r_textureMode;			// GL_* filter name, shared with the OpenGL renderer
 
 
 extern cvar_t	*r_depthbits;			// number of desired depth bits
@@ -66,6 +67,7 @@ extern cvar_t	*r_lodCurveError;
 
 //extern	cvar_t	*r_overBrightBits;
 extern	cvar_t	*r_mapOverBrightBits;
+extern	cvar_t	*r_overBrightBits;
 
 extern	cvar_t	*r_debugSurface;
 extern	cvar_t	*r_simpleMipMaps;

@@ -4,6 +4,7 @@
 void vk_free_sampler(void);
 VkSampler vk_find_sampler( VkBool32 isMipmap, VkBool32 isRepeatTexture );
 
-//void vk_set_sampler(int m);
+// Re-points every mipmapped image at the sampler matching the current r_textureMode.
+void vk_update_texture_mode(void);
 
 #endif

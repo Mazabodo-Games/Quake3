@@ -81,7 +81,7 @@ static void vk_createStagingBuffer(uint32_t size)
     memset(&StagBuf, 0, sizeof(StagBuf));
 
 
-    ri.Printf(PRINT_ALL, " Create Staging Buffer: %d\n", size);
+    ri.Printf(PRINT_DEVELOPER, " Create Staging Buffer: %d\n", size);
 
     {
         VkBufferCreateInfo buffer_desc;
@@ -127,7 +127,7 @@ static void vk_createStagingBuffer(uint32_t size)
 
         VK_CHECK(qvkBindBufferMemory(vk.device, StagBuf.buff, StagBuf.mappableMem, 0));
 
-        ri.Printf(PRINT_ALL, " Stagging buffer alignment: %ld, memoryTypeBits: 0x%x, Type Index: %d. \n",
+        ri.Printf(PRINT_DEVELOPER, " Stagging buffer alignment: %ld, memoryTypeBits: 0x%x, Type Index: %d. \n",
             memory_requirements.alignment, memory_requirements.memoryTypeBits, alloc_info.memoryTypeIndex);
     }
 
@@ -151,7 +151,7 @@ static void vk_reserveStagingBuffer(uint32_t size)
 
 static void vk_destroy_staging_buffer(void)
 {
-    ri.Printf(PRINT_ALL, " Destroy staging buffer. \n");
+    ri.Printf(PRINT_DEVELOPER, " Destroy staging buffer. \n");
 
     if (StagBuf.buff != VK_NULL_HANDLE)
     {
@@ -357,15 +357,15 @@ static void vk_createImageAndBindWithMemory(image_t* pImg)
     ++devMemImg.Index;
 
 
-    ri.Printf(PRINT_ALL, " --- Device memory allocation --- \n");
+    ri.Printf(PRINT_DEVELOPER, " --- Device memory allocation --- \n");
 
-    ri.Printf(PRINT_ALL, "alignment: %ld, Type Index: %d. \n",
+    ri.Printf(PRINT_DEVELOPER, "alignment: %ld, Type Index: %d. \n",
             memory_requirements.alignment, alloc_info.memoryTypeIndex);
     
-    ri.Printf(PRINT_ALL, "Image chuck memory consumed: %d M \n",
+    ri.Printf(PRINT_DEVELOPER, "Image chuck memory consumed: %d M \n",
             devMemImg.Index * (IMAGE_CHUNK_SIZE >> 20) );
 
-    ri.Printf(PRINT_ALL, " --- ------------------------ --- \n");
+    ri.Printf(PRINT_DEVELOPER, " --- ------------------------ --- \n");
 }
 
 
@@ -482,7 +482,7 @@ image_t* R_CreateImage( const char *name, unsigned char* pic, const uint32_t wid
     }
 
 
-    ri.Printf( PRINT_ALL, " Create Image: %s\n", name);
+    ri.Printf( PRINT_DEVELOPER, " Create Image: %s\n", name);
     
     // Create image_t object.
 
@@ -704,6 +704,40 @@ image_t* R_CreateImage( const char *name, unsigned char* pic, const uint32_t wid
 
 
 
+// r_textureMode can change while the game runs (console, menu), like in the OpenGL renderer.
+// The sampler is baked into each image's descriptor set, so the sets are rewritten once the
+// GPU has finished with them.
+void vk_update_texture_mode(void)
+{
+    int i;
+
+    qvkDeviceWaitIdle(vk.device);
+
+    for (i = 0; i < tr.numImages; i++)
+    {
+        image_t* const pImage = tr.images[i];
+        VkDescriptorImageInfo image_info;
+        VkWriteDescriptorSet descriptor_write;
+
+        if ( !pImage->mipmap )
+            continue;
+
+        image_info.sampler = vk_find_sampler(pImage->mipmap, pImage->wrapClampMode == GL_REPEAT);
+        image_info.imageView = pImage->view;
+        image_info.imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+
+        memset(&descriptor_write, 0, sizeof(descriptor_write));
+        descriptor_write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+        descriptor_write.dstSet = pImage->descriptor_set;
+        descriptor_write.descriptorCount = 1;
+        descriptor_write.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+        descriptor_write.pImageInfo = &image_info;
+
+        qvkUpdateDescriptorSets(vk.device, 1, &descriptor_write, 0, NULL);
+    }
+}
+
+
 image_t* R_FindImageFile(const char *name, VkBool32 mipmap, VkBool32 allowPicmip, int glWrapClampMode)
 {
    	image_t* image;
@@ -753,7 +787,7 @@ image_t* R_FindImageFile(const char *name, VkBool32 mipmap, VkBool32 allowPicmip
 
     if (pic == NULL)
     {
-        ri.Printf( PRINT_WARNING, "R_FindImageFile: Fail loading %s the from disk\n", name);
+        ri.Printf( PRINT_DEVELOPER, "R_FindImageFile: Fail loading %s the from disk\n", name);
         return NULL;
     }
 
@@ -1004,7 +1038,23 @@ void R_InitImages( void )
 
 	// setup the overbright lighting
 
-	tr.identityLight = 1.0f;
+	// Same rule as the OpenGL renderer: the scene is rendered at 1 / (1 << overbrightBits)
+	// of its brightness and scaled back up once per view (RB_OverbrightFinish), so lit
+	// surfaces can end up brighter than their texture. 0 keeps the single pass path.
+	tr.overbrightBits = r_overBrightBits->integer;
+	if ( tr.overbrightBits > 2 ) {
+		tr.overbrightBits = 2;
+	} else if ( tr.overbrightBits < 0 ) {
+		tr.overbrightBits = 0;
+	}
+	if ( tr.overbrightBits > r_mapOverBrightBits->integer ) {
+		tr.overbrightBits = r_mapOverBrightBits->integer;
+	}
+	if ( tr.overbrightBits < 0 ) {
+		tr.overbrightBits = 0;
+	}
+
+	tr.identityLight = 1.0f / ( 1 << tr.overbrightBits );
 	tr.identityLightByte = 255 * tr.identityLight;
 
     // build brightness translation tables

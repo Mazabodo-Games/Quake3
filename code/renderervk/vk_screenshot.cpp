@@ -212,7 +212,7 @@ static void vk_read_pixels(unsigned char* pBuf, uint32_t W, uint32_t H)
 
 void RB_TakeScreenshot( int width, int height, char *fileName, VkBool32 isJpeg)
 {
-    ri.Printf(PRINT_ALL, "read %dx%d pixels from GPU\n", width, height);
+    ri.Printf(PRINT_DEVELOPER, "read %dx%d pixels from GPU\n", width, height);
     const uint32_t cnPixels = width * height; 
 
     if(isJpeg)

@@ -103,14 +103,16 @@ R_ColorShiftLightingBytes
 static	void R_ColorShiftLightingBytes( byte in[4], byte out[4] ) {
 	int	r, g, b;
 
-	// shift the color data based on overbright range
-	int shift = 2;
-        //r_mapOverBrightBits->integer;
+	// shift the color data based on overbright range, as the OpenGL renderer does
+	int shift = r_mapOverBrightBits->integer - tr.overbrightBits;
+	if ( shift < 0 ) {
+		shift = 0;
+	}
 
 	// shift the data based on overbright range
-	r = in[0] * shift;
-	g = in[1] * shift;
-	b = in[2] * shift;
+	r = in[0] << shift;
+	g = in[1] << shift;
+	b = in[2] << shift;
 	
 	// normalize by color instead of saturating to white
 	if ( ( r | g | b ) > 255 ) {
@@ -1349,7 +1351,7 @@ static	void R_LoadSubmodels( lump_t *l )
         {
             ri.Printf(PRINT_WARNING, "R_AllocModel: MAX_MOD_KNOWN.\n");
 	    }
-        ri.Printf( PRINT_ALL, "Allocate Memory for %s model. \n", model->name);
+        ri.Printf( PRINT_DEVELOPER, "Allocate Memory for %s model. \n", model->name);
 
 		for (j=0 ; j<3 ; j++) {
 			out->bounds[0][j] = LittleFloat (in->mins[j]);

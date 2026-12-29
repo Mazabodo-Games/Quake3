@@ -2,6 +2,7 @@
 #include "vk_image_sampler.h"
 #include "vk_instance.h"
 #include "ref_import.h"
+#include "tr_cvar.h"
 
 typedef struct {
 	char *name;
@@ -83,14 +84,20 @@ void vk_free_sampler(void)
 }
 
 
-void vk_set_sampler(int m)
+// Filter pair selected by r_textureMode, with the same names and the same fallback as the
+// OpenGL renderer. The game's art is low resolution and relies on its nearest default.
+static const textureMode_t * vk_current_texture_mode(void)
 {
-	if ( m >= 6 ) {
-		ri.Printf (PRINT_ALL, "bad filter name\n");
-		return;
+	uint32_t i;
+	for (i = 0; i < 6; i++)
+	{
+		if ( !Q_stricmp( texModes[i].name, r_textureMode->string ) )
+			return &texModes[i];
 	}
 
-    ri.Cvar_Set( "r_textureMode", texModes[m].name);
+	ri.Printf( PRINT_ALL, "bad filter name '%s', using GL_NEAREST_MIPMAP_LINEAR\n", r_textureMode->string );
+	ri.Cvar_Set( "r_textureMode", "GL_NEAREST_MIPMAP_LINEAR" );
+	return &texModes[4];
 }
 
 
@@ -101,8 +108,9 @@ VkSampler vk_find_sampler(VkBool32 mipmap, VkBool32 repeat_texture)
 
 	sampler_def.repeat_texture = repeat_texture;
 	if (mipmap) {
-		sampler_def.gl_mag_filter = GL_LINEAR;
-		sampler_def.gl_min_filter = GL_LINEAR_MIPMAP_NEAREST;
+		const textureMode_t * const mode = vk_current_texture_mode();
+		sampler_def.gl_mag_filter = mode->maximize;
+		sampler_def.gl_min_filter = mode->minimize;
 	} else {
 		sampler_def.gl_mag_filter = GL_LINEAR;
 		sampler_def.gl_min_filter = GL_LINEAR;

@@ -1005,9 +1005,8 @@ Draws x/y/z lines from the origin for orientation debugging
 */
 void RB_SurfaceAxis( void )
 {
-    // FIXME: implement this
-    //	VK_Bind( tr.whiteImage );
-	ri.Printf( PRINT_ALL, "RB_SurfaceAxis() haven't been implemented. \n" );
+	// Debug axis for entities without a model. The OpenGL renderer of this tree draws
+	// nothing here either; printing a message every frame flooded the console.
 
 }
 

@@ -52,6 +52,7 @@ typedef struct {
 
 	viewParms_t				viewParms;
 
+	int						overbrightBits;		// r_overBrightBits clamped to what the map allows
 	float					identityLight;		// 1.0 / ( 1 << overbrightBits )
 	int						identityLightByte;	// identityLight * 255
 

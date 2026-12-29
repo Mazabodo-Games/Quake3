@@ -11,8 +11,13 @@
 #include "tr_light.h"
 #include "tr_shader.h"
 
-#define VERTEX_CHUNK_SIZE   (768 * 1024)
-#define INDEX_BUFFER_SIZE   (2 * 1024 * 1024)
+// Per frame geometry: every shader batch uploads its positions once and its colours and
+// texture coordinates once per stage. The original sizes (768 KB / 2 MB, 192k vertexes)
+// were tuned for Quake III maps; this tree raised SHADER_MAX_VERTEXES to 16384 and draws
+// much larger scenes, so the buffers hold 1M vertexes and 4M indexes (52 MB, host visible).
+// A frame that still does not fit drops its remaining batches, see vk_geometryOverflow.
+#define VERTEX_CHUNK_SIZE   (4 * 1024 * 1024)
+#define INDEX_BUFFER_SIZE   (16 * 1024 * 1024)
 
 #define XYZ_SIZE            (4 * VERTEX_CHUNK_SIZE)
 #define COLOR_SIZE          (1 * VERTEX_CHUNK_SIZE)
@@ -49,6 +54,9 @@ struct ShadingData_t
     // cleared by render pass instance clear op (dirty_depth_attachment == false).
 
     VkBool32 s_depth_attachment_dirty;
+
+    // set when a batch did not fit in the buffers above; the rest of the frame is not drawn
+    VkBool32 overflowed;
 };
 
 struct ShadingData_t shadingDat;
@@ -343,8 +351,29 @@ void updateCurDescriptor( VkDescriptorSet curDesSet, uint32_t tmu)
 
 
 
+// The original code only had an assert for positions and indexes, so a release build wrote
+// past the mapped buffers. Now the frame stops drawing instead and says so once.
+static void vk_geometryOverflow(const char* what)
+{
+    if (!shadingDat.overflowed)
+    {
+        shadingDat.overflowed = VK_TRUE;
+        ri.Printf(PRINT_WARNING, "WARNING: vulkan %s buffer is full, part of this frame is not drawn\n", what);
+    }
+}
+
+
 void vk_shade_geometry(VkPipeline pipeline, VkBool32 multitexture, enum Vk_Depth_Range depRg, VkBool32 indexed)
 {
+    if (shadingDat.overflowed)
+        return;
+
+    if ((shadingDat.color_st_elements + tess.numVertexes) * sizeof(color4ub_t) > COLOR_SIZE)
+    {
+        vk_geometryOverflow("vertex attribute");
+        return;
+    }
+
 	// configure vertex data stream
 	VkBuffer bufs[3] = { shadingDat.vertex_buffer, shadingDat.vertex_buffer, shadingDat.vertex_buffer };
 	VkDeviceSize offs[3] = {
@@ -354,10 +383,6 @@ void vk_shade_geometry(VkPipeline pipeline, VkBool32 multitexture, enum Vk_Depth
 	};
 
     // color
-    if ((shadingDat.color_st_elements + tess.numVertexes) * sizeof(color4ub_t) > COLOR_SIZE)
-        ri.Error(ERR_DROP, "vulkan: vertex buffer overflow (color) %ld \n", 
-                (shadingDat.color_st_elements + tess.numVertexes) * sizeof(color4ub_t));
-
     unsigned char* dst_color = shadingDat.vertex_buffer_ptr + offs[0];
     memcpy(dst_color, tess.svars.colors, tess.numVertexes * sizeof(color4ub_t));
     // st0
@@ -540,6 +565,21 @@ void updateMVP(VkBool32 isPortal, VkBool32 is2D, const float mvMat4x4[16])
 
 void vk_UploadXYZI(float (*pXYZ)[4], uint32_t nVertex, uint32_t* pIdx, uint32_t nIndex)
 {
+    if (shadingDat.overflowed)
+        return;
+
+    if ((shadingDat.xyz_elements + nVertex) * sizeof(vec4_t) > XYZ_SIZE)
+    {
+        vk_geometryOverflow("vertex");
+        return;
+    }
+
+    if (shadingDat.index_buffer_offset + nIndex * sizeof(uint32_t) > INDEX_BUFFER_SIZE)
+    {
+        vk_geometryOverflow("index");
+        return;
+    }
+
 	// xyz stream
 	{
         const VkDeviceSize xyz_offset = XYZ_OFFSET + shadingDat.xyz_elements * sizeof(vec4_t);
@@ -551,9 +591,7 @@ void vk_UploadXYZI(float (*pXYZ)[4], uint32_t nVertex, uint32_t* pIdx, uint32_t 
 
 		qvkCmdBindVertexBuffers(vk.command_buffer, 0, 1, &shadingDat.vertex_buffer, &xyz_offset);
 		
-        shadingDat.xyz_elements += tess.numVertexes;
-
-        assert (shadingDat.xyz_elements * sizeof(vec4_t) < XYZ_SIZE);
+        shadingDat.xyz_elements += nVertex;
 	}
 
 	// indexes stream
@@ -567,8 +605,6 @@ void vk_UploadXYZI(float (*pXYZ)[4], uint32_t nVertex, uint32_t* pIdx, uint32_t 
 		qvkCmdBindIndexBuffer(vk.command_buffer, shadingDat.index_buffer, shadingDat.index_buffer_offset, VK_INDEX_TYPE_UINT32);
 		
         shadingDat.index_buffer_offset += indexes_size;
-
-        assert (shadingDat.index_buffer_offset < INDEX_BUFFER_SIZE);
 	}
 }
 
@@ -580,6 +616,7 @@ void vk_resetGeometryBuffer(void)
 	shadingDat.color_st_elements = 0;
 	shadingDat.index_buffer_offset = 0;
     shadingDat.s_depth_attachment_dirty = VK_FALSE;
+    shadingDat.overflowed = VK_FALSE;
 
     Mat4Identity(s_modelview_matrix);
 }
@@ -708,7 +745,7 @@ static void ComputeColors( shaderStage_t *pStage )
 			break;
 		default:
 		case CGEN_IDENTITY_LIGHTING:
-			memset( tess.svars.colors, tr.identityLightByte, tess.numVertexes * 4 );
+			memset( tess.svars.colors, (int)( 255 * backEnd.identityLight ), tess.numVertexes * 4 );
 			break;
 		case CGEN_LIGHTING_DIFFUSE:
 			RB_CalcDiffuseColor( tess.svars.colors );
@@ -726,7 +763,7 @@ static void ComputeColors( shaderStage_t *pStage )
 			}
 			break;
 		case CGEN_VERTEX:
-			if ( tr.identityLight == 1 )
+			if ( backEnd.identityLight == 1 )
 			{
 				memcpy( tess.svars.colors, tess.vertexColors, tess.numVertexes * sizeof( tess.vertexColors[0] ) );
 			}
@@ -734,15 +771,15 @@ static void ComputeColors( shaderStage_t *pStage )
 			{
 				for ( i = 0; i < tess.numVertexes; i++ )
 				{
-					tess.svars.colors[i][0] = tess.vertexColors[i][0] * tr.identityLight;
-					tess.svars.colors[i][1] = tess.vertexColors[i][1] * tr.identityLight;
-					tess.svars.colors[i][2] = tess.vertexColors[i][2] * tr.identityLight;
+					tess.svars.colors[i][0] = tess.vertexColors[i][0] * backEnd.identityLight;
+					tess.svars.colors[i][1] = tess.vertexColors[i][1] * backEnd.identityLight;
+					tess.svars.colors[i][2] = tess.vertexColors[i][2] * backEnd.identityLight;
 					tess.svars.colors[i][3] = tess.vertexColors[i][3];
 				}
 			}
 			break;
 		case CGEN_ONE_MINUS_VERTEX:
-			if ( tr.identityLight == 1 )
+			if ( backEnd.identityLight == 1 )
 			{
 				for ( i = 0; i < tess.numVertexes; i++ )
 				{
@@ -755,9 +792,9 @@ static void ComputeColors( shaderStage_t *pStage )
 			{
 				for ( i = 0; i < tess.numVertexes; i++ )
 				{
-					tess.svars.colors[i][0] = ( 255 - tess.vertexColors[i][0] ) * tr.identityLight;
-					tess.svars.colors[i][1] = ( 255 - tess.vertexColors[i][1] ) * tr.identityLight;
-					tess.svars.colors[i][2] = ( 255 - tess.vertexColors[i][2] ) * tr.identityLight;
+					tess.svars.colors[i][0] = ( 255 - tess.vertexColors[i][0] ) * backEnd.identityLight;
+					tess.svars.colors[i][1] = ( 255 - tess.vertexColors[i][1] ) * backEnd.identityLight;
+					tess.svars.colors[i][2] = ( 255 - tess.vertexColors[i][2] ) * backEnd.identityLight;
 				}
 			}
 			break;
@@ -795,7 +832,7 @@ static void ComputeColors( shaderStage_t *pStage )
 		break;
 	case AGEN_IDENTITY:
 		if ( pStage->rgbGen != CGEN_IDENTITY ) {
-			if ( ( pStage->rgbGen == CGEN_VERTEX && tr.identityLight != 1 ) ||
+			if ( ( pStage->rgbGen == CGEN_VERTEX && backEnd.identityLight != 1 ) ||
 				 pStage->rgbGen != CGEN_VERTEX ) {
 				for ( i = 0; i < tess.numVertexes; i++ ) {
 					tess.svars.colors[i][3] = 0xff;
